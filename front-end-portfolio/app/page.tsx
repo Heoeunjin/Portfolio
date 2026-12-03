@@ -1,105 +1,108 @@
-import Image from "next/image";
+import Link from "next/link";
 import { profile, projects } from "@/data/profile";
 import { Section } from "@/components/common/Section";
 import { ProjectCard } from "@/components/features/projects/ProjectCard";
+import { Reveal } from "@/components/motion/Reveal";
+
+const marquee = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vanilla JS", "Figma"];
 
 export default function Home() {
-  const featuredProjects = projects.slice(0, 3);
+  const letters = "PORTFOLIO".split("");
 
   return (
-    <div className="space-y-10">
-      <section className="relative flex flex-col gap-6 overflow-hidden rounded-3xl bg-gradient-to-br from-pink-50 via-sky-50 to-indigo-50 px-6 py-8 md:flex-row md:items-center">
-        {/* 노이즈 그레디언트 배경 */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40 mix-blend-multiply"
-          style={{
-            backgroundImage: "url('/gradient.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        />
-        <div className="relative z-10 flex flex-1 items-center gap-4">
-          <div className="relative h-28 w-28 overflow-hidden rounded-full border border-white/60 bg-white/40 shadow-md">
-            <Image
-              src="/profile.jpeg"
-              alt="허은진 프로필 사진"
-              fill
-              sizes="112px"
-              className="object-cover"
-            />
-          </div>
-          <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              Frontend Developer
-            </p>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-              운영자가 실제로 쓰는 관리자 페이지를
-              <br className="hidden md:block" /> 끝까지 책임지는 프론트엔드
-              개발자, 허은진입니다.
-            </h1>
-            <p className="max-w-xl text-sm text-slate-700">{profile.oneLiner}</p>
-            <div className="flex flex-wrap gap-2 text-[11px] text-slate-700">
-              <span className="rounded-full border border-slate-300 bg-white/60 px-3 py-1">
-                React
-              </span>
-              <span className="rounded-full border border-slate-300 bg-white/60 px-3 py-1">
-                Next.js (App Router)
-              </span>
-              <span className="rounded-full border border-slate-300 bg-white/60 px-3 py-1">
-                TypeScript
-              </span>
-              <span className="rounded-full border border-slate-300 bg-white/60 px-3 py-1">
-                Tailwind CSS
-              </span>
-            </div>
-          </div>
+    <div>
+      <section className="hero">
+        <div className="hero-mast">
+          <p className="hero-statement">
+            대회 사이트랑 관리자 화면을
+            <br />
+            디자인부터 만들었습니다.
+          </p>
+          <Link href="/projects/kma-marathon-renewal" className="hero-proof">
+            <span className="hero-proof-kicker">실운영</span>
+            <span className="hero-proof-name">전국마라톤협회 웹 · 어드민</span>
+          </Link>
+          <p className="hero-byline">
+            <span>허은진</span>
+            <span aria-hidden="true"> · </span>
+            Frontend Developer
+            <span aria-hidden="true"> · </span>
+            <a href="https://github.com/Heoeunjin" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </p>
         </div>
 
-        <div className="relative z-10 mt-4 flex flex-col gap-2 text-xs text-slate-700 md:mt-0 md:w-56">
-          <div className="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow-sm">
-            <span className="font-medium">실제 운영 서비스</span>
-            <span className="text-sky-600">2개</span>
-          </div>
-          <div className="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow-sm">
-            <span className="font-medium">관리자 페이지</span>
-            <span className="text-sky-600">3종 이상</span>
-          </div>
-          <div className="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow-sm">
-            <span className="font-medium">기획·디자인·프론트</span>
-            <span className="text-sky-600">단독 수행 경험</span>
-          </div>
+        <div className="hero-mark">
+          <p className="hero-role">Developer</p>
+          <h1
+            aria-label="Portfolio"
+            className="wordmark select-none text-center font-[family-name:var(--font-display)] text-[18vw] font-semibold leading-[0.82] tracking-[-0.07em] text-[var(--navy)]"
+          >
+            {letters.map((letter, index) => (
+              <span key={`${letter}-${index}`} style={{ animationDelay: `${0.15 + index * 0.05}s` }}>
+                {letter}
+              </span>
+            ))}
+          </h1>
         </div>
       </section>
 
-      <Section title="요약">
-        <ul className="space-y-2 text-sm text-slate-700">
-          {profile.summary.map((line) => (
-            <li key={line}>• {line}</li>
-          ))}
-        </ul>
-      </Section>
+      <div className="page-wrap is-follow space-y-16">
+        <div className="marquee rounded-full border border-white/70 bg-white/60 py-3">
+          <div className="marquee-track">
+            {[...marquee, ...marquee].map((item, index) => (
+              <span
+                key={`${item}-${index}`}
+                className="skill-pill rounded-full bg-white px-4 py-1.5 text-sm text-[var(--navy)]"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
 
-      <Section id="projects" title="주요 프로젝트">
-        {/* 프로젝트 섹션 상단 Divider */}
-        <div className="relative mb-8 h-0.5 overflow-hidden rounded-full">
-          <div
-            className="absolute inset-0 opacity-50 blur-[2px]"
-            style={{
-              backgroundImage: "url('/gradient.png')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          />
-        </div>
-        <div className="space-y-8">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      </Section>
+        <Reveal>
+          <p className="max-w-3xl text-2xl leading-snug font-medium text-[var(--ink)] md:text-4xl">
+            {profile.oneLiner}
+          </p>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              ["2", "실제 운영 서비스"],
+              ["3+", "관리자 페이지"],
+              ["단독", "기획·디자인·프론트"],
+            ].map(([value, label]) => (
+              <div key={label} className="panel">
+                <p className="font-[family-name:var(--font-display)] text-4xl text-[var(--orange)]">{value}</p>
+                <p className="mt-1 text-sm text-[var(--ink)]/70">{label}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <Section id="projects" title="Projects">
+          <div className="space-y-5">
+            {projects.map((project, index) => (
+              <Reveal key={project.id} delay={index * 70}>
+                <ProjectCard project={project} showPeriod />
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        <Reveal>
+          <ul className="grid gap-3">
+            {profile.summary.map((line) => (
+              <li key={line} className="panel text-sm leading-relaxed text-[var(--ink)]/80">
+                {line}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
     </div>
   );
 }
-

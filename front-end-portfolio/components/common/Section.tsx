@@ -8,9 +8,9 @@ interface SectionProps {
 
 export function Section({ id, title, children }: SectionProps) {
   return (
-    <section id={id} className="mb-12">
+    <section id={id} className="mb-16">
       {title && (
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+        <h2 className="mb-5 text-sm font-semibold tracking-[0.16em] text-[var(--navy)] uppercase">
           {title}
         </h2>
       )}
@@ -18,4 +18,3 @@ export function Section({ id, title, children }: SectionProps) {
     </section>
   );
 }
-

@@ -4,11 +4,11 @@ interface ProjectResultProps {
 
 export function ProjectResult({ result }: ProjectResultProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+    <div className="panel">
+      <h2 className="mb-4 text-sm font-semibold tracking-[0.16em] text-[var(--navy)] uppercase">
         결과 / 의미
       </h2>
-      <p className="text-sm leading-relaxed text-slate-700">{result}</p>
+      <p className="text-sm leading-relaxed text-[var(--ink)]/80">{result}</p>
     </div>
   );
 }

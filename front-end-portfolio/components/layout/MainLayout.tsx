@@ -8,11 +8,12 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="site-shell">
+      <div className="site-wash" aria-hidden="true" />
+      <div className="site-grain" aria-hidden="true" />
       <Header />
-      <main className="mx-auto max-w-5xl px-4 py-10">{children}</main>
+      <main className="relative z-10">{children}</main>
       <Footer />
     </div>
   );
 }
-

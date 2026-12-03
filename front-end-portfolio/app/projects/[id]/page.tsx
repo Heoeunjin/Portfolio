@@ -23,11 +23,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div>
+    <div className="page-wrap">
       <div className="mb-8">
         {project.iconSrc && (
           <div className="mb-6 inline-block">
-            <div className="relative h-20 w-20 overflow-hidden rounded-2xl shadow-lg shadow-slate-300/50">
+            <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-white shadow-lg">
               <Image
                 src={project.iconSrc}
                 alt={`${project.title} 아이콘`}
@@ -91,15 +91,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         )}
 
         {/* Tech Stack */}
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+        <div className="panel">
+          <h2 className="mb-4 text-sm font-semibold tracking-[0.16em] text-[var(--navy)] uppercase">
             Tech Stack
           </h2>
-          <div className="flex flex-wrap gap-2 text-xs text-slate-700">
+          <div className="flex flex-wrap gap-2 text-xs text-[var(--ink)]">
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1"
+                className="rounded-full border border-[var(--navy)]/10 bg-white px-3 py-1"
               >
                 {tech}
               </span>

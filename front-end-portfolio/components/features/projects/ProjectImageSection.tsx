@@ -23,7 +23,7 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
       {images.map((image, index) => (
         <div key={index} className="space-y-3">
           <div
-            className={`relative overflow-hidden rounded-xl border border-slate-200 bg-white ${imageHeight}`}
+            className={`relative overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm ${imageHeight}`}
           >
             {/*
               기본은 스크린샷 전체가 보이도록 contain.
@@ -49,10 +49,10 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
             />
           </div>
           <div>
-            <h3 className="mb-1 text-sm font-semibold text-slate-900">
+            <h3 className="mb-1 text-sm font-semibold text-[var(--ink)]">
               {image.title}
             </h3>
-            <p className="text-sm leading-relaxed text-slate-600">
+            <p className="text-sm leading-relaxed text-[var(--ink)]/70">
               {image.description}
             </p>
           </div>

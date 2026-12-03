@@ -6,18 +6,18 @@ interface ProjectTeamInfoProps {
 
 export function ProjectTeamInfo({ teamInfo }: ProjectTeamInfoProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+    <div className="panel">
+      <h2 className="mb-4 text-sm font-semibold tracking-[0.16em] text-[var(--navy)] uppercase">
         팀 구성
       </h2>
       <div className="flex flex-wrap gap-3">
-        {teamInfo.map((member, index) => (
+        {teamInfo.map((member) => (
           <div
-            key={index}
-            className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-700"
+            key={`${member.role}-${member.count}`}
+            className="rounded-full border border-[var(--navy)]/10 bg-white px-4 py-2 text-sm text-[var(--ink)]"
           >
             <span className="font-medium">{member.role}</span>
-            <span className="ml-1 text-slate-500">{member.count}명</span>
+            <span className="ml-1 text-[var(--navy)]/60">{member.count}명</span>
           </div>
         ))}
       </div>
