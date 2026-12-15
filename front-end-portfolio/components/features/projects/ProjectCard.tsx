@@ -9,10 +9,6 @@ interface ProjectCardProps {
 export function ProjectCard({ project, showPeriod = false }: ProjectCardProps) {
   const linkText = (() => {
     switch (project.id) {
-      case "ai-face-asymmetry":
-        return "분석 흐름 보기";
-      case "sandwich-portfolio-platform":
-        return "구현 과정 보기";
       case "kma-marathon-renewal":
         return "운영 구조 보기";
       case "ksnet-kyc":
