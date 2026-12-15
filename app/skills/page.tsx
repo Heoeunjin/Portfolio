@@ -1,13 +1,6 @@
 import { PageHeader } from "@/components/common/PageHeader";
-import { skills } from "@/data/profile";
+import { skillGroups } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
-
-const groups = [
-  { title: "Frontend", items: skills.frontend },
-  { title: "Styling", items: skills.styling },
-  { title: "State & API", items: skills.stateAndApi },
-  { title: "Collaboration", items: skills.etc },
-];
 
 export default function SkillsPage() {
   return (
@@ -15,21 +8,27 @@ export default function SkillsPage() {
       <PageHeader
         label="기술과 도구"
         title="Skills"
-        subtitle="기술 이름보다, 어떤 화면을 만들 때 어떻게 썼는지를 적었습니다."
+        subtitle="실무 프로젝트에서 사용한 기술입니다. 실제 적용 범위는 각 프로젝트 상세에서 설명합니다."
       />
 
       <div className="grid gap-4 md:grid-cols-2">
-        {groups.map((group, index) => (
+        {skillGroups.map((group, index) => (
           <Reveal key={group.title} delay={index * 80}>
-            <article className="panel h-full transition-transform duration-300 hover:-translate-y-1">
-              <h2 className="mb-4 inline-flex rounded-full bg-[var(--paper)] px-3 py-1 text-sm font-semibold text-[var(--navy)]">
+            <article className="panel h-full">
+              <h2 className="mb-4 text-sm font-semibold tracking-[0.16em] text-[var(--navy)] uppercase">
                 {group.title}
               </h2>
-              <ul className="space-y-3 text-sm leading-relaxed text-[var(--ink)]/80">
+              <ul className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li
+                    key={item}
+                    className="rounded-full border border-[var(--navy)]/10 bg-white px-3 py-1 text-sm text-[var(--ink)]"
+                  >
+                    {item}
+                  </li>
                 ))}
               </ul>
+              {group.note && <p className="mt-4 text-xs leading-relaxed text-[var(--ink)]/60">{group.note}</p>}
             </article>
           </Reveal>
         ))}

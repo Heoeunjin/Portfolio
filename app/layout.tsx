@@ -17,7 +17,7 @@ const notoSansKr = Noto_Sans_KR({
 export const metadata: Metadata = {
   title: "허은진 · Frontend Developer",
   description:
-    "실제로 굴러가는 서비스와 관리자 페이지를 만드는 프론트엔드 개발자 포트폴리오",
+    "서비스 설계부터 개발, 운영까지 경험한 프론트엔드 개발자 허은진의 포트폴리오",
 };
 
 export default function RootLayout({

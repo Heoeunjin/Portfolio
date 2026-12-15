@@ -3,58 +3,47 @@ import type { Project } from "@/data/profile";
 
 interface ProjectCardProps {
   project: Project;
-  showPeriod?: boolean;
+  index?: number;
 }
 
-export function ProjectCard({ project, showPeriod = false }: ProjectCardProps) {
-  const linkText = (() => {
-    switch (project.id) {
-      case "kma-marathon-renewal":
-        return "운영 구조 보기";
-      case "ksnet-kyc":
-        return "인증 단계 보기";
-      default:
-        return "자세히 보기";
-    }
-  })();
-
+export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <Link href={`/projects/${project.id}`} className="project-card group">
       <div className="flex gap-4">
         <div className="card-bar w-1.5 shrink-0 rounded-full bg-[var(--orange)]" />
         <div className="min-w-0 flex-1">
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            {project.isRealService && (
-              <span className="rounded-full bg-[var(--navy)] px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white uppercase">
-                Real Service
-              </span>
+          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--navy)]/60">
+            {index !== undefined && (
+              <span className="font-semibold text-[var(--navy)]">{String(index + 1).padStart(2, "0")}</span>
             )}
-            {showPeriod && project.period && (
-              <span className="text-xs text-[var(--navy)]/60">{project.period}</span>
-            )}
+            <span>{project.category}</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.period}</span>
           </div>
-          <p className="mb-2 text-sm font-medium text-[var(--orange)]">{project.hook}</p>
-          {project.hookSubtitle && (
-            <p className="mb-3 text-sm text-[var(--ink)]/60">{project.hookSubtitle}</p>
-          )}
           <h2 className="mb-2 text-2xl font-semibold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--navy)]">
             {project.title}
           </h2>
-          <p className="mb-4 text-sm leading-relaxed text-[var(--ink)]/70">
-            {project.shortDescription}
-          </p>
+          <p className="mb-4 text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
+          <ul className="mb-4 space-y-1.5 text-sm text-[var(--ink)]/80">
+            {project.highlights.map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--orange)]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
           <div className="mb-5 flex flex-wrap gap-1.5">
-            {project.badges.map((badge) => (
+            {project.cardStack.map((tech) => (
               <span
-                key={badge}
+                key={tech}
                 className="rounded-full border border-[var(--navy)]/10 bg-white px-2.5 py-1 text-[11px] text-[var(--navy)]"
               >
-                {badge}
+                {tech}
               </span>
             ))}
           </div>
           <p className="text-sm font-medium text-[var(--navy)] transition-transform group-hover:translate-x-1">
-            {linkText} →
+            자세히 보기 →
           </p>
         </div>
       </div>

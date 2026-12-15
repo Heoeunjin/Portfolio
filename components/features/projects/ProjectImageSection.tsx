@@ -25,20 +25,11 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
           <div
             className={`relative overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm ${imageHeight}`}
           >
-            {/*
-              기본은 스크린샷 전체가 보이도록 contain.
-              특정 이미지(예: 리뉴얼 후)만 cover + scale로 “더 크게” 보여줄 수 있음.
-            */}
             <Image
               src={image.src}
               alt={image.title}
               fill
-              className={image.fit === "cover" ? "object-cover" : "object-contain p-3"}
-              style={
-                image.fit === "cover" && image.zoom
-                  ? { transform: `scale(${image.zoom})` }
-                  : undefined
-              }
+              className="object-contain p-3"
               sizes={
                 images.length === 2
                   ? "(max-width: 768px) 100vw, 50vw"
