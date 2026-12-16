@@ -49,7 +49,10 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
                 alt={image.title}
                 width={image.width ?? 1600}
                 height={image.height ?? 900}
-                className="block h-auto w-full"
+                // 2열 이미지는 16:9로 높이를 맞추고 위쪽 기준으로 자름
+                className={
+                  featured ? "block h-auto w-full" : "block aspect-[16/9] h-auto w-full object-cover object-top"
+                }
                 sizes={featured ? "(max-width: 768px) 100vw, 1100px" : "(max-width: 768px) 100vw, 550px"}
               />
             </div>
