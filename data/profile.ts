@@ -1,225 +1,536 @@
+/**
+ * 포트폴리오 콘텐츠 데이터
+ *
+ * 기준: 포트폴리오 웹사이트 콘텐츠 기획서 (2026.12.15)
+ * - 공개가 확인된 링크만 `links`에 추가한다. 확인 전 링크와 작업용 메모는
+ *   저장소에 올리지 않는 content-notes.local.md에 보관한다.
+ * - 측정되지 않은 수치나 성과는 추가하지 않는다.
+ */
+
 export const profile = {
   name: "허은진",
+  nameEn: "Heo Eunjin",
   title: "Frontend Developer",
-  oneLiner:
-    "실제로 굴러가는 서비스와 관리자 페이지를 만들며, 사용자와 운영자의 문제를 함께 해결하는 프론트엔드 개발자입니다.",
-  summary: [
-    "React와 Next.js(App Router)를 중심으로 웹 서비스를 개발하고 있는 프론트엔드 개발자입니다.",
-    "실제 운영 중인 전국마라톤협회 웹사이트 및 어드민, KSNET 고객확인(KYC) 본인인증 웹을 만들며 실제 사용자·운영자가 쓰는 화면을 설계하고 구현해왔습니다.",
-    "빠르게 구현하는 것에서 끝나지 않고, 유지보수와 확장에 유리한 구조를 고민하는 것을 중요하게 생각합니다.",
+  headline: "서비스 설계부터 개발, 운영까지 경험한 프론트엔드 개발자 허은진입니다.",
+  intro:
+    "React와 Next.js를 중심으로 실제 운영 서비스를 개발합니다. 인증·결제·관리자 시스템을 구현하며 복잡한 서비스 요구사항을 화면과 로직으로 연결하고, 운영 과정에서 발생하는 오류와 예외 상황을 분석하고 개선합니다.",
+  about: [
+    "React, Next.js, TypeScript를 기반으로 사용자 웹사이트와 관리자 시스템을 개발해 왔습니다.",
+    "Figma를 활용한 UI/UX 설계, 단계형 신청 및 인증, 외부 결제 서비스 연동, 서버 데이터 관리, 오류 대응까지 실제 서비스 개발 과정에 참여했습니다.",
+    "고객사와 요구사항을 협의하고 백엔드 개발자와 API 계약 및 예외 상황을 조율한 경험이 있습니다.",
+    "기능의 정상 흐름뿐 아니라 실패·재진입·재시도 등 예외 상황에서도 사용자가 필요한 작업을 이어갈 수 있도록 구현하는 데 관심이 있습니다.",
   ],
-  position: "Frontend Developer",
-  education: "동양미래대학교 컴퓨터소프트웨어공학 전공 (2026년 2월 졸업 예정)",
-  stacks: ["React", "Next.js (App Router)", "TypeScript", "Tailwind CSS"],
 };
 
 export const contactInfo = {
-  // 실제 배포 전 여기 내용을 본인 정보로 수정하면 됩니다.
-  phone: "010-3364-9061",
-  email: "huehej0315@naver.com",
+  email: "huhej0315@gmail.com",
   github: "https://github.com/Heoeunjin",
 };
 
-export type ProjectType = "real-service";
+export interface Capability {
+  title: string;
+  description: string;
+}
+
+/** 홈 핵심 역량 카드 */
+export const capabilities: Capability[] = [
+  {
+    title: "Frontend Architecture",
+    description: "App Router 기반 영역 분리, 공통 컴포넌트와 훅, API·상태관리 구조",
+  },
+  {
+    title: "Authentication & Payment",
+    description: "OTP, 토큰 갱신, KYC 인증, Toss Payments 비회원 결제와 예외 처리",
+  },
+  {
+    title: "Business Logic",
+    description: "개인·단체 신청, 주문 상태, 인증 및 검수 상태, 관리자 시스템",
+  },
+  {
+    title: "UI/UX & Operations",
+    description: "Figma UI/UX 설계, 모바일 브라우저 대응, 고객사·백엔드 협의 및 운영 오류 분석",
+  },
+];
+
+export interface SkillGroup {
+  title: string;
+  items: string[];
+  note?: string;
+}
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Frontend",
+    items: ["React", "Next.js", "TypeScript", "JavaScript (Vanilla JS)"],
+  },
+  {
+    title: "State / API",
+    items: ["TanStack React Query", "Zustand", "Context API", "fetch", "Axios"],
+  },
+  {
+    title: "Markup & Styling",
+    items: ["HTML5", "CSS3", "Tailwind CSS"],
+  },
+  {
+    title: "Collaboration & Design",
+    items: ["Git", "GitHub", "Figma", "Jira", "Notion"],
+  },
+  {
+    title: "Integration / Browser",
+    items: ["REST API", "Toss Payments", "OTP", "VisualViewport", "sessionStorage"],
+    note: "학부 프로젝트 경험: WebSocket/STOMP, SSE, FCM, OAuth 2.0",
+  },
+  {
+    title: "Development / Deployment",
+    items: ["pnpm", "Vercel"],
+    note: "팀 배포 환경 활용: Docker, Nginx, GitHub Actions",
+  },
+];
+
+export interface WorkExperience {
+  company: string;
+  role: string;
+  period: string;
+  items: string[];
+}
+
+export const workExperiences: WorkExperience[] = [
+  {
+    company: "TeamBrain",
+    role: "Frontend Developer",
+    period: "2025.09 ~ 현재",
+    items: [
+      "실제 운영 웹서비스의 사용자 화면 및 관리자 기능 개발",
+      "Figma UI/UX 설계, 프론트엔드 구조 구성, API 연동 및 상태관리",
+      "사용자 인증, 참가신청, 결제, 신청조회·수정·환불, AI 판독 결과 연동",
+      "고객사와 요구사항·운영 정책 협의, 백엔드와 API 요청/응답 및 오류 원인 확인",
+      "운영 오류 재현·분석 및 프론트엔드 수정, 테스트·운영 환경 검증 및 배포 흐름 활용",
+    ],
+  },
+];
+
+export interface Education {
+  school: string;
+  major: string;
+  items: string[];
+}
+
+export const education: Education = {
+  school: "동양미래대학교",
+  major: "컴퓨터소프트웨어공학과",
+  items: ["전문학사 졸업 2025.02", "학사학위 취득 2026.02"],
+};
+
+/** 기획서에 없는 기존 콘텐츠. 화면에 표시하지 않고 보관만 한다. */
+export const archivedExperience = {
+  title: "올리브영 메이트 (2년 6개월)",
+  description:
+    "2년 6개월간 올리브영 메이트로 근무하며 다양한 고객을 직접 응대했고, 상황별로 문제를 빠르게 정리하고 해결하는 능력을 키웠습니다.",
+};
 
 export interface ProjectImage {
   title: string;
   description: string;
-  src: string; // 이미지 경로
-  fit?: "contain" | "cover"; // 기본: contain
-  zoom?: number; // cover일 때 확대(예: 1.1)
+  src: string;
 }
 
-export interface TeamMember {
-  role: string;
-  count: number;
+export interface ProjectLink {
+  label: string;
+  url: string;
+  /** 공개 권한이 확인된 링크만 true */
+  public: boolean;
+}
+
+export interface ProjectCase {
+  title: string;
+  problem: string;
+  solution: string[];
+  result: string;
+  /** 흐름 도식 (텍스트) */
+  flow?: string;
 }
 
 export interface Project {
   id: string;
-  type: ProjectType;
   title: string;
-  shortDescription: string;
-  iconSrc?: string; // 상세 페이지 상단 아이콘 (public 경로)
-  hook: string;
-  hookSubtitle?: string; // hook 아래 추가 설명
-  badges: string[]; // 프로젝트 뱃지들
-  period?: string;
-  award?: string; // 수상 내역
+  period: string;
+  category: string;
+  team?: string;
   role: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  notionUrl?: string; // 노션 링크
-  isRealService?: boolean; // 실제 운영 중인 서비스 여부
-  // 상세 페이지용 데이터
-  overview?: string; // 프로젝트 개요 (상세 페이지용)
-  images?: ProjectImage[]; // 핵심 포인트 이미지들
-  myRoleSummary?: string[]; // 내가 한 일 요약 (상세 페이지용)
-  resultSummary?: string; // 결과/의미 요약 (상세 페이지용)
-  teamInfo?: TeamMember[]; // 팀 구성 정보
-  // 기존 필드들 (하위 호환성 유지)
-  background: string;
-  problem: string;
-  myRole: string[];
-  solution: string[];
-  result: string[];
-  learnings: string[];
+  iconSrc?: string;
+  /** 카드 한 줄 소개 */
+  summary: string;
+  /** 카드 핵심 기여 2~3줄 */
+  highlights: string[];
+  /** 카드에 노출할 핵심 기술 4~6개 */
+  cardStack: string[];
+  /** 상세 페이지 기술 전체 */
   stack: string[];
+  overview: string;
+  contributions: string[];
+  architecture: string[];
+  cases: ProjectCase[];
+  /** 상세 페이지 더보기 영역 */
+  extras: string[];
+  images: ProjectImage[];
+  links: ProjectLink[];
 }
 
 export const projects: Project[] = [
   {
     id: "kma-marathon-renewal",
-    type: "real-service",
-    title: "전국마라톤협회(KMA) 웹사이트 리뉴얼",
+    title: "전국마라톤협회 (KMA) 서비스 리뉴얼",
+    period: "2025.07 ~ 현재",
+    category: "실무 · 운영 서비스 리뉴얼",
+    team: "프론트엔드 2명, 백엔드 2명",
+    role: "프론트엔드 개발 · UI/UX 설계. 메인·대회·관리자 UI/UX 설계, 관리자 화면 개발 및 API 연동 전담",
     iconSrc: "/kma/KmaIcon.jpeg",
-    hook: "❝ 관리자에서 대회 등록 → 대회 사이트가 자동 생성되는 구조 ❞",
-    hookSubtitle: "실제 운영 중이며, 관리자·운영자가 매일 사용하는 서비스",
-    badges: ["#실운영", "#관리자페이지", "#Next.js", "#디자인100%"],
-    shortDescription:
-      "실제 운영 중인 전국마라톤협회 메인 사이트와 대회별 사이트, 그리고 이를 관리하는 어드민을 디자인부터 프론트엔드 구현까지 담당한 프로젝트입니다.",
-    role: "디자인 100% + Frontend 개발",
-    isRealService: true,
-    liveUrl: "",
-    githubUrl: "",
-    background:
-      "기존 사이트는 정보 구조와 디자인이 오래되어, 참가자와 운영자 모두가 정보를 찾기 어렵고 유지보수가 불편한 상태였습니다.",
-    problem:
-      "새로운 대회가 열릴 때마다 개별 페이지를 일일이 작업해야 하는 비효율이 있었고, 운영팀이 직접 관리할 수 있는 어드민 환경이 부족했습니다.",
-    myRole: [
-      "메인 사이트, 대회별 사이트, 관리자 페이지의 Figma 디자인 100% 단독 진행",
-      "Next.js 기반 관리자 페이지 퍼블리싱 및 API 연동",
-      "대회 등록/수정/삭제와 대회별 사이트 자동 생성을 고려한 상태 관리 및 화면 설계",
-      "운영 중 발생하는 CS 이슈에 대한 프론트엔드 측 분석 및 대응",
+    summary:
+      "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 실제 서비스의 UI/UX 및 프론트엔드 리뉴얼",
+    highlights: [
+      "Figma 기반 메인·대회·관리자 UI/UX 설계",
+      "관리자 화면 개발 및 API 연동·상태관리 담당",
+      "공통 조회 훅으로 대회 화면의 중복 조회 경로 정리",
     ],
-    solution: [
-      "대회 정보 구조를 표준화해, 어드민에서 한 번 등록하면 메인 사이트와 대회별 상세 페이지에 자동으로 반영되도록 설계했습니다.",
-      "운영자가 자주 사용하는 조건(대회 상태, 날짜, 지역 등)으로 필터링할 수 있는 테이블/검색/필터 UI를 구성했습니다.",
-      "Tailwind 기반 디자인 시스템을 정의해, 신규 섹션과 페이지를 빠르게 추가할 수 있는 구조를 만들었습니다.",
+    cardStack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "Figma"],
+    stack: [
+      "Next.js 14 (App Router)",
+      "TypeScript",
+      "Zustand",
+      "TanStack React Query v5",
+      "fetch",
+      "Tailwind CSS",
+      "Figma",
+      "GitHub",
     ],
-    result: [
-      "운영팀이 스스로 대회 정보를 추가·수정·관리할 수 있게 되어, 개발자 의존도가 줄어들었습니다.",
-      "실제 운영 중인 서비스의 CS 이슈를 대응하며, 화면과 데이터 흐름을 함께 보는 관점을 익혔습니다.",
-    ],
-    learnings: [
-      "운영자가 하루에도 여러 번 사용하는 화면은, 기능보다 흐름과 반복 작업 최소화가 더 중요하다는 것을 배웠습니다.",
-      "디자인과 개발을 함께 담당하면, UI 시스템을 한 번 정의해두는 것만으로도 전체 작업 속도가 크게 향상된다는 경험을 했습니다.",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "상태 관리 라이브러리"],
-    // 상세 페이지용 데이터
     overview:
-      "실제 운영 중인 협회 메인 사이트와 대회별 사이트, 관리자 페이지까지 디자인부터 프론트엔드 구현을 담당한 프로젝트",
+      "협회 메인 사이트, 대회별 미니사이트, 개인·단체 참가신청과 관리자 시스템을 리뉴얼했습니다. 대회 등록 정보에 따라 대회별 페이지를 구성하고, 사용자 신청과 운영자 업무를 연결하는 화면을 개발했습니다.",
+    contributions: [
+      "Figma 기반 메인·대회·관리자 UI/UX 설계",
+      "사용자·관리자 서비스 개발, 관리자 퍼블리싱 및 API 연동·상태관리 담당",
+      "관리자 대회 등록 정보를 활용한 대회별 사이트 구성",
+      "개인·단체 참가신청, 조회 및 수정, 휴대폰 OTP, 회원가입 및 비밀번호 재발급",
+      "관리자 대회·참가자 관리, 통계 및 환불 통계, 게시판, 엑셀 입금 검증 결과 UI, 전체/대회별 알림 기능",
+      "CS 오류 재현, Network 요청/응답 분석, CORS·500·503 등 운영 이슈 확인과 백엔드 협의",
+    ],
+    architecture: [
+      "하나의 Next.js App Router에서 main / event / admin 라우팅과 레이아웃을 구분하고 공통 UI만 공유하는 팀 구조",
+      "Zustand로 사용자·관리자 인증 상태와 회원가입 단계를 관리하고, React Query로 대회·참가자 등 서버 데이터 조회와 캐싱, mutation 이후 캐시를 관리",
+      "주요 API는 fetch 기반 공통 요청 래퍼로 관리하며 사용자·관리자 API를 분리",
+      "401 응답은 로그아웃, 403 응답에서 갱신 가능 여부에 따라 토큰 갱신 후 원 요청을 1회 재시도. 토큰 발급·검증과 권한은 서버 책임",
+      "동시 갱신 요청 큐, 사용자·관리자 별도 인증 스토어, 탭 간 로그아웃 동기화",
+    ],
+    cases: [
+      {
+        title: "공통 조회 훅으로 API 중복 호출 경로 제거",
+        problem:
+          "대회 레이아웃·히어로·참가신청 화면에서 대회 이미지, 대회 상세, 방문자 수를 각각 따로 요청하고 있었습니다.",
+        solution: [
+          "usePublicEventData 훅과 공통 queryKey(publicEventQueryKeys)로 조회 경로를 통합",
+          "같은 queryKey의 캐시를 화면들이 공유하도록 구성",
+        ],
+        result:
+          "화면마다 흩어져 있던 조회 경로를 공통 훅과 서비스 중심으로 정리하고 중복 호출 경로를 제거했습니다.",
+        flow: "Layout / Hero / Registration → 공통 조회 훅 & queryKey → 공유 캐시 → API",
+      },
+      {
+        title: "관리자 파일 요청의 토큰 갱신 누락 보완",
+        problem:
+          "엑셀 다운로드와 에디터 이미지 업로드는 일반 요청 래퍼를 거치지 않아, 만료된 토큰을 그대로 전달할 수 있었습니다.",
+        solution: [
+          "adminAuthFetch를 도입해 토큰 만료 30초 전부터 미리 갱신",
+          "인증 오류가 나면 갱신 후 재요청하는 흐름을 파일 요청에도 동일하게 적용",
+        ],
+        result: "공통 인증 처리를 거치지 않던 파일 요청 경로를 보완했습니다.",
+        flow: "Before: 개별 요청 → 갱신 누락 / After: 공통 래퍼 → 갱신 · 재요청",
+      },
+      {
+        title: "서버 검증 오류와 화면 참가자 번호 불일치 해결",
+        problem:
+          "단체 수정 요청에서 신청 소유자가 전송 목록에서 빠지기 때문에, 서버가 알려주는 오류 위치와 화면의 참가자 번호가 서로 달랐습니다.",
+        solution: [
+          "전송에서 제외된 항목을 고려해 서버 오류 인덱스를 화면의 참가자 번호로 바꾸는 매핑 처리",
+          "오류 메시지를 화면 번호 기준으로 표시",
+        ],
+        result:
+          "화면 [1: A, 2: 제외 대상, 3: C]를 [0: A, 1: C]로 전송했을 때, 서버의 1번 오류를 화면의 3번째 참가자로 정확히 안내합니다.",
+      },
+    ],
+    extras: [
+      "종목 이름을 바꾸면 삭제로 처리되던 문제를 기존 종목 ID를 우선 참조해 수정으로 전송하도록 개선",
+      "성별 값과 폼 값을 정규화하고, 알 수 없는 값을 특정 성별로 강제하지 않도록 처리",
+      "관리자 대회 선택 드롭다운의 서버 검색·더보기를 공통 훅(useAdminEventSelect)으로 정리 (infinite query, debounce)",
+      "사용자·관리자 별도 인증 스토어와 탭 간 로그아웃 분리, 새로고침 시 인증 상태 초기화 문제 대응",
+      "리치텍스트 렌더링 전 HTML 정제(DOMPurify), 공통 에러 토스트와 중복 메시지 억제",
+      "플로팅 UI와 푸터가 겹치는 문제 완화 및 모바일 브라우저 대응",
+    ],
     images: [
       {
-        title: "리뉴얼 이전 사이트",
-        description:
-          "정보 위주의 구조로 가독성이 떨어지고, 모바일 환경과 최신 UX에 최적화되어 있지 않은 상태였습니다.",
+        title: "리뉴얼 이전 메인 화면",
+        description: "리뉴얼 전 협회 메인 사이트입니다.",
         src: "/kma/before.png",
       },
       {
-        title: "리뉴얼 이후 사이트",
-        description:
-          "실제 운영 환경을 고려해 정보 구조를 재설계하고, 모바일·데스크톱 모두에서 사용하기 쉬운 UI로 개선했습니다.",
+        title: "리뉴얼 이후 메인 화면",
+        description: "리뉴얼한 협회 메인 사이트 첫 화면입니다.",
         src: "/kma/after.jpeg",
       },
     ],
-    myRoleSummary: [
-      "메인 사이트 및 대회 사이트 UI/UX 전면 리뉴얼",
-      "관리자 페이지 화면 설계 및 프론트엔드 구현",
-      "대회 등록 시 사이트가 자동 생성되는 구조 구현",
-      "실제 운영자 피드백을 반영해 반복 개선",
+    links: [],
+  },
+  {
+    id: "marvel-run",
+    title: "MARVEL RUN 2026 공식 웹사이트",
+    period: "2026.09 ~ 2026.10",
+    category: "실무 · 오프라인 러닝 행사 신규 구축",
+    role: "프론트엔드 개발. 참가신청·결제·신청조회 UI 및 관리자 인증 연동, 모바일 UX·접수 일정 관리",
+    summary:
+      "마블런 2026 공식 웹사이트의 개인·단체 참가신청, 비회원 결제, 신청조회 및 운영 일정 제어를 구현했습니다.",
+    highlights: [
+      "개인·단체 단계형 신청 폼과 Toss Payments 비회원 결제 흐름",
+      "결제 취소·실패 후에도 같은 신청 흐름의 주문 정보 유지",
+      "iOS Safari 가상 키보드와 결제 모달 대응",
     ],
-    resultSummary:
-      "현재 실제 운영 중인 서비스이며, 관리자와 운영자가 매일 사용하는 화면을 직접 설계·구현했습니다. 단순 퍼블리싱이 아닌, 운영 구조를 이해한 프론트엔드 경험을 쌓았습니다.",
-    teamInfo: [
-      { role: "백엔드", count: 2 },
-      { role: "프론트엔드", count: 3 },
+    cardStack: ["Next.js", "React", "TypeScript", "Toss Payments", "TanStack Query", "Zustand"],
+    stack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "pnpm",
+      "fetch",
+      "Toss Payments",
+      "sessionStorage",
+      "VisualViewport",
+      "TanStack React Query (관리자)",
+      "Zustand (관리자)",
+      "Kakao Maps",
+      "GitHub",
     ],
+    overview:
+      "대회 안내, 기념품, 개인·단체 참가신청, 온라인 결제, 신청조회, 커뮤니티 및 관리자 운영을 지원하는 공식 웹사이트를 신규 구축했습니다. 공개 서비스와 관리자 영역을 분리하며, 버추얼런과 같은 저장소를 사용합니다.",
+    contributions: [
+      "개인·단체 단계형 신청 폼, 필수 약관, 보호자 동의, 단체장 제한, 단체명·계정 중복 검사, 신청 옵션 조회 오류 안내",
+      "서버 주문정보 기반 Toss Payments 비회원 결제와 신청만 제출·결제·실패·취소·재결제 분기",
+      "신청조회·수정·환불·재결제 기능, 외부결제 주문의 온라인 처리 제한",
+      "데스크톱 결제 모달과 모바일 별도 결제 페이지, 가상 키보드 대응, 단체 테이블의 반응형 카드 전환",
+      "커밍순/본사이트 전환, 지정 시각 접수 UI 자동 오픈, 배경음악 제어",
+      "관리자 401 토큰 갱신 실패와 세션 만료 안내 중복 방지",
+      "테스트·운영 환경 활용 및 후속 행사 사이트 운영 문서 작성",
+    ],
+    architecture: [
+      "Next.js App Router 정적 빌드(output: export). 커밍순 / main / virtual-run / admin 영역과 레이아웃을 분리하고, 정적 빌드 결과물을 Docker·Nginx로 제공하는 팀 환경",
+      "공개 영역: fetch 공통 요청 함수와 서비스 모듈, 로컬 훅·상태, sessionStorage, Context",
+      "관리자 영역: 관리자 전용 요청 함수, React Query 서버 데이터 캐싱, Zustand 관리자 인증 상태. 공개·관리자 API 분리",
+      "공통 컴포넌트(PaymentWidget, SheetModal, KeyboardInset 등)와 공통 훅(useRegistrationOptions, useRegistrationOpen 등)",
+    ],
+    cases: [
+      {
+        title: "결제 페이지 이동과 실패 이후의 주문 상태 유지",
+        problem:
+          "모바일은 별도 결제 페이지로 이동하고 데스크톱은 시트 모달을 사용해, 페이지가 바뀌어도 주문정보를 전달해야 했습니다. 결제를 취소하거나 실패한 뒤에도 같은 신청 흐름에서 주문을 새로 만들지 않아야 했습니다.",
+        solution: [
+          "서버가 돌려준 주문번호·주문명·결제금액으로 공통 PaymentWidget의 비회원 결제 요청을 구성",
+          "sessionStorage로 결제 대기 정보를 전달하고, 같은 신청 흐름에서 이미 만든 주문 응답을 재사용",
+          "요청 중에는 버튼을 잠그고, 결제 성공 후 서버 승인이 끝나면 대기 정보를 삭제",
+          "신청조회에서 재결제한 경우 승인 후 조회 데이터를 갱신",
+        ],
+        result:
+          "페이지별 결제 처리 경로를 하나로 공유하고, 같은 신청 흐름에서 불필요한 신규 주문 요청을 제한했습니다. 결제 승인과 최종 주문 상태 검증은 백엔드와 PG사 책임입니다.",
+        flow: "신청 → 서버 주문정보 → sessionStorage → Toss 결제 → 취소·실패: 기존 주문정보 유지 / 성공: 서버 승인 → 대기정보 삭제",
+      },
+      {
+        title: "사이트 공개와 참가신청 시작 시각 분리",
+        problem:
+          "정적 빌드에서는 환경변수가 빌드 시점에 고정되어, 접수 시작 순간에 설정을 바꾸려면 다시 빌드해야 할 수 있었습니다.",
+        solution: [
+          "사이트 공개 모드와 참가신청 모드(종료 / 즉시 / 지정 시각), 예정 시각을 분리",
+          "현재 시각과 타이머로 예정 시각에 접수 UI를 자동으로 전환",
+        ],
+        result:
+          "미리 정해 둔 오픈 시각의 화면 전환에는 별도 재배포가 필요하지 않습니다. 설정값 자체를 바꿀 때는 재빌드가 필요하고, 실제 접수 가능 여부는 서버가 검증합니다.",
+      },
+      {
+        title: "모바일 가상 키보드와 결제 모달 대응",
+        problem:
+          "iOS Safari에서 가상 키보드가 올라오면 입력 필드와 버튼이 가려지고 빈 배경이 보였습니다. 결제 모달에서는 결제 위젯·약관 영역과 버튼 영역의 스크롤이 엉켰습니다.",
+        solution: [
+          "VisualViewport의 높이·offset과 포커스된 요소 위치로 화면 위치를 보정하고, 키보드 애니메이션 시점에 대응",
+          "결제 모달을 결제 위젯·약관 영역과 하단 결제 버튼 영역으로 분리",
+        ],
+        result: "키보드가 올라온 상태에서도 입력 영역과 결제 버튼에 접근할 수 있는 구조로 수정했습니다.",
+      },
+    ],
+    extras: [
+      "서버가 알려주는 신청 상태·정책에 따라 수정·환불·재결제 버튼을 분기. 외부결제 주문은 온라인 처리 제한. 권한 최종 판정은 서버",
+      "보호자 동의와 미성년 참가자 검증, 신청 옵션 API 실패 안내, 결제 전 확인 모달",
+      "관리자 401 처리: 갱신 잠금(refreshLock), 원 요청 재시도, 갱신 실패 시 세션 만료 안내 모달 중복 방지, 세션·Query 캐시 정리",
+      "브라우저 자동재생 정책에 맞춰 배경음악은 사용자 동작 이후 재생하고, 관리자 영역과 모달 상태에 따라 플레이어 제어",
+      "develop 테스트 / main 운영 배포 환경 활용. 인프라 구축은 팀 작업이며 프론트엔드 검증과 운영 문서 작성을 담당",
+    ],
+    images: [],
+    links: [],
+  },
+  {
+    id: "marvel-run-virtual",
+    title: "MARVEL RUN VIRTUAL",
+    period: "2026.11 ~ 현재",
+    category: "실무 · 러닝 기록·SNS 인증 서비스",
+    role: "프론트엔드 개발. 참가자 인증 및 관리자 검수 UI, 서버 판독 API 연동, 요구사항 협의",
+    summary:
+      "러닝 기록 및 SNS 인증 이미지 제출, AI 판독 결과 확인, 관리자 수동 검수 및 재제출을 지원하는 버추얼런 서비스",
+    highlights: [
+      "완주·키트 SNS·완주 SNS 인증 제출 UI",
+      "서버 AI 판독 결과와 관리자 수동 검수 화면 연결",
+      "인증 상태에 따른 재제출·제출 제한 처리",
+    ],
+    cardStack: ["Next.js", "React", "TypeScript", "TanStack Query", "Zustand", "REST API"],
+    stack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "REST API / fetch",
+      "Context API",
+      "sessionStorage",
+      "TanStack React Query (관리자)",
+      "Zustand (관리자)",
+      "이미지 업로드",
+      "Gemini 기반 서버 AI 판독 연동",
+    ],
+    overview:
+      "참가자가 러닝 기록이나 SNS 인증 이미지를 제출하고 인증 결과를 확인하는 서비스입니다. AI 자동 판독 결과와 관리자 수동 검수를 연결하고, 완주증과 리워드 관련 기능을 지원합니다. 기존 마블런과 저장소를 공유하며 버추얼런 전용 영역을 분리했습니다. AI 모델은 직접 개발하지 않았습니다.",
+    contributions: [
+      "완주 인증: 러닝 기록 스크린샷, 운동 날짜·기록 측정 기기 등 입력, 승인 이후 완주증 관련 UI",
+      "키트 SNS 인증: 기념품 인증 이미지와 필수 해시태그 등 검수 조건에 맞춘 제출 UI",
+      "완주 SNS 인증: 5km 이상 러닝 기록과 필수 해시태그 기준 안내, 게시물 이미지·링크 제출, 완주 승인 선행 조건",
+      "이미지 업로드, 개인정보 수집 및 자동 판독을 위한 국외 이전 동의 UI, 인증 결과와 반려 사유 표시",
+      "관리자 제출 이미지·판독 결과·상태 변경·검수 이력 UI, 자동 판독 실패 시 수동 검수 흐름",
+      "다중 주문, 구매자와 실제 참가자 데이터 구분, 취소 주문의 인증 제한, 차수별 인증 기간 표시",
+      "반려 이후 재제출, 진행 중·취소·이전 제출 상태에 따른 변경 제한",
+      "고객사·기획·백엔드와 차수, 인증 기간, 필수 해시태그, 완주증 표시 데이터, 배번호 정책 협의",
+    ],
+    architecture: [
+      "마블런과 같은 Next.js 저장소에서 버추얼런 전용 영역을 분리",
+      "참가자 화면은 fetch 기반 REST API, Context API, sessionStorage로 상태를 관리",
+      "관리자 검수 화면은 React Query로 서버 데이터를 캐싱하고 Zustand로 관리자 인증 상태를 관리",
+    ],
+    cases: [
+      {
+        title: "AI 판독 결과와 관리자 수동 검수 연결",
+        problem:
+          "자동 판독만으로 모든 제출을 처리할 수 없어서, 인증 조건을 충족하지 못한 경우와 판독 자체가 실패한 경우를 구분해야 했습니다.",
+        solution: [
+          "이미지 제출 API의 서버 응답을 참가자 화면과 관리자 검수 화면에 연동하고 판독 결과·사유를 표시",
+          "검수가 필요한 건은 관리자 수동 검수 흐름으로 연결",
+        ],
+        result: "참가자는 자동 판독 결과를 확인하고, 운영자는 같은 제출 건을 수동으로 검수할 수 있는 UI를 함께 제공합니다.",
+        flow: "이미지 제출 → 서버 AI 판독 → 조건 충족·미충족: 참가자 결과 안내 / 판독 실패·검수 필요: 관리자 수동 검수",
+      },
+      {
+        title: "다중 주문과 인증 화면 전환",
+        problem:
+          "한 구매자가 여러 티켓을 주문할 수 있고 구매자와 참가자 정보가 다를 수 있어, 인증 종류와 주문별 제출 가능 여부를 함께 관리해야 했습니다.",
+        solution: [
+          "구매자·참가자 데이터와 화면을 구분하고, 다중 주문 선택 UI와 취소 주문의 인증 제한을 적용",
+          "완주·SNS 인증 종류를 URL 쿼리에 반영하고 useSearchParams와 화면 상태를 동기화",
+        ],
+        result: "주문별 정보와 인증 종류를 구분해 보여주고, URL 기반 화면 전환과 뒤로가기 복원을 지원합니다.",
+      },
+      {
+        title: "인증 상태에 따른 재제출과 제출 제한",
+        problem:
+          "반려된 인증을 다시 제출하는 흐름과, 앞선 인증이 승인되기 전에는 다음 인증을 제출할 수 없는 순서를 UI에서 안내해야 했습니다.",
+        solution: [
+          "반려 사유를 표시하고, 다시 제출 버튼으로 입력 폼을 초기화해 재제출 모드로 전환",
+          "완주 인증 승인 전에는 완주 SNS 제출 버튼을 비활성화하고 선행 조건을 안내",
+        ],
+        result:
+          "인증 순서와 상태에 따른 사용자 동작을 UI에서 구분했습니다. 실제 제출 권한은 서버가 검증합니다.",
+      },
+    ],
+    extras: [
+      "보유 티켓을 차수별로 묶어 인증 가능 기간과 상태를 보여주는 아코디언 UI, 기간 경계 안내 개선",
+      "구매자·참가자 정보를 분리한 관리자 상세 및 마이페이지 주문 선택",
+      "검증 중·취소·이전 제출 건의 상태 변경 제한과 관리자 수동 검수",
+    ],
+    images: [],
+    links: [],
   },
   {
     id: "ksnet-kyc",
-    type: "real-service",
-    isRealService: true,
-    title: "KSNET CDD/KYC 본인인증 웹",
-    hook: "❝ 중간에 나가도 이어서 진행되는 단계별 본인인증 ❞",
-    hookSubtitle: "2026년 3월 한 달 동안 담당한 금융 본인인증 프론트엔드",
-    badges: ["#VanillaJS", "#단계별UI", "#상태유지", "#Vercel"],
-    shortDescription:
-      "KSNET 고객확인제도(CDD)와 신원 확인(KYC)을 위한 단계별 본인인증 웹의 프론트엔드를 바닐라 자바스크립트로 구현했습니다.",
-    role: "Frontend 개발",
-    period: "2026.03",
-    background:
-      "금융 고객확인은 약관 동의, 정보 입력, 신원 증명처럼 단계가 길고, 중간에 입력이 끊기면 사용자가 이탈하기 쉬운 흐름입니다.",
-    problem:
-      "페이지를 이동하면 이전 단계의 입력값이 사라지고, 모바일 기본 선택 UI는 화면을 가렸습니다. KSNET API 명세와 실제 응답이 다른 항목도 있어 검증이 그대로 맞지 않았습니다.",
-    myRole: [
-      "약관 동의, 정보 입력, 신원 증명으로 나뉜 인증 단계의 화면과 진행 흐름 구현",
-      "페이지를 옮겨도 입력이 남도록 sessionStorage로 단계별 상태를 유지",
-      "단계마다 입력 검증과 예외 처리를 두고, 모바일에서는 기본 select 대신 Bottom Sheet로 선택 UI를 교체",
-      "KSNET API 명세와 실제 응답이 어긋난 지점을 확인해 검증 로직을 맞춤",
-      "Vercel에 연결해 프론트엔드 배포를 자동화",
+    title: "KSNET KYC / 고객확인제도",
+    period: "2026.03 (1개월)",
+    category: "실무 · 선불지갑 고객확인 기능 개발",
+    team: "프론트엔드 2명",
+    role: "프론트엔드 개발. 단계형 인증 UI·API 연동·입력 검증, KSNET 웹서비스팀과 직접 이메일 협의",
+    summary:
+      "프레임워크 없이 단계형 금융 고객확인 UI를 구현하고, 서버 진행 상태 기반 재진입과 외부 API 응답 불일치에 대응했습니다.",
+    highlights: [
+      "SMS 인증부터 신분증 인증까지 단계형 MPA 구현",
+      "서버 진행 상태 기반 재진입과 입력값 복원",
+      "API 명세와 실제 서버 검증 규격 불일치를 직접 협의해 해결",
     ],
-    solution: [
-      "한 화면에 몰아넣지 않고 단계를 나눠, 지금 어디까지 왔는지 보이게 구성했습니다.",
-      "MPA로 페이지가 바뀌어도 sessionStorage에 단계 데이터를 남겨 입력값이 초기화되지 않게 했습니다.",
-      "Express와 바닐라 자바스크립트만으로 화면과 검증을 나눠, 단계를 추가해도 파일을 따라갈 수 있는 구조로 정리했습니다.",
-    ],
-    result: [
-      "프레임워크 없이 다단계 입력, 검증, 화면 전환을 직접 제어하는 인증 흐름을 한 달 안에 마무리했습니다.",
-      "사용자가 중간에 벗어났다가 돌아와도 이전 입력을 이어서 진행할 수 있게 되었습니다.",
-    ],
-    learnings: [
-      "KYC처럼 긴 입력은 기능 수보다, 단계를 나누고 입력 상태를 잃지 않는 것이 완료율에 더 가깝다는 것을 확인했습니다.",
-    ],
-    stack: ["Vanilla JS", "HTML", "CSS", "Express.js", "Vercel"],
+    cardStack: ["Vanilla JavaScript", "HTML5", "CSS3", "fetch API", "sessionStorage"],
+    stack: ["Vanilla JavaScript", "HTML5", "CSS3", "fetch API", "sessionStorage", "Vercel (테스트)", "GitHub"],
     overview:
-      "2026년 3월 한 달 동안, KSNET 고객확인(CDD/KYC) 본인인증 웹의 프론트엔드를 맡은 프로젝트입니다. React 없이 단계별 입력과 검증, 배포까지 직접 구성했습니다.",
-    myRoleSummary: [
-      "약관 동의, 정보 입력, 신원 증명으로 나뉜 인증 단계의 화면과 진행 흐름 구현",
-      "페이지를 옮겨도 입력이 남도록 sessionStorage로 단계별 상태를 유지",
-      "단계마다 입력 검증과 예외 처리를 두고, 모바일에서는 기본 select 대신 Bottom Sheet로 선택 UI를 교체",
-      "KSNET API 명세와 실제 응답이 어긋난 지점을 확인해 검증 로직을 맞춤",
-      "Vercel에 연결해 프론트엔드 배포를 자동화",
+      "선불지갑 서비스의 고객확인제도(KYC/CDD)를 단계별 HTML 페이지 기반 MPA 구조로 구현했습니다. SMS 인증부터 추가정보 입력, 1원 계좌 인증, 신분증 인증까지 UI와 단계 전환을 구현하고, KSNET 측 개발팀과 API 명세를 직접 협의했습니다. React·TypeScript 등 프레임워크는 사용하지 않았습니다.",
+    contributions: [
+      "별도 프레임워크·번들러 없이 HTML/CSS/JavaScript 기반 모바일 우선 UI",
+      "약관 동의 및 SMS 본인확인 → 개인·추가정보 → 1원 계좌 인증 → 신분증 인증 → 완료",
+      "거래코드와 단계 구분값 기반 공통 API 모듈",
+      "서버 진행 상태 기반 재진입, 응답 필드 불일치·누락 대응, 기존 입력값 복원",
+      "단계 간 데이터는 sessionStorage, 페이지별 임시값은 JavaScript 메모리로 관리",
+      "완료 결과를 호스트 앱에 form POST로 전달, 주소 검색 팝업의 부모 창 콜백 처리",
+      "국적·은행·통신사 선택 UI, 모바일 바텀시트, 한글 입력(IME) 대응, 주민등록번호 마스킹, 계좌번호 유효성 검사, 인증 타이머",
+      "KSNET 웹서비스팀과 API 규격 및 오류 원인 이메일 협의",
     ],
-    resultSummary:
-      "한 달 동안 바닐라 자바스크립트로 다단계 본인인증을 구현했습니다. 페이지를 이동해도 입력이 유지되고, 모바일에서도 선택을 끝까지 마칠 수 있는 흐름으로 정리했습니다.",
-    teamInfo: [{ role: "프론트엔드", count: 2 }],
+    architecture: [
+      "단계별 HTML MPA → 공통 KYC / Validation / CountdownTimer 유틸 → 공통 API 모듈 → 서버 프록시 → 외부 인증 API",
+      "공통 KYC 유틸: 단계 저장·복원, 페이지 이동, 오류 모달, 팝업과 콜백",
+      "공통 API 모듈: 거래코드별 API 요청을 하나로 관리. Validation: 입력 검증과 IME 대응",
+      "운영 프록시와 인증 토큰·서명·키 처리는 백엔드 책임",
+    ],
+    cases: [
+      {
+        title: "서버 인증 상태 기반 재진입과 입력값 복원",
+        problem:
+          "인증 도중 이탈했다가 다시 들어올 때 이미 끝낸 단계와 남은 단계를 구분해야 했고, 외부 API 응답 필드가 서로 다르거나 빠지는 경우가 있었습니다.",
+        solution: [
+          "SMS 인증 응답의 진행 단계 값을 기준으로 정상 진행 / 재개 화면 / 이미 완료 상태를 분기",
+          "서로 다른 응답 필드를 공통 형식으로 변환하고 이전 입력값을 복원",
+        ],
+        result: "서버가 알려준 인증 상태에 맞춰 재개 화면이나 완료 화면으로 이동합니다.",
+        flow: "SMS 인증 → 진행 상태 확인 → 신규: 정보 입력 / 중간 이탈: 인증 단계 복원 / 이미 완료: 완료 및 호스트 전달",
+      },
+      {
+        title: "API 명세와 서버 검증 규격 불일치 해결",
+        problem: "문서에 적힌 입력값 규격과 테스트 서버의 실제 검증 규격이 달라 인증이 실패했습니다.",
+        solution: [
+          "Network 탭에서 요청·응답을 비교해 불일치 지점을 확인",
+          "KSNET 웹서비스팀과 직접 협의해 입력 검증 로직을 수정",
+          "응답 필드 불일치에 폴백 처리, 재진입 시 누락되는 값을 이전 단계 데이터로 복원, 빈 값 때문에 서버 파싱 오류가 나는 전송값 보정",
+        ],
+        result: "명세와 실제 서버 동작의 차이를 확인하고, 협의한 규격에 맞게 검증과 전송값을 수정했습니다.",
+      },
+      {
+        title: "모바일 한글 입력과 페이지 이동 예외 처리",
+        problem:
+          "한글 조합 중에 실시간 정제·검증이 실행되어 입력이 깨졌고, 오류 모달이 뜨자마자 페이지가 이동해 내용을 읽을 수 없었습니다.",
+        solution: [
+          "composition 이벤트로 한글 조합 중에는 정제를 보류하고, 조합이 끝난 뒤 검증",
+          "오류 모달의 확인 콜백에서 페이지를 이동하도록 순서를 바꾸고 공통 오류 모달 패턴으로 통일",
+        ],
+        result: "한글 조합 중에도 입력이 유지되고, 오류 안내를 확인한 뒤 페이지가 이동합니다.",
+      },
+    ],
+    extras: [
+      "계좌 인증 결과 코드와 오류 유형에 따른 모달·인라인 메시지 분기, 계좌 인증 타이머",
+      "주민등록번호 실제 값과 마스킹 표시 값 분리 (beforeinput 활용)",
+      "모바일 주소 팝업이 스스로 닫히지 못할 때 부모 창에 닫기를 위임하고, 복귀 시 상태 동기화. safe-area·100dvh 적용",
+      "실소유자 조건에 따른 진행 차단 안내, 신분증 종류별 입력 필드와 제출 분기",
+    ],
+    images: [],
+    links: [],
   },
 ];
 
-export const skills = {
-  frontend: [
-    "React / Next.js(App Router)를 사용해 프로젝트 단위로 라우팅과 레이아웃을 설계합니다.",
-    "도메인 모델(프로젝트, 대회, 사용자 등)을 타입으로 정의해 컴포넌트 간 데이터 전달을 명확히 합니다.",
-  ],
-  styling: [
-    "Tailwind CSS로 색상/타이포 스케일을 정의하고 재사용 가능한 UI 컴포넌트를 구성합니다.",
-    "Figma에서 화면 플로우와 컴포넌트를 먼저 설계하고 이를 개발에 반영한 경험이 있습니다.",
-  ],
-  stateAndApi: [
-    "관리자 페이지에서 필터/검색/페이지네이션이 있는 테이블을 구현하며 URL 쿼리 기반 상태 관리를 사용한 경험이 있습니다.",
-    "로딩/에러/빈 상태를 별도로 설계하며 API 연동을 진행합니다.",
-  ],
-  etc: [
-    "Git / GitHub를 사용한 브랜치 기반 협업 경험",
-    "실제 서비스 운영 환경에서 발생하는 이슈를 확인하고 개선한 경험",
-  ],
-};
-
-export const experiences = {
-  frontend: [
-    "KSNET CDD/KYC 본인인증 웹 프론트엔드 개발 (2026.03)",
-    "전국마라톤협회(KMA) 메인/대회/어드민 웹사이트 리뉴얼 디자인 및 프론트엔드 개발",
-  ],
-  partTime: {
-    title: "올리브영 메이트 (2년 6개월)",
-    description:
-      "2년 6개월간 올리브영 메이트로 근무하며 다양한 고객을 직접 응대했고, 상황별로 문제를 빠르게 정리하고 해결하는 능력을 키웠습니다. 손님들이 무엇을 불편해하고 어떤 순간에 만족하는지 가까이에서 보면서, 서비스에서는 작은 화면·동선 차이가 경험을 크게 바꾼다는 걸 몸으로 배웠습니다.",
-    devConnection: [
-      "사용자가 어디에서 불편을 느끼는지 직접 보고 들은 경험 덕분에, 화면 설계 시 사용자의 시선과 행동을 자연스럽게 상상하게 되었습니다.",
-      "반복적으로 발생하는 문의 패턴을 보며, 프로세스나 화면 구조로 문제를 줄이는 방법을 고민하게 되었습니다.",
-      "바쁜 시간대에도 동료들과 역할을 나누고 소통한 경험이 있어, 개발에서도 기획/디자인/백엔드와의 협업을 자연스럽게 받아들입니다.",
-    ],
-  },
-};
-
+export const publicLinks = (project: Project) => project.links.filter((link) => link.public);

@@ -3,7 +3,6 @@ import { contactInfo } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
 
 const links = [
-  { label: "Phone", value: contactInfo.phone, href: `tel:${contactInfo.phone}` },
   { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
   { label: "GitHub", value: "github.com/Heoeunjin", href: contactInfo.github },
 ];
@@ -14,7 +13,7 @@ export default function ContactPage() {
       <PageHeader
         label="연락"
         title="Contact"
-        subtitle="프로젝트나 화면 구조가 궁금하면 편하게 연락 주세요."
+        subtitle="프로젝트나 구현 내용이 궁금하시면 편하게 연락 주세요."
       />
 
       <div className="space-y-3">

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { profile, projects } from "@/data/profile";
+import { capabilities, contactInfo, profile, projects } from "@/data/profile";
 import { Section } from "@/components/common/Section";
 import { ProjectCard } from "@/components/features/projects/ProjectCard";
 import { Reveal } from "@/components/motion/Reveal";
 
-const marquee = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vanilla JS", "Figma"];
+const marquee = ["React", "Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "Toss Payments", "Figma"];
 
 export default function Home() {
   const letters = "PORTFOLIO".split("");
@@ -14,22 +14,24 @@ export default function Home() {
       <section className="hero">
         <div className="hero-mast">
           <p className="hero-statement">
-            대회 사이트랑 관리자 화면을
+            서비스 설계부터 개발, 운영까지 경험한
             <br />
-            디자인부터 만들었습니다.
+            프론트엔드 개발자 허은진입니다.
           </p>
           <Link href="/projects/kma-marathon-renewal" className="hero-proof">
             <span className="hero-proof-kicker">실운영</span>
-            <span className="hero-proof-name">전국마라톤협회 웹 · 어드민</span>
+            <span className="hero-proof-name">전국마라톤협회 서비스 리뉴얼</span>
           </Link>
           <p className="hero-byline">
             <span>허은진</span>
             <span aria-hidden="true"> · </span>
             Frontend Developer
             <span aria-hidden="true"> · </span>
-            <a href="https://github.com/Heoeunjin" target="_blank" rel="noopener noreferrer">
+            <a href={contactInfo.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
+            <span aria-hidden="true"> · </span>
+            <a href={`mailto:${contactInfo.email}`}>Email</a>
           </p>
         </div>
 
@@ -63,21 +65,19 @@ export default function Home() {
         </div>
 
         <Reveal>
-          <p className="max-w-3xl text-2xl leading-snug font-medium text-[var(--ink)] md:text-4xl">
-            {profile.oneLiner}
+          <p className="max-w-3xl text-lg leading-relaxed font-medium text-[var(--ink)] md:text-2xl">
+            {profile.intro}
           </p>
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              ["2", "실제 운영 서비스"],
-              ["3+", "관리자 페이지"],
-              ["단독", "기획·디자인·프론트"],
-            ].map(([value, label]) => (
-              <div key={label} className="panel">
-                <p className="font-[family-name:var(--font-display)] text-4xl text-[var(--orange)]">{value}</p>
-                <p className="mt-1 text-sm text-[var(--ink)]/70">{label}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {capabilities.map((item) => (
+              <div key={item.title} className="panel">
+                <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--navy)]">
+                  {item.title}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]/70">{item.description}</p>
               </div>
             ))}
           </div>
@@ -87,21 +87,12 @@ export default function Home() {
           <div className="space-y-5">
             {projects.map((project, index) => (
               <Reveal key={project.id} delay={index * 70}>
-                <ProjectCard project={project} showPeriod />
+                <ProjectCard project={project} index={index} />
               </Reveal>
             ))}
           </div>
         </Section>
 
-        <Reveal>
-          <ul className="grid gap-3">
-            {profile.summary.map((line) => (
-              <li key={line} className="panel text-sm leading-relaxed text-[var(--ink)]/80">
-                {line}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </div>
   );
