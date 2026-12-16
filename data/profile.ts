@@ -173,6 +173,8 @@ export interface Project {
   period: string;
   category: string;
   team?: string;
+  /** 프론트엔드 작업 중 본인 기여도 (예: "60%") */
+  contribution?: string;
   role: string;
   iconSrc?: string;
   /** 목록 카드 대표 이미지 */
@@ -204,6 +206,7 @@ export const projects: Project[] = [
     period: "2025.07 ~ 현재",
     category: "실무 · 운영 서비스 리뉴얼",
     team: "프론트엔드 2명, 백엔드 2명",
+    contribution: "60%",
     role: "프론트엔드 개발 · UI/UX 설계. 메인·대회·관리자 UI/UX 설계, 관리자 화면 개발 및 API 연동 전담",
     iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
     thumbnail: "/projects/kma-marathon-renewal/home.webp",
@@ -347,6 +350,8 @@ export const projects: Project[] = [
     title: "MARVEL RUN 2026 공식 웹사이트",
     period: "2026.09 ~ 2026.10",
     category: "실무 · 오프라인 러닝 행사 신규 구축",
+    team: "프론트엔드 2명",
+    contribution: "50%",
     role: "프론트엔드 개발. 참가신청·결제·신청조회 UI 및 관리자 인증 연동, 모바일 UX·접수 일정 관리",
     thumbnail: "/projects/marvel-run/home.webp",
     summary:
@@ -464,6 +469,8 @@ export const projects: Project[] = [
     title: "MARVEL RUN VIRTUAL",
     period: "2026.11 ~ 현재",
     category: "실무 · 러닝 기록·SNS 인증 서비스",
+    team: "프론트엔드 2명",
+    contribution: "50%",
     role: "프론트엔드 개발. 참가자 인증 및 관리자 검수 UI, 서버 판독 API 연동, 요구사항 협의",
     thumbnail: "/projects/marvel-run-virtual/home.webp",
     summary:
@@ -580,6 +587,7 @@ export const projects: Project[] = [
     period: "2026.03 (1개월)",
     category: "실무 · 선불지갑 고객확인 기능 개발",
     team: "프론트엔드 2명",
+    contribution: "50%",
     role: "프론트엔드 개발. 단계형 인증 UI·API 연동·입력 검증, KSNET 웹서비스팀과 직접 이메일 협의",
     thumbnail: "/projects/ksnet-kyc/01-intro.webp",
     thumbnailShape: "portrait",

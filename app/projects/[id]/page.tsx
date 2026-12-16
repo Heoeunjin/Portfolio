@@ -195,6 +195,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     [
       ["기간", project.period],
       ["팀 구성", project.team],
+      ["기여도", project.contribution && `프론트엔드 ${project.contribution}`],
       ["역할", project.role],
     ] as [string, string | undefined][]
   ).filter((entry): entry is [string, string] => Boolean(entry[1]));
@@ -233,7 +234,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
 
-        <dl className="mt-10 grid border-y border-[var(--ink)]/15 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2.2fr)]">
+        <dl className="mt-10 grid border-y border-[var(--ink)]/15 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,2.4fr)]">
           {facts.map(([label, value], index) => (
             <div
               key={label}

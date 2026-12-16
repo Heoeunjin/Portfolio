@@ -44,6 +44,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-[var(--orange)]" />
             <span className="text-xs text-[var(--navy)]/70">
               {project.category} · {project.period}
+              {project.contribution && ` · 기여도 ${project.contribution}`}
             </span>
           </div>
 
