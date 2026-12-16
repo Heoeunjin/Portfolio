@@ -42,7 +42,7 @@ export default function AboutPage() {
             ["Education", `${education.school} ${education.major}`],
           ].map(([label, value]) => (
             <div key={label} className="panel">
-              <dt className="text-xs tracking-[0.16em] text-[var(--orange)] uppercase">{label}</dt>
+              <dt className="text-xs tracking-[0.16em] text-[var(--navy)] uppercase">{label}</dt>
               <dd className="mt-2 text-[var(--ink)]">{value}</dd>
             </div>
           ))}

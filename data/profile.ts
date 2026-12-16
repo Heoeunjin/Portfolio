@@ -158,6 +158,8 @@ export interface Project {
   team?: string;
   role: string;
   iconSrc?: string;
+  /** 목록 카드 대표 이미지 */
+  thumbnail?: string;
   /** 카드 한 줄 소개 */
   summary: string;
   /** 카드 핵심 기여 2~3줄 */
@@ -185,6 +187,7 @@ export const projects: Project[] = [
     team: "프론트엔드 2명, 백엔드 2명",
     role: "프론트엔드 개발 · UI/UX 설계. 메인·대회·관리자 UI/UX 설계, 관리자 화면 개발 및 API 연동 전담",
     iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
+    thumbnail: "/projects/kma-marathon-renewal/home.webp",
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 실제 서비스의 UI/UX 및 프론트엔드 리뉴얼",
     highlights: [
@@ -289,6 +292,7 @@ export const projects: Project[] = [
     period: "2026.09 ~ 2026.10",
     category: "실무 · 오프라인 러닝 행사 신규 구축",
     role: "프론트엔드 개발. 참가신청·결제·신청조회 UI 및 관리자 인증 연동, 모바일 UX·접수 일정 관리",
+    thumbnail: "/projects/marvel-run/home.webp",
     summary:
       "마블런 2026 공식 웹사이트의 개인·단체 참가신청, 비회원 결제, 신청조회 및 운영 일정 제어를 구현했습니다.",
     highlights: [
@@ -387,6 +391,7 @@ export const projects: Project[] = [
     period: "2026.11 ~ 현재",
     category: "실무 · 러닝 기록·SNS 인증 서비스",
     role: "프론트엔드 개발. 참가자 인증 및 관리자 검수 UI, 서버 판독 API 연동, 요구사항 협의",
+    thumbnail: "/projects/marvel-run-virtual/sns-verification.webp",
     summary:
       "러닝 기록 및 SNS 인증 이미지 제출, AI 판독 결과 확인, 관리자 수동 검수 및 재제출을 지원하는 버추얼런 서비스",
     highlights: [
@@ -479,6 +484,7 @@ export const projects: Project[] = [
     category: "실무 · 선불지갑 고객확인 기능 개발",
     team: "프론트엔드 2명",
     role: "프론트엔드 개발. 단계형 인증 UI·API 연동·입력 검증, KSNET 웹서비스팀과 직접 이메일 협의",
+    thumbnail: "/projects/ksnet-kyc/01-intro.webp",
     summary:
       "프레임워크 없이 단계형 금융 고객확인 UI를 구현하고, 서버 진행 상태 기반 재진입과 외부 API 응답 불일치에 대응했습니다.",
     highlights: [

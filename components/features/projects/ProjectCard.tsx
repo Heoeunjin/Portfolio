@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/profile";
 
@@ -8,23 +9,39 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
-    <Link href={`/projects/${project.id}`} className="project-card group">
-      <div className="flex gap-4">
-        <div className="card-bar w-1.5 shrink-0 rounded-full bg-[var(--orange)]" />
-        <div className="min-w-0 flex-1">
-          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--navy)]/60">
-            {index !== undefined && (
-              <span className="font-semibold text-[var(--navy)]">{String(index + 1).padStart(2, "0")}</span>
-            )}
-            <span>{project.category}</span>
-            <span aria-hidden="true">·</span>
-            <span>{project.period}</span>
+    <Link href={`/projects/${project.id}`} className="project-card group overflow-hidden !p-0">
+      <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        {project.thumbnail && (
+          <div className="relative aspect-[16/10] border-b border-[var(--navy)]/10 bg-[var(--mist)]/45 md:aspect-auto md:min-h-full md:border-r md:border-b-0">
+            <Image
+              src={project.thumbnail}
+              alt={`${project.title} 화면`}
+              fill
+              sizes="(max-width: 768px) 100vw, 40vw"
+              className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
+            />
           </div>
-          <h2 className="mb-2 text-2xl font-semibold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--navy)]">
+        )}
+
+        <div className="flex min-w-0 flex-col p-6 md:p-8">
+          <div className="mb-4 flex items-center gap-3">
+            {index !== undefined && (
+              <span className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[var(--navy)]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            )}
+            <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-[var(--orange)]" />
+            <span className="text-xs text-[var(--navy)]/70">
+              {project.category} · {project.period}
+            </span>
+          </div>
+
+          <h2 className="mb-3 text-2xl leading-snug font-bold tracking-tight text-[var(--ink)] md:text-[1.75rem]">
             {project.title}
           </h2>
-          <p className="mb-4 text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
-          <ul className="mb-4 space-y-1.5 text-sm text-[var(--ink)]/80">
+          <p className="mb-5 text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
+
+          <ul className="mb-5 space-y-1.5 text-sm text-[var(--ink)]/85">
             {project.highlights.map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--orange)]" />
@@ -32,17 +49,19 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               </li>
             ))}
           </ul>
-          <div className="mb-5 flex flex-wrap gap-1.5">
+
+          <div className="mb-6 flex flex-wrap gap-1.5">
             {project.cardStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-[var(--navy)]/10 bg-white px-2.5 py-1 text-[11px] text-[var(--navy)]"
+                className="rounded-full border border-[var(--navy)]/10 bg-[var(--paper)] px-2.5 py-1 text-[11px] text-[var(--navy)]"
               >
                 {tech}
               </span>
             ))}
           </div>
-          <p className="text-sm font-medium text-[var(--navy)] transition-transform group-hover:translate-x-1">
+
+          <p className="mt-auto text-sm font-semibold text-[var(--navy)] transition-transform group-hover:translate-x-1">
             자세히 보기 →
           </p>
         </div>

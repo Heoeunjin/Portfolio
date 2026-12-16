@@ -77,7 +77,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <dl className="mb-8 grid gap-3 text-sm sm:grid-cols-2">
         {meta.map(([label, value]) => (
           <div key={label} className="panel">
-            <dt className="text-xs tracking-[0.16em] text-[var(--orange)] uppercase">{label}</dt>
+            <dt className="text-xs tracking-[0.16em] text-[var(--navy)] uppercase">{label}</dt>
             <dd className="mt-2 leading-relaxed text-[var(--ink)]">{value}</dd>
           </div>
         ))}
@@ -114,7 +114,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {project.cases.map((item, index) => (
             <article key={item.title} className="panel space-y-4">
               <h3 className="text-lg font-semibold text-[var(--ink)]">
-                <span className="mr-2 text-[var(--orange)]">{String(index + 1).padStart(2, "0")}</span>
+                <span className="mr-2 text-[var(--navy)]">{String(index + 1).padStart(2, "0")}</span>
                 {item.title}
               </h3>
               <div className="grid gap-4 text-sm leading-relaxed md:grid-cols-3">

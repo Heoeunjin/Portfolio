@@ -26,7 +26,7 @@ export default function ContactPage() {
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
             >
-              <span className="text-xs tracking-[0.16em] text-[var(--orange)] uppercase">{item.label}</span>
+              <span className="text-xs tracking-[0.16em] text-[var(--navy)] uppercase">{item.label}</span>
               <span className="text-lg font-medium text-[var(--navy)] group-hover:underline">{item.value}</span>
             </a>
           </Reveal>
