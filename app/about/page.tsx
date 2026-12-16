@@ -10,6 +10,7 @@ import {
   type WorkPrinciple,
 } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
+import { CopyLink } from "@/components/common/CopyLink";
 
 /** 영문 라벨 + 남색 굵은 구분선. 프로젝트 상세 페이지와 같은 형식 */
 function AboutSection({ label, title, children }: { label: string; title: string; children: ReactNode }) {
@@ -88,12 +89,22 @@ export default function AboutPage() {
     [
       "연락처",
       <span key="contact" className="flex flex-col gap-1">
-        <a href={`mailto:${contactInfo.email}`} className="underline decoration-[var(--orange)] underline-offset-4">
+        <CopyLink
+          href={`mailto:${contactInfo.email}`}
+          copyText={contactInfo.email}
+          className="w-fit underline decoration-[var(--orange)] underline-offset-4"
+          toastClassName="top-1/2 left-full ml-3 -translate-y-1/2"
+        >
           {contactInfo.email}
-        </a>
-        <a href={contactInfo.phoneHref} className="underline decoration-[var(--orange)] underline-offset-4">
+        </CopyLink>
+        <CopyLink
+          href={contactInfo.phoneHref}
+          copyText={contactInfo.phone}
+          className="w-fit underline decoration-[var(--orange)] underline-offset-4"
+          toastClassName="top-1/2 left-full ml-3 -translate-y-1/2"
+        >
           {contactInfo.phone}
-        </a>
+        </CopyLink>
       </span>,
     ],
   ];

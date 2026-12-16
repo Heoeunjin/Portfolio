@@ -1,12 +1,16 @@
 import { PageHeader } from "@/components/common/PageHeader";
 import { contactInfo } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
+import { CopyLink } from "@/components/common/CopyLink";
 
 const links = [
-  { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
-  { label: "Phone", value: contactInfo.phone, href: contactInfo.phoneHref },
-  { label: "GitHub", value: "github.com/Heoeunjin", href: contactInfo.github },
+  { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}`, copy: true },
+  { label: "Phone", value: contactInfo.phone, href: contactInfo.phoneHref, copy: true },
+  { label: "GitHub", value: "github.com/Heoeunjin", href: contactInfo.github, copy: false },
 ];
+
+const cardClass =
+  "panel group flex items-center justify-between gap-4 transition-transform duration-300 hover:-translate-y-1";
 
 export default function ContactPage() {
   return (
@@ -20,16 +24,17 @@ export default function ContactPage() {
       <div className="space-y-3">
         {links.map((item, index) => (
           <Reveal key={item.label} delay={index * 80}>
-            <a
-              href={item.href}
-              className="panel group flex items-center justify-between gap-4 transition-transform duration-300 hover:-translate-y-1"
-              {...(item.href.startsWith("http")
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              <span className="text-xs tracking-[0.16em] text-[var(--navy)] uppercase">{item.label}</span>
-              <span className="text-lg font-medium text-[var(--navy)] group-hover:underline">{item.value}</span>
-            </a>
+            {item.copy ? (
+              <CopyLink href={item.href} copyText={item.value} className={cardClass} toastClassName="-top-3 right-6">
+                <span className="text-xs tracking-[0.16em] text-[var(--navy)] uppercase">{item.label}</span>
+                <span className="text-lg font-medium text-[var(--navy)] group-hover:underline">{item.value}</span>
+              </CopyLink>
+            ) : (
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
+                <span className="text-xs tracking-[0.16em] text-[var(--navy)] uppercase">{item.label}</span>
+                <span className="text-lg font-medium text-[var(--navy)] group-hover:underline">{item.value}</span>
+              </a>
+            )}
           </Reveal>
         ))}
       </div>
