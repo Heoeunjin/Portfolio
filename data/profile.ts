@@ -306,7 +306,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "",
-      site: "",
+      site: "https://mara1080.com/",
     },
   },
   {
@@ -634,8 +634,8 @@ export const projects: Project[] = [
       },
     ],
     links: {
-      github: "",
-      site: "",
+      github: "https://github.com/Heoeunjin/KSNET-CDD-Frontend-Deploy",
+      site: "https://ksnet-cdd-frontend.vercel.app/",
     },
   },
 ];
