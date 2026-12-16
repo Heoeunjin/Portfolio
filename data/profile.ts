@@ -417,7 +417,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "",
-      site: "",
+      site: "https://marathontest2026.duckdns.org",
     },
   },
   {
@@ -528,7 +528,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "",
-      site: "",
+      site: "https://marathontest2026.duckdns.org/virtual-run",
     },
   },
   {
