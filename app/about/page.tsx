@@ -87,9 +87,14 @@ export default function AboutPage() {
     ["학력", `${education.school} ${education.major}`],
     [
       "연락처",
-      <a key="email" href={`mailto:${contactInfo.email}`} className="underline decoration-[var(--orange)] underline-offset-4">
-        {contactInfo.email}
-      </a>,
+      <span key="contact" className="flex flex-col gap-1">
+        <a href={`mailto:${contactInfo.email}`} className="underline decoration-[var(--orange)] underline-offset-4">
+          {contactInfo.email}
+        </a>
+        <a href={contactInfo.phoneHref} className="underline decoration-[var(--orange)] underline-offset-4">
+          {contactInfo.phone}
+        </a>
+      </span>,
     ],
   ];
 

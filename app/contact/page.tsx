@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 const links = [
   { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
+  { label: "Phone", value: contactInfo.phone, href: contactInfo.phoneHref },
   { label: "GitHub", value: "github.com/Heoeunjin", href: contactInfo.github },
 ];
 

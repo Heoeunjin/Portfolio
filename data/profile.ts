@@ -58,6 +58,9 @@ export const workPrinciples: WorkPrinciple[] = [
 
 export const contactInfo = {
   email: "huhej0315@gmail.com",
+  /** 화면 표시용 / tel: 링크용 */
+  phone: "010-3364-9061",
+  phoneHref: "tel:+821033649061",
   github: "https://github.com/Heoeunjin",
 };
 
