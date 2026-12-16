@@ -312,6 +312,13 @@ export const projects: Project[] = [
     ],
     images: [
       {
+        title: "관리자 대시보드",
+        description: "문의·접수 대회·현금영수증 대기 현황과 방문자 추이를 한 화면에서 확인하는 관리자 첫 화면입니다.",
+        src: "/projects/kma-marathon-renewal/admin-dashboard.webp",
+        width: 2048,
+        height: 1143,
+      },
+      {
         title: "협회 메인 화면",
         description: "리뉴얼한 협회 메인 사이트 첫 화면과 주요 대회 일정 영역입니다.",
         src: "/projects/kma-marathon-renewal/home.webp",
@@ -324,20 +331,6 @@ export const projects: Project[] = [
         src: "/projects/kma-marathon-renewal/event-site.webp",
         width: 2000,
         height: 1117,
-      },
-      {
-        title: "관리자 대시보드",
-        description: "문의·접수 대회·현금영수증 대기 현황과 방문자 추이를 한 화면에서 확인하는 관리자 첫 화면입니다.",
-        src: "/projects/kma-marathon-renewal/admin-dashboard.webp",
-        width: 2048,
-        height: 1143,
-      },
-      {
-        title: "리뉴얼 이전 메인 화면",
-        description: "리뉴얼 전 협회 메인 사이트입니다.",
-        src: "/projects/kma-marathon-renewal/before.webp",
-        width: 2000,
-        height: 1821,
       },
     ],
     links: {
