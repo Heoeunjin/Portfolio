@@ -5,46 +5,61 @@ interface ProjectImageSectionProps {
   images: ProjectImage[];
 }
 
-export function ProjectImageSection({ images }: ProjectImageSectionProps) {
-  // 5장 이상은 세로형 모바일 화면 단계, 그 외는 가로형 데스크톱 화면
-  const isMobileFlow = images.length >= 5;
-  const gridCols = isMobileFlow
-    ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-    : images.length === 1
-      ? "grid-cols-1"
-      : "md:grid-cols-2";
-  const imageBox = isMobileFlow ? "h-72 md:h-80" : "aspect-[16/9]";
-  const imageSizes = isMobileFlow
-    ? "(max-width: 640px) 50vw, 20vw"
-    : images.length === 1
-      ? "(max-width: 768px) 100vw, 80vw"
-      : "(max-width: 768px) 100vw, 50vw";
-
+function ImageCaption({ image }: { image: ProjectImage }) {
   return (
-    <div className={`grid gap-6 ${gridCols}`}>
-      {images.map((image, index) => (
-        <div key={index} className="space-y-3">
-          <div
-            className={`relative overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm ${imageBox}`}
-          >
-            <Image
-              src={image.src}
-              alt={image.title}
-              fill
-              className="object-contain p-3"
-              sizes={imageSizes}
-            />
+    <div>
+      <h3 className="mb-1 text-sm font-semibold text-[var(--ink)]">{image.title}</h3>
+      <p className="text-sm leading-relaxed text-[var(--ink)]/70">{image.description}</p>
+    </div>
+  );
+}
+
+export function ProjectImageSection({ images }: ProjectImageSectionProps) {
+  // 5장 이상은 세로형 모바일 화면 단계: 작은 카드로 나란히 표시
+  if (images.length >= 5) {
+    return (
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+        {images.map((image) => (
+          <div key={image.src} className="space-y-3">
+            <div className="relative h-72 overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm md:h-80">
+              <Image
+                src={image.src}
+                alt={image.title}
+                fill
+                className="object-contain p-3"
+                sizes="(max-width: 640px) 50vw, 20vw"
+              />
+            </div>
+            <ImageCaption image={image} />
           </div>
-          <div>
-            <h3 className="mb-1 text-sm font-semibold text-[var(--ink)]">
-              {image.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-[var(--ink)]/70">
-              {image.description}
-            </p>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
+    );
+  }
+
+  // 데스크톱 화면: 첫 장은 크게, 나머지는 2열. 원본 비율 그대로 여백 없이 표시
+  return (
+    <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+      {images.map((image, index) => {
+        const featured = index === 0;
+        return (
+          <figure key={image.src} className={`space-y-4 ${featured ? "md:col-span-2" : ""}`}>
+            <div className="overflow-hidden rounded-2xl border border-[var(--navy)]/10 bg-white shadow-[0_18px_40px_-18px_rgba(23,53,110,0.35)]">
+              <Image
+                src={image.src}
+                alt={image.title}
+                width={image.width ?? 1600}
+                height={image.height ?? 900}
+                className="block h-auto w-full"
+                sizes={featured ? "(max-width: 768px) 100vw, 1100px" : "(max-width: 768px) 100vw, 550px"}
+              />
+            </div>
+            <figcaption>
+              <ImageCaption image={image} />
+            </figcaption>
+          </figure>
+        );
+      })}
     </div>
   );
 }

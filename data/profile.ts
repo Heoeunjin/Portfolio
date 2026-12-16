@@ -132,6 +132,9 @@ export interface ProjectImage {
   title: string;
   description: string;
   src: string;
+  /** 원본 가로·세로 픽셀. 있으면 상세 화면에서 원본 비율 그대로 표시 */
+  width?: number;
+  height?: number;
 }
 
 export interface ProjectLink {
@@ -275,21 +278,29 @@ export const projects: Project[] = [
         title: "협회 메인 화면",
         description: "리뉴얼한 협회 메인 사이트 첫 화면과 주요 대회 일정 영역입니다.",
         src: "/projects/kma-marathon-renewal/home.webp",
+        width: 2000,
+        height: 1498,
       },
       {
         title: "대회별 사이트",
         description: "관리자에 등록한 대회 정보로 구성되는 대회별 미니사이트 예시입니다.",
         src: "/projects/kma-marathon-renewal/event-site.webp",
+        width: 2000,
+        height: 1117,
       },
       {
         title: "관리자 대시보드",
         description: "문의·접수 대회·현금영수증 대기 현황과 방문자 추이를 한 화면에서 확인하는 관리자 첫 화면입니다.",
         src: "/projects/kma-marathon-renewal/admin-dashboard.webp",
+        width: 2048,
+        height: 1143,
       },
       {
         title: "리뉴얼 이전 메인 화면",
         description: "리뉴얼 전 협회 메인 사이트입니다.",
         src: "/projects/kma-marathon-renewal/before.webp",
+        width: 2000,
+        height: 1821,
       },
     ],
     links: [],
@@ -389,11 +400,15 @@ export const projects: Project[] = [
         title: "공식 웹사이트 메인",
         description: "MARVEL RUN 2026 공식 웹사이트 첫 화면입니다.",
         src: "/projects/marvel-run/home.webp",
+        width: 2048,
+        height: 1142,
       },
       {
         title: "결제 모달",
-        description: "신청 정보 확인 후 결제 수단을 선택하는 비회원 결제 모달입니다. 주문번호와 주소는 가렸습니다.",
+        description: "신청 정보 확인 후 결제 수단을 선택하는 비회원 결제 모달입니다.",
         src: "/projects/marvel-run/payment-modal.webp",
+        width: 2048,
+        height: 1139,
       },
     ],
     links: [],
@@ -486,16 +501,22 @@ export const projects: Project[] = [
         title: "버추얼런 메인",
         description: "마블 버추얼런 2026 서비스 첫 화면입니다.",
         src: "/projects/marvel-run-virtual/home.webp",
+        width: 2048,
+        height: 1143,
       },
       {
         title: "완주 SNS 인증 제출",
         description: "필수 해시태그 안내, 게시물 스크린샷 업로드와 링크 입력, 개인정보 수집·국외 이전 동의를 받는 제출 화면입니다.",
         src: "/projects/marvel-run-virtual/sns-verification.webp",
+        width: 2048,
+        height: 1141,
       },
       {
         title: "관리자 인증 검수",
-        description: "제출 이미지, 자동 판독 결과, 상태 이력을 보고 관리자가 인증 상태를 변경하는 화면입니다. 참가자 계정과 게시물 URL은 가렸습니다.",
+        description: "제출 이미지, 자동 판독 결과, 상태 이력을 보고 관리자가 인증 상태를 변경하는 화면입니다.",
         src: "/projects/marvel-run-virtual/admin-review.webp",
+        width: 2048,
+        height: 1143,
       },
     ],
     links: [],
