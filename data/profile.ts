@@ -184,7 +184,7 @@ export const projects: Project[] = [
     category: "실무 · 운영 서비스 리뉴얼",
     team: "프론트엔드 2명, 백엔드 2명",
     role: "프론트엔드 개발 · UI/UX 설계. 메인·대회·관리자 UI/UX 설계, 관리자 화면 개발 및 API 연동 전담",
-    iconSrc: "/kma/KmaIcon.jpeg",
+    iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 실제 서비스의 UI/UX 및 프론트엔드 리뉴얼",
     highlights: [
@@ -266,14 +266,19 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        title: "리뉴얼 이전 메인 화면",
-        description: "리뉴얼 전 협회 메인 사이트입니다.",
-        src: "/kma/before.png",
+        title: "협회 메인 화면",
+        description: "리뉴얼한 협회 메인 사이트 첫 화면과 주요 대회 일정 영역입니다.",
+        src: "/projects/kma-marathon-renewal/home.webp",
       },
       {
-        title: "리뉴얼 이후 메인 화면",
-        description: "리뉴얼한 협회 메인 사이트 첫 화면입니다.",
-        src: "/kma/after.jpeg",
+        title: "대회별 사이트",
+        description: "관리자에 등록한 대회 정보로 구성되는 대회별 미니사이트 예시입니다.",
+        src: "/projects/kma-marathon-renewal/event-site.webp",
+      },
+      {
+        title: "리뉴얼 이전 메인 화면",
+        description: "리뉴얼 전 협회 메인 사이트입니다.",
+        src: "/projects/kma-marathon-renewal/before.webp",
       },
     ],
     links: [],
@@ -367,7 +372,13 @@ export const projects: Project[] = [
       "브라우저 자동재생 정책에 맞춰 배경음악은 사용자 동작 이후 재생하고, 관리자 영역과 모달 상태에 따라 플레이어 제어",
       "develop 테스트 / main 운영 배포 환경 활용. 인프라 구축은 팀 작업이며 프론트엔드 검증과 운영 문서 작성을 담당",
     ],
-    images: [],
+    images: [
+      {
+        title: "공식 웹사이트 메인",
+        description: "MARVEL RUN 2026 공식 웹사이트 첫 화면입니다.",
+        src: "/projects/marvel-run/home.webp",
+      },
+    ],
     links: [],
   },
   {
@@ -452,7 +463,13 @@ export const projects: Project[] = [
       "구매자·참가자 정보를 분리한 관리자 상세 및 마이페이지 주문 선택",
       "검증 중·취소·이전 제출 건의 상태 변경 제한과 관리자 수동 검수",
     ],
-    images: [],
+    images: [
+      {
+        title: "완주 SNS 인증 제출",
+        description: "필수 해시태그 안내, 게시물 스크린샷 업로드와 링크 입력, 개인정보 수집·국외 이전 동의를 받는 제출 화면입니다.",
+        src: "/projects/marvel-run-virtual/sns-verification.webp",
+      },
+    ],
     links: [],
   },
   {
@@ -528,7 +545,33 @@ export const projects: Project[] = [
       "모바일 주소 팝업이 스스로 닫히지 못할 때 부모 창에 닫기를 위임하고, 복귀 시 상태 동기화. safe-area·100dvh 적용",
       "실소유자 조건에 따른 진행 차단 안내, 신분증 종류별 입력 필드와 제출 분기",
     ],
-    images: [],
+    images: [
+      {
+        title: "고객확인 시작",
+        description: "준비물 안내와 약관 동의",
+        src: "/projects/ksnet-kyc/01-intro.webp",
+      },
+      {
+        title: "기본정보 입력",
+        description: "이름·주민등록번호 마스킹·통신사 선택",
+        src: "/projects/ksnet-kyc/02-basic-info.webp",
+      },
+      {
+        title: "통신사 선택 바텀시트",
+        description: "모바일에서 기본 select 대신 바텀시트로 선택",
+        src: "/projects/ksnet-kyc/03-carrier-selection.webp",
+      },
+      {
+        title: "1원 계좌 인증",
+        description: "입금자명 숫자 확인과 인증 타이머",
+        src: "/projects/ksnet-kyc/04-account-verification.webp",
+      },
+      {
+        title: "인증 완료",
+        description: "단계별 완료 상태 안내",
+        src: "/projects/ksnet-kyc/05-complete.webp",
+      },
+    ],
     links: [],
   },
 ];

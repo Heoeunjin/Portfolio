@@ -8,11 +8,19 @@ interface ProjectImageSectionProps {
 export function ProjectImageSection({ images }: ProjectImageSectionProps) {
   // 이미지 개수에 따라 그리드 컬럼 수 결정
   const gridCols =
-    images.length === 2 ? "md:grid-cols-2" : images.length === 3 ? "md:grid-cols-3" : "md:grid-cols-1";
+    images.length >= 4
+      ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+      : images.length === 3
+        ? "md:grid-cols-3"
+        : images.length === 2
+          ? "md:grid-cols-2"
+          : "md:grid-cols-1";
 
   // 스크린샷은 크롭되면 아쉬우니, contain + 높이 고정으로 “보고서/비교” 느낌을 살림
   const imageHeight =
-    images.length === 2
+    images.length >= 4
+      ? "h-72 md:h-80"
+      : images.length === 2
       ? "h-80 md:h-[420px]"
       : images.length === 3
         ? "h-64 md:h-72"
@@ -31,7 +39,9 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
               fill
               className="object-contain p-3"
               sizes={
-                images.length === 2
+                images.length >= 4
+                  ? "(max-width: 640px) 50vw, 20vw"
+                  : images.length === 2
                   ? "(max-width: 768px) 100vw, 50vw"
                   : images.length === 3
                     ? "(max-width: 768px) 100vw, 33vw"
