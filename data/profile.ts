@@ -150,8 +150,21 @@ export interface ProjectCase {
   problem: string;
   solution: string[];
   result: string;
-  /** 흐름 도식 (텍스트) */
-  flow?: string;
+  /** 흐름 도식 단계. 마지막 단계가 강조 표시된다 */
+  flow?: FlowStep[];
+  /** 크게 보여줄 결과 수치 */
+  stats?: CaseStat[];
+}
+
+export interface FlowStep {
+  label: string;
+  detail?: string;
+}
+
+export interface CaseStat {
+  label: string;
+  value: string;
+  note?: string;
 }
 
 export interface Project {
@@ -200,7 +213,7 @@ export const projects: Project[] = [
     highlights: [
       "Figma 기반 메인·대회·관리자 UI/UX 설계",
       "관리자 화면 개발 및 API 연동·상태관리 담당",
-      "공통 조회 훅으로 대회 화면의 중복 조회 경로 정리",
+      "이미지 업로드 WebP 자동 압축으로 배너 용량 약 98% 감소",
     ],
     cardStack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "Figma"],
     stack: [
@@ -232,6 +245,27 @@ export const projects: Project[] = [
     ],
     cases: [
       {
+        title: "관리자 이미지 업로드 WebP 자동 압축",
+        problem:
+          "관리자가 올린 대회 배너가 원본 그대로 저장·제공되어, 배너 한 장이 19.9MB에 달했습니다. AWS 비용에서도 S3 비중이 가장 컸습니다.",
+        solution: [
+          "관리자 이미지 업로드 시 WebP 자동 압축 적용",
+          "신규 업로드부터 적용되므로, 방문량이 많은 대회 배너는 다시 업로드·저장해야 용량이 줄어드는 점을 함께 정리",
+        ],
+        result:
+          "19.9MB 배너가 352KB로 약 98% 줄었습니다. 팀의 CDN 적용과 함께 12월 예상 AWS 비용이 전월 대비 약 46% 감소했습니다 (2026.12.16 AWS 비용 예상치 기준).",
+        flow: [
+          { label: "관리자 이미지 업로드" },
+          { label: "WebP 자동 압축" },
+          { label: "저장 · 제공", detail: "19.9MB → 352KB" },
+        ],
+        stats: [
+          { label: "원본 JPG", value: "19.9MB" },
+          { label: "WebP 압축 후", value: "352KB", note: "약 98% 감소" },
+          { label: "12월 예상 AWS 비용", value: "-46%", note: "전월 대비, CDN 적용 포함" },
+        ],
+      },
+      {
         title: "공통 조회 훅으로 API 중복 호출 경로 제거",
         problem:
           "대회 레이아웃·히어로·참가신청 화면에서 대회 이미지, 대회 상세, 방문자 수를 각각 따로 요청하고 있었습니다.",
@@ -241,7 +275,12 @@ export const projects: Project[] = [
         ],
         result:
           "화면마다 흩어져 있던 조회 경로를 공통 훅과 서비스 중심으로 정리하고 중복 호출 경로를 제거했습니다.",
-        flow: "Layout / Hero / Registration → 공통 조회 훅 & queryKey → 공유 캐시 → API",
+        flow: [
+          { label: "Layout · Hero · Registration", detail: "화면마다 각각 요청" },
+          { label: "공통 조회 훅", detail: "publicEventQueryKeys로 통일" },
+          { label: "공유 캐시", detail: "같은 queryKey 캐시 공유" },
+          { label: "API", detail: "중복 호출 경로 제거" },
+        ],
       },
       {
         title: "관리자 파일 요청의 토큰 갱신 누락 보완",
@@ -252,21 +291,15 @@ export const projects: Project[] = [
           "인증 오류가 나면 갱신 후 재요청하는 흐름을 파일 요청에도 동일하게 적용",
         ],
         result: "공통 인증 처리를 거치지 않던 파일 요청 경로를 보완했습니다.",
-        flow: "Before: 개별 요청 → 갱신 누락 / After: 공통 래퍼 → 갱신 · 재요청",
-      },
-      {
-        title: "서버 검증 오류와 화면 참가자 번호 불일치 해결",
-        problem:
-          "단체 수정 요청에서 신청 소유자가 전송 목록에서 빠지기 때문에, 서버가 알려주는 오류 위치와 화면의 참가자 번호가 서로 달랐습니다.",
-        solution: [
-          "전송에서 제외된 항목을 고려해 서버 오류 인덱스를 화면의 참가자 번호로 바꾸는 매핑 처리",
-          "오류 메시지를 화면 번호 기준으로 표시",
+        flow: [
+          { label: "파일 요청", detail: "엑셀 다운로드 · 에디터 이미지 업로드" },
+          { label: "adminAuthFetch", detail: "만료 30초 전 미리 갱신" },
+          { label: "인증 오류 시", detail: "토큰 갱신 후 재요청" },
         ],
-        result:
-          "화면 [1: A, 2: 제외 대상, 3: C]를 [0: A, 1: C]로 전송했을 때, 서버의 1번 오류를 화면의 3번째 참가자로 정확히 안내합니다.",
       },
     ],
     extras: [
+      "단체 수정 시 전송에서 제외된 신청 소유자를 고려해 서버 검증 오류 인덱스를 화면 참가자 번호로 매핑",
       "종목 이름을 바꾸면 삭제로 처리되던 문제를 기존 종목 ID를 우선 참조해 수정으로 전송하도록 개선",
       "성별 값과 폼 값을 정규화하고, 알 수 없는 값을 특정 성별로 강제하지 않도록 처리",
       "관리자 대회 선택 드롭다운의 서버 검색·더보기를 공통 훅(useAdminEventSelect)으로 정리 (infinite query, debounce)",
@@ -368,7 +401,13 @@ export const projects: Project[] = [
         ],
         result:
           "페이지별 결제 처리 경로를 하나로 공유하고, 같은 신청 흐름에서 불필요한 신규 주문 요청을 제한했습니다. 결제 승인과 최종 주문 상태 검증은 백엔드와 PG사 책임입니다.",
-        flow: "신청 → 서버 주문정보 → sessionStorage → Toss 결제 → 취소·실패: 기존 주문정보 유지 / 성공: 서버 승인 → 대기정보 삭제",
+        flow: [
+          { label: "신청" },
+          { label: "서버 주문정보" },
+          { label: "sessionStorage", detail: "대기 주문정보 보관" },
+          { label: "Toss 결제" },
+          { label: "결과 처리", detail: "취소·실패: 주문정보 유지 / 성공: 서버 승인 후 대기정보 삭제" },
+        ],
       },
       {
         title: "사이트 공개와 참가신청 시작 시각 분리",
@@ -474,7 +513,11 @@ export const projects: Project[] = [
           "검수가 필요한 건은 관리자 수동 검수 흐름으로 연결",
         ],
         result: "참가자는 자동 판독 결과를 확인하고, 운영자는 같은 제출 건을 수동으로 검수할 수 있는 UI를 함께 제공합니다.",
-        flow: "이미지 제출 → 서버 AI 판독 → 조건 충족·미충족: 참가자 결과 안내 / 판독 실패·검수 필요: 관리자 수동 검수",
+        flow: [
+          { label: "이미지 제출" },
+          { label: "서버 AI 판독" },
+          { label: "결과 분기", detail: "충족·미충족: 참가자 결과 안내 / 판독 실패·검수 필요: 관리자 수동 검수" },
+        ],
       },
       {
         title: "다중 주문과 인증 화면 전환",
@@ -577,7 +620,11 @@ export const projects: Project[] = [
           "서로 다른 응답 필드를 공통 형식으로 변환하고 이전 입력값을 복원",
         ],
         result: "서버가 알려준 인증 상태에 맞춰 재개 화면이나 완료 화면으로 이동합니다.",
-        flow: "SMS 인증 → 진행 상태 확인 → 신규: 정보 입력 / 중간 이탈: 인증 단계 복원 / 이미 완료: 완료 및 호스트 전달",
+        flow: [
+          { label: "SMS 인증" },
+          { label: "진행 상태 확인" },
+          { label: "상태별 이동", detail: "신규: 정보 입력 / 중간 이탈: 인증 단계 복원 / 이미 완료: 완료 및 호스트 전달" },
+        ],
       },
       {
         title: "API 명세와 서버 검증 규격 불일치 해결",
