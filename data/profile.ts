@@ -2,8 +2,9 @@
  * 포트폴리오 콘텐츠 데이터
  *
  * 기준: 포트폴리오 웹사이트 콘텐츠 기획서 (2026.12.15)
- * - 공개가 확인된 링크만 `links`에 추가한다. 확인 전 링크와 작업용 메모는
- *   저장소에 올리지 않는 content-notes.local.md에 보관한다.
+ * - 각 프로젝트의 `links.github`, `links.site`에 공개 확인된 주소를 넣으면
+ *   상세 페이지에 버튼이 표시된다. 비워 두면 버튼이 숨겨진다.
+ *   확인 전 링크와 작업용 메모는 저장소에 올리지 않는 content-notes.local.md에 보관한다.
  * - 측정되지 않은 수치나 성과는 추가하지 않는다.
  */
 
@@ -137,11 +138,11 @@ export interface ProjectImage {
   height?: number;
 }
 
-export interface ProjectLink {
-  label: string;
-  url: string;
-  /** 공개 권한이 확인된 링크만 true */
-  public: boolean;
+export interface ProjectLinks {
+  /** GitHub 저장소 주소 (공개 저장소만) */
+  github: string;
+  /** 서비스·배포 사이트 주소 */
+  site: string;
 }
 
 export interface ProjectCase {
@@ -180,7 +181,7 @@ export interface Project {
   /** 상세 페이지 더보기 영역 */
   extras: string[];
   images: ProjectImage[];
-  links: ProjectLink[];
+  links: ProjectLinks;
 }
 
 export const projects: Project[] = [
@@ -303,7 +304,10 @@ export const projects: Project[] = [
         height: 1821,
       },
     ],
-    links: [],
+    links: {
+      github: "",
+      site: "",
+    },
   },
   {
     id: "marvel-run",
@@ -411,7 +415,10 @@ export const projects: Project[] = [
         height: 1139,
       },
     ],
-    links: [],
+    links: {
+      github: "",
+      site: "",
+    },
   },
   {
     id: "marvel-run-virtual",
@@ -519,7 +526,10 @@ export const projects: Project[] = [
         height: 1143,
       },
     ],
-    links: [],
+    links: {
+      github: "",
+      site: "",
+    },
   },
   {
     id: "ksnet-kyc",
@@ -623,8 +633,10 @@ export const projects: Project[] = [
         src: "/projects/ksnet-kyc/05-complete.webp",
       },
     ],
-    links: [],
+    links: {
+      github: "",
+      site: "",
+    },
   },
 ];
 
-export const publicLinks = (project: Project) => project.links.filter((link) => link.public);
