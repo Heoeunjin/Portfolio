@@ -160,6 +160,8 @@ export interface Project {
   iconSrc?: string;
   /** 목록 카드 대표 이미지 */
   thumbnail?: string;
+  /** 썸네일 원본 비율. 모바일 카드 이미지 영역 높이를 맞출 때 사용 (기본: wide) */
+  thumbnailShape?: "wide" | "standard" | "portrait";
   /** 카드 한 줄 소개 */
   summary: string;
   /** 카드 핵심 기여 2~3줄 */
@@ -188,6 +190,7 @@ export const projects: Project[] = [
     role: "프론트엔드 개발 · UI/UX 설계. 메인·대회·관리자 UI/UX 설계, 관리자 화면 개발 및 API 연동 전담",
     iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
     thumbnail: "/projects/kma-marathon-renewal/home.webp",
+    thumbnailShape: "standard",
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 실제 서비스의 UI/UX 및 프론트엔드 리뉴얼",
     highlights: [
@@ -505,6 +508,7 @@ export const projects: Project[] = [
     team: "프론트엔드 2명",
     role: "프론트엔드 개발. 단계형 인증 UI·API 연동·입력 검증, KSNET 웹서비스팀과 직접 이메일 협의",
     thumbnail: "/projects/ksnet-kyc/01-intro.webp",
+    thumbnailShape: "portrait",
     summary:
       "프레임워크 없이 단계형 금융 고객확인 UI를 구현하고, 서버 진행 상태 기반 재진입과 외부 API 응답 불일치에 대응했습니다.",
     highlights: [

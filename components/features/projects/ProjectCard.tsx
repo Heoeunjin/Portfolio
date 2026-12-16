@@ -2,6 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/profile";
 
+// 모바일에서는 이미지 비율에 맞춰 영역 높이를 정해 작게 보이지 않게 함
+const mobileAspect = {
+  wide: "aspect-[16/10]",
+  standard: "aspect-[4/3]",
+  portrait: "aspect-[4/5]",
+} as const;
+
 interface ProjectCardProps {
   project: Project;
   index?: number;
@@ -12,8 +19,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     <Link href={`/projects/${project.id}`} className="project-card group overflow-hidden !p-0">
       <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {project.thumbnail && (
-          <div className="relative aspect-[16/10] border-b border-[var(--navy)]/10 bg-[var(--paper)] md:aspect-auto md:min-h-full md:border-r md:border-b-0">
-            <div className="absolute inset-5 md:inset-7">
+          <div
+            className={`relative ${mobileAspect[project.thumbnailShape ?? "wide"]} border-b border-[var(--navy)]/10 bg-[var(--paper)] md:aspect-auto md:min-h-full md:border-r md:border-b-0`}
+          >
+            <div className="absolute inset-3 md:inset-7">
               <Image
                 src={project.thumbnail}
                 alt={`${project.title} 화면`}
