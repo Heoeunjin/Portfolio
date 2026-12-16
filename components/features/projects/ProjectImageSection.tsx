@@ -40,7 +40,9 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
   return (
     <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
       {images.map((image, index) => {
-        const featured = index === 0;
+        // 첫 장과, 2열에서 혼자 남는 마지막 장은 전체 폭으로 표시
+        const lastAlone = index === images.length - 1 && (images.length - 1) % 2 === 1;
+        const featured = index === 0 || lastAlone;
         return (
           <figure key={image.src} className={`space-y-4 ${featured ? "md:col-span-2" : ""}`}>
             <div className="overflow-hidden rounded-2xl border border-[var(--navy)]/10 bg-white shadow-[0_18px_40px_-18px_rgba(23,53,110,0.35)]">
