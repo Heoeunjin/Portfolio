@@ -190,10 +190,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     return notFound();
   }
 
-  const meta: [string, ReactNode][] = (
+  // 핵심 정보 한 줄. 유형은 상단 구분선 오른쪽에 표시
+  const facts = (
     [
       ["기간", project.period],
-      ["유형", project.category],
       ["팀 구성", project.team],
       ["역할", project.role],
     ] as [string, string | undefined][]
@@ -205,40 +205,48 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         ← 프로젝트 목록
       </Link>
 
-      {/* 헤더: 상단 구분선 + 왼쪽 제목, 오른쪽 기본 정보 표 */}
+      {/* 헤더: 상단 구분선 → 제목·요약 → 핵심 정보 한 줄 */}
       <header className="mb-20">
-        <div className="flex items-end justify-between border-b-2 border-[var(--navy)] pb-3">
+        <div className="flex items-end justify-between gap-4 border-b-2 border-[var(--navy)] pb-3">
           <p className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-[var(--navy)]">
             PROJECT {String(projectIndex + 1).padStart(2, "0")}
           </p>
-          <p className="text-sm text-[var(--ink)]/55">{project.period}</p>
+          <p className="text-right text-sm text-[var(--ink)]/55">{project.category}</p>
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
-          <div>
-            {project.iconSrc && (
-              <div className="relative mb-6 h-16 w-16 overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-white">
-                <Image
-                  src={project.iconSrc}
-                  alt={`${project.title} 아이콘`}
-                  fill
-                  sizes="64px"
-                  className="object-contain"
-                  priority
-                />
-              </div>
-            )}
-            <h1 className="text-4xl leading-tight font-bold tracking-tight text-[var(--ink)] md:text-5xl">
-              {project.title}
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
-            <div className="mt-8">
-              <ProjectLinks links={project.links} />
+        <div className="mt-10 flex items-start gap-5">
+          {project.iconSrc && (
+            <div className="relative mt-1 h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-white md:h-16 md:w-16">
+              <Image
+                src={project.iconSrc}
+                alt={`${project.title} 아이콘`}
+                fill
+                sizes="64px"
+                className="object-contain"
+                priority
+              />
             </div>
-          </div>
-          <div className="lg:pt-2">
-            <LabelTable rows={meta} />
-          </div>
+          )}
+          <h1 className="text-4xl leading-tight font-bold tracking-tight text-[var(--ink)] md:text-5xl">
+            {project.title}
+          </h1>
+        </div>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
+
+        <dl className="mt-10 grid border-y border-[var(--ink)]/15 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2.2fr)]">
+          {facts.map(([label, value], index) => (
+            <div
+              key={label}
+              className={`py-5 md:px-6 ${index === 0 ? "md:pl-0" : "border-t border-[var(--ink)]/15 md:border-t-0 md:border-l"}`}
+            >
+              <dt className="text-xs font-semibold text-[var(--navy)]">{label}</dt>
+              <dd className="mt-1.5 text-[15px] leading-relaxed text-[var(--ink)]/85">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-8">
+          <ProjectLinks links={project.links} />
         </div>
       </header>
 
