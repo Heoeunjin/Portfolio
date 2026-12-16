@@ -21,15 +21,14 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
         {images.map((image) => (
           <div key={image.src} className="space-y-3">
-            <div className="relative h-72 overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm md:h-80">
-              <Image
-                src={image.src}
-                alt={image.title}
-                fill
-                className="object-contain p-3"
-                sizes="(max-width: 640px) 50vw, 20vw"
-              />
-            </div>
+            <Image
+              src={image.src}
+              alt={image.title}
+              width={image.width ?? 680}
+              height={image.height ?? 1360}
+              className="block h-auto w-full rounded-xl shadow-[0_12px_30px_-14px_rgba(23,53,110,0.35)]"
+              sizes="(max-width: 640px) 50vw, 20vw"
+            />
             <ImageCaption image={image} />
           </div>
         ))}
