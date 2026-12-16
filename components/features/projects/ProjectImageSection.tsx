@@ -6,47 +6,33 @@ interface ProjectImageSectionProps {
 }
 
 export function ProjectImageSection({ images }: ProjectImageSectionProps) {
-  // 이미지 개수에 따라 그리드 컬럼 수 결정
-  const gridCols =
-    images.length >= 4
-      ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-      : images.length === 3
-        ? "md:grid-cols-3"
-        : images.length === 2
-          ? "md:grid-cols-2"
-          : "md:grid-cols-1";
-
-  // 스크린샷은 크롭되면 아쉬우니, contain + 높이 고정으로 “보고서/비교” 느낌을 살림
-  const imageHeight =
-    images.length >= 4
-      ? "h-72 md:h-80"
-      : images.length === 2
-      ? "h-80 md:h-[420px]"
-      : images.length === 3
-        ? "h-64 md:h-72"
-        : "h-80 md:h-[420px]";
+  // 5장 이상은 세로형 모바일 화면 단계, 그 외는 가로형 데스크톱 화면
+  const isMobileFlow = images.length >= 5;
+  const gridCols = isMobileFlow
+    ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+    : images.length === 1
+      ? "grid-cols-1"
+      : "md:grid-cols-2";
+  const imageBox = isMobileFlow ? "h-72 md:h-80" : "aspect-[16/9]";
+  const imageSizes = isMobileFlow
+    ? "(max-width: 640px) 50vw, 20vw"
+    : images.length === 1
+      ? "(max-width: 768px) 100vw, 80vw"
+      : "(max-width: 768px) 100vw, 50vw";
 
   return (
     <div className={`grid gap-6 ${gridCols}`}>
       {images.map((image, index) => (
         <div key={index} className="space-y-3">
           <div
-            className={`relative overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm ${imageHeight}`}
+            className={`relative overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm ${imageBox}`}
           >
             <Image
               src={image.src}
               alt={image.title}
               fill
               className="object-contain p-3"
-              sizes={
-                images.length >= 4
-                  ? "(max-width: 640px) 50vw, 20vw"
-                  : images.length === 2
-                  ? "(max-width: 768px) 100vw, 50vw"
-                  : images.length === 3
-                    ? "(max-width: 768px) 100vw, 33vw"
-                    : "(max-width: 768px) 100vw, 80vw"
-              }
+              sizes={imageSizes}
             />
           </div>
           <div>

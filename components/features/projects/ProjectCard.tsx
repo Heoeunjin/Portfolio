@@ -12,13 +12,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     <Link href={`/projects/${project.id}`} className="project-card group overflow-hidden !p-0">
       <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {project.thumbnail && (
-          <div className="relative aspect-[16/10] border-b border-[var(--navy)]/10 bg-[var(--mist)]/45 md:aspect-auto md:min-h-full md:border-r md:border-b-0">
+          <div className="relative aspect-[16/10] overflow-hidden border-b border-[var(--navy)]/10 bg-[var(--paper)] md:aspect-auto md:min-h-full md:border-r md:border-b-0">
             <Image
               src={project.thumbnail}
               alt={`${project.title} 화면`}
               fill
               sizes="(max-width: 768px) 100vw, 40vw"
-              className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
+              className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
         )}

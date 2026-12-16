@@ -279,6 +279,11 @@ export const projects: Project[] = [
         src: "/projects/kma-marathon-renewal/event-site.webp",
       },
       {
+        title: "관리자 대시보드",
+        description: "문의·접수 대회·현금영수증 대기 현황과 방문자 추이를 한 화면에서 확인하는 관리자 첫 화면입니다.",
+        src: "/projects/kma-marathon-renewal/admin-dashboard.webp",
+      },
+      {
         title: "리뉴얼 이전 메인 화면",
         description: "리뉴얼 전 협회 메인 사이트입니다.",
         src: "/projects/kma-marathon-renewal/before.webp",
@@ -382,6 +387,11 @@ export const projects: Project[] = [
         description: "MARVEL RUN 2026 공식 웹사이트 첫 화면입니다.",
         src: "/projects/marvel-run/home.webp",
       },
+      {
+        title: "결제 모달",
+        description: "신청 정보 확인 후 결제 수단을 선택하는 비회원 결제 모달입니다. 주문번호와 주소는 가렸습니다.",
+        src: "/projects/marvel-run/payment-modal.webp",
+      },
     ],
     links: [],
   },
@@ -391,7 +401,7 @@ export const projects: Project[] = [
     period: "2026.11 ~ 현재",
     category: "실무 · 러닝 기록·SNS 인증 서비스",
     role: "프론트엔드 개발. 참가자 인증 및 관리자 검수 UI, 서버 판독 API 연동, 요구사항 협의",
-    thumbnail: "/projects/marvel-run-virtual/sns-verification.webp",
+    thumbnail: "/projects/marvel-run-virtual/home.webp",
     summary:
       "러닝 기록 및 SNS 인증 이미지 제출, AI 판독 결과 확인, 관리자 수동 검수 및 재제출을 지원하는 버추얼런 서비스",
     highlights: [
@@ -470,9 +480,19 @@ export const projects: Project[] = [
     ],
     images: [
       {
+        title: "버추얼런 메인",
+        description: "마블 버추얼런 2026 서비스 첫 화면입니다.",
+        src: "/projects/marvel-run-virtual/home.webp",
+      },
+      {
         title: "완주 SNS 인증 제출",
         description: "필수 해시태그 안내, 게시물 스크린샷 업로드와 링크 입력, 개인정보 수집·국외 이전 동의를 받는 제출 화면입니다.",
         src: "/projects/marvel-run-virtual/sns-verification.webp",
+      },
+      {
+        title: "관리자 인증 검수",
+        description: "제출 이미지, 자동 판독 결과, 상태 이력을 보고 관리자가 인증 상태를 변경하는 화면입니다. 참가자 계정과 게시물 URL은 가렸습니다.",
+        src: "/projects/marvel-run-virtual/admin-review.webp",
       },
     ],
     links: [],
