@@ -53,7 +53,7 @@ export function Header() {
                 href={item.href}
                 className={`rounded-full px-3 py-1.5 text-[13px] transition-colors ${
                   active
-                    ? "bg-[var(--orange)] text-white"
+                    ? "bg-[var(--navy)] text-white"
                     : "text-[var(--navy)]/80 hover:bg-white hover:text-[var(--navy)]"
                 }`}
               >
@@ -87,7 +87,7 @@ export function Header() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-2xl px-4 py-3 text-sm ${
-                  active ? "bg-[var(--orange)] text-white" : "text-[var(--navy)]"
+                  active ? "bg-[var(--navy)] text-white" : "text-[var(--navy)]"
                 }`}
               >
                 {item.label}

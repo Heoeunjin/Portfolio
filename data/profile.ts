@@ -2,8 +2,9 @@
  * 포트폴리오 콘텐츠 데이터
  *
  * 기준: 포트폴리오 웹사이트 콘텐츠 기획서 (2026.12.15)
- * - 공개가 확인된 링크만 `links`에 추가한다. 확인 전 링크와 작업용 메모는
- *   저장소에 올리지 않는 content-notes.local.md에 보관한다.
+ * - 각 프로젝트의 `links.github`, `links.site`에 공개 확인된 주소를 넣으면
+ *   상세 페이지에 버튼이 표시된다. 비워 두면 버튼이 숨겨진다.
+ *   확인 전 링크와 작업용 메모는 저장소에 올리지 않는 content-notes.local.md에 보관한다.
  * - 측정되지 않은 수치나 성과는 추가하지 않는다.
  */
 
@@ -132,13 +133,16 @@ export interface ProjectImage {
   title: string;
   description: string;
   src: string;
+  /** 원본 가로·세로 픽셀. 있으면 상세 화면에서 원본 비율 그대로 표시 */
+  width?: number;
+  height?: number;
 }
 
-export interface ProjectLink {
-  label: string;
-  url: string;
-  /** 공개 권한이 확인된 링크만 true */
-  public: boolean;
+export interface ProjectLinks {
+  /** GitHub 저장소 주소 (공개 저장소만) */
+  github: string;
+  /** 서비스·배포 사이트 주소 */
+  site: string;
 }
 
 export interface ProjectCase {
@@ -158,6 +162,10 @@ export interface Project {
   team?: string;
   role: string;
   iconSrc?: string;
+  /** 목록 카드 대표 이미지 */
+  thumbnail?: string;
+  /** 썸네일 원본 비율. 모바일 카드 이미지 영역 높이를 맞출 때 사용 (기본: wide) */
+  thumbnailShape?: "wide" | "standard" | "portrait";
   /** 카드 한 줄 소개 */
   summary: string;
   /** 카드 핵심 기여 2~3줄 */
@@ -173,7 +181,7 @@ export interface Project {
   /** 상세 페이지 더보기 영역 */
   extras: string[];
   images: ProjectImage[];
-  links: ProjectLink[];
+  links: ProjectLinks;
 }
 
 export const projects: Project[] = [
@@ -185,6 +193,8 @@ export const projects: Project[] = [
     team: "프론트엔드 2명, 백엔드 2명",
     role: "프론트엔드 개발 · UI/UX 설계. 메인·대회·관리자 UI/UX 설계, 관리자 화면 개발 및 API 연동 전담",
     iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
+    thumbnail: "/projects/kma-marathon-renewal/home.webp",
+    thumbnailShape: "standard",
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 실제 서비스의 UI/UX 및 프론트엔드 리뉴얼",
     highlights: [
@@ -269,19 +279,35 @@ export const projects: Project[] = [
         title: "협회 메인 화면",
         description: "리뉴얼한 협회 메인 사이트 첫 화면과 주요 대회 일정 영역입니다.",
         src: "/projects/kma-marathon-renewal/home.webp",
+        width: 2000,
+        height: 1498,
       },
       {
         title: "대회별 사이트",
         description: "관리자에 등록한 대회 정보로 구성되는 대회별 미니사이트 예시입니다.",
         src: "/projects/kma-marathon-renewal/event-site.webp",
+        width: 2000,
+        height: 1117,
+      },
+      {
+        title: "관리자 대시보드",
+        description: "문의·접수 대회·현금영수증 대기 현황과 방문자 추이를 한 화면에서 확인하는 관리자 첫 화면입니다.",
+        src: "/projects/kma-marathon-renewal/admin-dashboard.webp",
+        width: 2048,
+        height: 1143,
       },
       {
         title: "리뉴얼 이전 메인 화면",
         description: "리뉴얼 전 협회 메인 사이트입니다.",
         src: "/projects/kma-marathon-renewal/before.webp",
+        width: 2000,
+        height: 1821,
       },
     ],
-    links: [],
+    links: {
+      github: "",
+      site: "https://mara1080.com/",
+    },
   },
   {
     id: "marvel-run",
@@ -289,6 +315,7 @@ export const projects: Project[] = [
     period: "2026.09 ~ 2026.10",
     category: "실무 · 오프라인 러닝 행사 신규 구축",
     role: "프론트엔드 개발. 참가신청·결제·신청조회 UI 및 관리자 인증 연동, 모바일 UX·접수 일정 관리",
+    thumbnail: "/projects/marvel-run/home.webp",
     summary:
       "마블런 2026 공식 웹사이트의 개인·단체 참가신청, 비회원 결제, 신청조회 및 운영 일정 제어를 구현했습니다.",
     highlights: [
@@ -377,9 +404,21 @@ export const projects: Project[] = [
         title: "공식 웹사이트 메인",
         description: "MARVEL RUN 2026 공식 웹사이트 첫 화면입니다.",
         src: "/projects/marvel-run/home.webp",
+        width: 2048,
+        height: 1142,
+      },
+      {
+        title: "결제 모달",
+        description: "신청 정보 확인 후 결제 수단을 선택하는 비회원 결제 모달입니다.",
+        src: "/projects/marvel-run/payment-modal.webp",
+        width: 2048,
+        height: 1139,
       },
     ],
-    links: [],
+    links: {
+      github: "",
+      site: "https://marathontest2026.duckdns.org",
+    },
   },
   {
     id: "marvel-run-virtual",
@@ -387,6 +426,7 @@ export const projects: Project[] = [
     period: "2026.11 ~ 현재",
     category: "실무 · 러닝 기록·SNS 인증 서비스",
     role: "프론트엔드 개발. 참가자 인증 및 관리자 검수 UI, 서버 판독 API 연동, 요구사항 협의",
+    thumbnail: "/projects/marvel-run-virtual/home.webp",
     summary:
       "러닝 기록 및 SNS 인증 이미지 제출, AI 판독 결과 확인, 관리자 수동 검수 및 재제출을 지원하는 버추얼런 서비스",
     highlights: [
@@ -465,12 +505,31 @@ export const projects: Project[] = [
     ],
     images: [
       {
+        title: "버추얼런 메인",
+        description: "마블 버추얼런 2026 서비스 첫 화면입니다.",
+        src: "/projects/marvel-run-virtual/home.webp",
+        width: 2048,
+        height: 1143,
+      },
+      {
         title: "완주 SNS 인증 제출",
         description: "필수 해시태그 안내, 게시물 스크린샷 업로드와 링크 입력, 개인정보 수집·국외 이전 동의를 받는 제출 화면입니다.",
         src: "/projects/marvel-run-virtual/sns-verification.webp",
+        width: 2048,
+        height: 1141,
+      },
+      {
+        title: "관리자 인증 검수",
+        description: "제출 이미지, 자동 판독 결과, 상태 이력을 보고 관리자가 인증 상태를 변경하는 화면입니다.",
+        src: "/projects/marvel-run-virtual/admin-review.webp",
+        width: 2048,
+        height: 1143,
       },
     ],
-    links: [],
+    links: {
+      github: "",
+      site: "https://marathontest2026.duckdns.org/virtual-run",
+    },
   },
   {
     id: "ksnet-kyc",
@@ -479,6 +538,8 @@ export const projects: Project[] = [
     category: "실무 · 선불지갑 고객확인 기능 개발",
     team: "프론트엔드 2명",
     role: "프론트엔드 개발. 단계형 인증 UI·API 연동·입력 검증, KSNET 웹서비스팀과 직접 이메일 협의",
+    thumbnail: "/projects/ksnet-kyc/01-intro.webp",
+    thumbnailShape: "portrait",
     summary:
       "프레임워크 없이 단계형 금융 고객확인 UI를 구현하고, 서버 진행 상태 기반 재진입과 외부 API 응답 불일치에 대응했습니다.",
     highlights: [
@@ -572,8 +633,10 @@ export const projects: Project[] = [
         src: "/projects/ksnet-kyc/05-complete.webp",
       },
     ],
-    links: [],
+    links: {
+      github: "https://github.com/Heoeunjin/KSNET-CDD-Frontend-Deploy",
+      site: "https://ksnet-cdd-frontend.vercel.app/",
+    },
   },
 ];
 
-export const publicLinks = (project: Project) => project.links.filter((link) => link.public);

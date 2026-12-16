@@ -5,60 +5,60 @@ interface ProjectImageSectionProps {
   images: ProjectImage[];
 }
 
-export function ProjectImageSection({ images }: ProjectImageSectionProps) {
-  // 이미지 개수에 따라 그리드 컬럼 수 결정
-  const gridCols =
-    images.length >= 4
-      ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-      : images.length === 3
-        ? "md:grid-cols-3"
-        : images.length === 2
-          ? "md:grid-cols-2"
-          : "md:grid-cols-1";
-
-  // 스크린샷은 크롭되면 아쉬우니, contain + 높이 고정으로 “보고서/비교” 느낌을 살림
-  const imageHeight =
-    images.length >= 4
-      ? "h-72 md:h-80"
-      : images.length === 2
-      ? "h-80 md:h-[420px]"
-      : images.length === 3
-        ? "h-64 md:h-72"
-        : "h-80 md:h-[420px]";
-
+function ImageCaption({ image }: { image: ProjectImage }) {
   return (
-    <div className={`grid gap-6 ${gridCols}`}>
-      {images.map((image, index) => (
-        <div key={index} className="space-y-3">
-          <div
-            className={`relative overflow-hidden rounded-2xl border border-white bg-white/80 shadow-sm ${imageHeight}`}
-          >
+    <div>
+      <h3 className="mb-1 text-sm font-semibold text-[var(--ink)]">{image.title}</h3>
+      <p className="text-sm leading-relaxed text-[var(--ink)]/70">{image.description}</p>
+    </div>
+  );
+}
+
+export function ProjectImageSection({ images }: ProjectImageSectionProps) {
+  // 5장 이상은 세로형 모바일 화면 단계: 작은 카드로 나란히 표시
+  if (images.length >= 5) {
+    return (
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+        {images.map((image) => (
+          <div key={image.src} className="space-y-3">
             <Image
               src={image.src}
               alt={image.title}
-              fill
-              className="object-contain p-3"
-              sizes={
-                images.length >= 4
-                  ? "(max-width: 640px) 50vw, 20vw"
-                  : images.length === 2
-                  ? "(max-width: 768px) 100vw, 50vw"
-                  : images.length === 3
-                    ? "(max-width: 768px) 100vw, 33vw"
-                    : "(max-width: 768px) 100vw, 80vw"
-              }
+              width={image.width ?? 680}
+              height={image.height ?? 1360}
+              className="block h-auto w-full rounded-xl shadow-[0_12px_30px_-14px_rgba(23,53,110,0.35)]"
+              sizes="(max-width: 640px) 50vw, 20vw"
             />
+            <ImageCaption image={image} />
           </div>
-          <div>
-            <h3 className="mb-1 text-sm font-semibold text-[var(--ink)]">
-              {image.title}
-            </h3>
-            <p className="text-sm leading-relaxed text-[var(--ink)]/70">
-              {image.description}
-            </p>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
+    );
+  }
+
+  // 데스크톱 화면: 첫 장은 크게, 나머지는 2열. 원본 비율 그대로 여백 없이 표시
+  return (
+    <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+      {images.map((image, index) => {
+        const featured = index === 0;
+        return (
+          <figure key={image.src} className={`space-y-4 ${featured ? "md:col-span-2" : ""}`}>
+            <div className="overflow-hidden rounded-2xl border border-[var(--navy)]/10 bg-white shadow-[0_18px_40px_-18px_rgba(23,53,110,0.35)]">
+              <Image
+                src={image.src}
+                alt={image.title}
+                width={image.width ?? 1600}
+                height={image.height ?? 900}
+                className="block h-auto w-full"
+                sizes={featured ? "(max-width: 768px) 100vw, 1100px" : "(max-width: 768px) 100vw, 550px"}
+              />
+            </div>
+            <figcaption>
+              <ImageCaption image={image} />
+            </figcaption>
+          </figure>
+        );
+      })}
     </div>
   );
 }

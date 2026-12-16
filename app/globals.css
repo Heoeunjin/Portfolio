@@ -120,7 +120,7 @@ body {
 }
 
 .hero-proof-kicker {
-  color: var(--orange);
+  color: var(--navy);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.35;
@@ -221,8 +221,8 @@ body {
 .project-card {
   display: block;
   border-radius: 1.6rem;
-  border: 1px solid rgba(23, 53, 110, 0.1);
-  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(23, 53, 110, 0.14);
+  background: #fff;
   padding: 1.4rem 1.4rem 1.3rem;
   box-shadow: 0 16px 40px rgba(23, 53, 110, 0.06);
   transition:
@@ -327,7 +327,7 @@ button:focus-visible {
     animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
     animation-fill-mode: both;
     animation-timeline: view();
-    animation-range: entry 0% cover 40%;
+    animation-range: entry 0% entry 70%;
   }
 }
 
