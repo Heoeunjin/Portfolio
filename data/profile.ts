@@ -15,17 +15,52 @@ export const profile = {
   headline: "서비스 설계부터 개발, 운영까지 경험한 프론트엔드 개발자 허은진입니다.",
   intro:
     "React와 Next.js로 실제 운영 서비스를 개발합니다. 응답 유실·세션 만료 같은 예외 상황에서도 데이터와 화면이 어긋나지 않게 만들고, 이미지 전송량과 중복 요청처럼 측정할 수 있는 문제를 찾아 줄입니다.",
-  about: [
-    "React, Next.js, TypeScript를 기반으로 사용자 웹사이트와 관리자 시스템을 개발해 왔습니다.",
-    "Figma를 활용한 UI/UX 설계, 단계형 신청과 OTP 인증, 토스페이먼츠 결제 연동, 서버 데이터 관리, 오류 대응까지 실제 서비스 개발 과정에 참여했습니다.",
-    "기능의 정상 흐름뿐 아니라 타임아웃·재시도·세션 만료 같은 예외 상황에서도 중복 처리 없이 사용자가 작업을 이어갈 수 있도록 구현합니다. 관리자 환불에서 응답이 유실되면 새 요청 대신 같은 요청 ID로 결과를 다시 조회하게 한 것이 그 예입니다.",
-    "Network 탭과 HAR로 문제를 먼저 확인하고 개선합니다. 기기별 이미지 1장 로드와 업로드 WebP 압축으로 배너 용량을 약 98% 줄였고, 참가신청 구간의 중복 API 호출을 14회에서 1회로 줄였습니다.",
-    "고객사와 요구사항을 협의하고 백엔드 개발자와 API 계약 및 예외 상황을 조율한 경험이 있습니다.",
-  ],
+  /** About 상단 한 줄 소개 */
+  aboutLead: "결제·환불·인증처럼 실수하면 안 되는 흐름을, 예외 상황까지 설계하고 수치로 확인하며 만듭니다.",
 };
+
+export interface WorkPrinciple {
+  title: string;
+  description: string;
+  /** 근거. value가 있으면 수치로 크게 표시 */
+  proofs: { value?: string; label: string }[];
+}
+
+/** About 일하는 방식 */
+export const workPrinciples: WorkPrinciple[] = [
+  {
+    title: "예외 상황까지 설계합니다",
+    description:
+      "정상 흐름만이 아니라 응답 유실, 타임아웃, 세션 만료처럼 어긋나기 쉬운 순간을 먼저 정리하고, 그때도 데이터가 중복되거나 사용자가 막히지 않게 구현합니다.",
+    proofs: [
+      { label: "응답이 유실돼도 같은 요청 ID로 결과만 다시 조회해 중복 환불 방지" },
+      { label: "토큰 갱신 실패와 재요청 실패를 나누고, 세션 만료 모달이 다시 열리는 레이스 컨디션 해결" },
+    ],
+  },
+  {
+    title: "측정하고 개선합니다",
+    description: "Network 탭과 HAR로 문제를 먼저 확인하고, 개선 전후를 같은 기준으로 비교합니다.",
+    proofs: [
+      { value: "98%", label: "기기별 이미지 1장 로드·업로드 WebP 압축으로 배너 용량 감소" },
+      { value: "14 → 1회", label: "참가신청 구간 이미지 API 중복 호출" },
+    ],
+  },
+  {
+    title: "설계부터 운영까지 함께합니다",
+    description:
+      "Figma로 화면을 설계하고, 고객사·백엔드와 정책과 API 계약을 조율하며, 운영 중 생긴 오류를 직접 재현하고 수정합니다.",
+    proofs: [
+      { label: "메인·대회·관리자 UI/UX를 Figma로 설계하고 개발까지 담당" },
+      { label: "SMS 장애 시 배포 없이 인증을 끌 수 있는 운영 정책을 백엔드와 함께 설계" },
+    ],
+  },
+];
 
 export const contactInfo = {
   email: "huhej0315@gmail.com",
+  /** 화면 표시용 / tel: 링크용 */
+  phone: "010-3364-9061",
+  phoneHref: "tel:+821033649061",
   github: "https://github.com/Heoeunjin",
 };
 
