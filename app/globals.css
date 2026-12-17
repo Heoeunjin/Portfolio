@@ -28,6 +28,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
+  /* 한글이 단어 중간에서 줄바꿈되지 않도록 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .site-shell {
