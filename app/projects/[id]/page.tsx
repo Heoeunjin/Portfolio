@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { projects } from "@/data/profile";
 import type { CaseStat, FlowStep, ProjectCase } from "@/data/profile";
+import { CaseCharts } from "@/components/features/projects/CaseCharts";
 import { ProjectImageSection } from "@/components/features/projects/ProjectImageSection";
 import { ProjectLinks } from "@/components/features/projects/ProjectLinks";
 
@@ -168,9 +169,9 @@ function CaseBlock({ item, index }: { item: ProjectCase; index: number }) {
         </h3>
       </div>
 
-      <div className={`grid gap-8 ${item.stats ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]" : ""}`}>
+      <div className={`grid gap-8 ${item.charts || item.stats ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]" : ""}`}>
         <LabelTable rows={rows} />
-        {item.stats && <StatTiles stats={item.stats} />}
+        {item.charts ? <CaseCharts charts={item.charts} /> : item.stats && <StatTiles stats={item.stats} />}
       </div>
 
       {item.flow && (

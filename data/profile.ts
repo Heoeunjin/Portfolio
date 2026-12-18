@@ -212,7 +212,32 @@ export interface ProjectCase {
   flow?: FlowStep[];
   /** 크게 보여줄 결과 수치 */
   stats?: CaseStat[];
+  /** 결과 수치를 그래프로 보여줄 때 사용. 있으면 stats 대신 표시된다 */
+  charts?: CaseChart[];
 }
+
+/** 전·후 비교 막대 그래프. 마지막 막대가 강조 표시된다 */
+export interface BarChart {
+  type: "bars";
+  title: string;
+  bars: { label: string; value: number; display: string }[];
+  /** 강조 막대 옆 배지로 보여줄 변화량 (예: "약 98% 감소") */
+  change?: string;
+  note?: string;
+}
+
+/** 개선 전 → 개선 후 두 점을 화살표로 잇는 그래프 */
+export interface SlopeChart {
+  type: "slope";
+  title: string;
+  before: { label: string; value: number; display: string };
+  after: { label: string; value: number; display: string };
+  /** 화살표 옆 배지로 보여줄 변화량 (예: "약 93% 감소") */
+  change?: string;
+  note?: string;
+}
+
+export type CaseChart = BarChart | SlopeChart;
 
 export interface FlowStep {
   label: string;
@@ -320,18 +345,34 @@ export const projects: Project[] = [
         flow: [
           { label: "기기 판별", detail: "768px 기준" },
           { label: "이미지 1장 preload · 렌더", detail: "같은 URL로 캐시 재사용" },
-          { label: "업로드 리사이즈 · WebP", detail: "19.9MB → 352KB" },
+          { label: "업로드 리사이즈 · WebP", detail: "이미지 종류별 프리셋" },
         ],
-        stats: [
-          { label: "원본 JPG 배너", value: "19.9MB" },
-          { label: "WebP 압축 후", value: "352KB", note: "약 98% 감소" },
-          { label: "12월 예상 AWS 비용", value: "-46%", note: "전월 대비, CDN 적용 포함" },
+        charts: [
+          {
+            type: "bars",
+            title: "배너 이미지 용량",
+            change: "약 98% 감소",
+            bars: [
+              { label: "원본 JPG", value: 19900, display: "19.9MB" },
+              { label: "WebP 압축 후", value: 352, display: "352KB" },
+            ],
+          },
+          {
+            type: "bars",
+            title: "AWS 비용 (전월 대비)",
+            change: "약 46% 감소",
+            bars: [
+              { label: "전월", value: 100, display: "100%" },
+              { label: "12월 예상", value: 54, display: "54%" },
+            ],
+            note: "팀의 CDN 적용 포함, 2026.12.16 예상치 기준",
+          },
         ],
       },
       {
         title: "참가신청 구간 API 중복 호출 제거",
         problem:
-          "HAR로 분석해 보니 메인에서 개인 신청 폼까지 가는 동안 GET 요청이 45회 발생했고, 그중 메인 이미지 API만 14번 중복 호출됐습니다. 레이아웃·헤더·결제 정보 영역이 같은 API를 각자 요청했고, 대회 페이지에서 쓰지 않는 메인용 방문자 수도 호출하고 있었습니다.",
+          "HAR로 분석해 보니 메인에서 개인 신청 폼까지 가는 동안 GET 요청이 45회 발생했고, 그중 대회 이미지 API만 14번 중복 호출됐습니다. 레이아웃·헤더·결제 정보 영역이 같은 API를 각자 요청했고, 대회 페이지에서 쓰지 않는 메인용 방문자 수도 호출하고 있었습니다.",
         solution: [
           "React Query 공통 조회 훅을 만들고 queryKey를 통일해, 한 번 불러온 결과를 여러 컴포넌트가 함께 사용",
           "마감·결제 정보가 늦게 반영되지 않도록 신청 구간의 staleTime은 30초로 짧게 설정",
@@ -345,9 +386,15 @@ export const projects: Project[] = [
           { label: "캐시 공유", detail: "신청 구간 staleTime 30초" },
           { label: "API 1회 호출" },
         ],
-        stats: [
-          { label: "개선 전 GET 요청", value: "45회", note: "메인 → 개인 신청 폼" },
-          { label: "메인 이미지 API 호출", value: "14 → 1회", note: "중복 호출 제거" },
+        charts: [
+          {
+            type: "slope",
+            title: "대회 이미지 API 호출",
+            change: "약 93% 감소",
+            before: { label: "개선 전", value: 14, display: "14회" },
+            after: { label: "개선 후", value: 1, display: "1회" },
+            note: "개선 전 기준: 전체 GET 요청 45회 중 이 API가 14회 (메인 → 개인 신청 폼, HAR 분석)",
+          },
         ],
       },
       {
