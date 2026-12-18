@@ -351,7 +351,7 @@ export const projects: Project[] = [
       {
         title: "참가신청 구간 API 중복 호출 제거",
         problem:
-          "HAR로 분석해 보니 메인에서 개인 신청 폼까지 가는 동안 GET 요청이 45회 발생했고, 그중 메인 이미지 API만 14번 중복 호출됐습니다. 레이아웃·헤더·결제 정보 영역이 같은 API를 각자 요청했고, 대회 페이지에서 쓰지 않는 메인용 방문자 수도 호출하고 있었습니다.",
+          "HAR로 분석해 보니 메인에서 개인 신청 폼까지 가는 동안 GET 요청이 45회 발생했고, 그중 대회 이미지 API만 14번 중복 호출됐습니다. 레이아웃·헤더·결제 정보 영역이 같은 API를 각자 요청했고, 대회 페이지에서 쓰지 않는 메인용 방문자 수도 호출하고 있었습니다.",
         solution: [
           "React Query 공통 조회 훅을 만들고 queryKey를 통일해, 한 번 불러온 결과를 여러 컴포넌트가 함께 사용",
           "마감·결제 정보가 늦게 반영되지 않도록 신청 구간의 staleTime은 30초로 짧게 설정",
@@ -368,11 +368,11 @@ export const projects: Project[] = [
         charts: [
           {
             type: "slope",
-            title: "메인 이미지 API 호출",
+            title: "대회 이미지 API 호출",
             change: "약 93% 감소",
             before: { label: "개선 전", value: 14, display: "14회" },
             after: { label: "개선 후", value: 1, display: "1회" },
-            note: "개선 전 GET 요청 45회 중 14회가 같은 API 호출 (메인 → 개인 신청 폼, HAR 분석 기준)",
+            note: "개선 전 기준: 전체 GET 요청 45회 중 이 API가 14회 (메인 → 개인 신청 폼, HAR 분석)",
           },
         ],
       },
