@@ -191,7 +191,34 @@ export interface ProjectCase {
   flow?: FlowStep[];
   /** 크게 보여줄 결과 수치 */
   stats?: CaseStat[];
+  /** 결과 수치를 그래프로 보여줄 때 사용. 있으면 stats 대신 표시된다 */
+  charts?: CaseChart[];
 }
+
+/** 전·후 비교 막대 그래프. 마지막 막대가 강조 표시된다 */
+export interface BarChart {
+  type: "bars";
+  title: string;
+  bars: { label: string; value: number; display: string }[];
+  /** 그래프 오른쪽 위에 크게 보여줄 변화량 (예: "-98%") */
+  change?: string;
+  note?: string;
+}
+
+/** 전체 중 일부를 칸으로 보여주는 그래프 */
+export interface WaffleChart {
+  type: "waffle";
+  title: string;
+  total: number;
+  highlighted: number;
+  highlightedLabel: string;
+  restLabel: string;
+  /** 그래프 오른쪽 위에 크게 보여줄 값 (예: "45회") */
+  change?: string;
+  note?: string;
+}
+
+export type CaseChart = BarChart | WaffleChart;
 
 export interface FlowStep {
   label: string;
@@ -301,10 +328,26 @@ export const projects: Project[] = [
           { label: "이미지 1장 preload · 렌더", detail: "같은 URL로 캐시 재사용" },
           { label: "업로드 리사이즈 · WebP", detail: "19.9MB → 352KB" },
         ],
-        stats: [
-          { label: "원본 JPG 배너", value: "19.9MB" },
-          { label: "WebP 압축 후", value: "352KB", note: "약 98% 감소" },
-          { label: "12월 예상 AWS 비용", value: "-46%", note: "전월 대비, CDN 적용 포함" },
+        charts: [
+          {
+            type: "bars",
+            title: "배너 이미지 용량",
+            change: "-98%",
+            bars: [
+              { label: "원본 JPG", value: 19900, display: "19.9MB" },
+              { label: "WebP 압축 후", value: 352, display: "352KB" },
+            ],
+          },
+          {
+            type: "bars",
+            title: "AWS 비용 (전월 = 100)",
+            change: "-46%",
+            bars: [
+              { label: "전월", value: 100, display: "100" },
+              { label: "12월 예상", value: 54, display: "54" },
+            ],
+            note: "팀의 CDN 적용 포함, 2026.12.16 예상치 기준",
+          },
         ],
       },
       {
@@ -324,9 +367,26 @@ export const projects: Project[] = [
           { label: "캐시 공유", detail: "신청 구간 staleTime 30초" },
           { label: "API 1회 호출" },
         ],
-        stats: [
-          { label: "개선 전 GET 요청", value: "45회", note: "메인 → 개인 신청 폼" },
-          { label: "메인 이미지 API 호출", value: "14 → 1회", note: "중복 호출 제거" },
+        charts: [
+          {
+            type: "waffle",
+            title: "개선 전 GET 요청",
+            change: "45회",
+            total: 45,
+            highlighted: 14,
+            highlightedLabel: "메인 이미지 API 14회",
+            restLabel: "그 외 31회",
+            note: "메인 → 개인 신청 폼, HAR 분석 기준",
+          },
+          {
+            type: "bars",
+            title: "메인 이미지 API 호출",
+            change: "14 → 1회",
+            bars: [
+              { label: "개선 전", value: 14, display: "14회" },
+              { label: "개선 후", value: 1, display: "1회" },
+            ],
+          },
         ],
       },
       {
