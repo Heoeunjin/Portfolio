@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { BarChart, CaseChart, WaffleChart } from "@/data/profile";
 
 function ChartHeader({ title, change }: { title: string; change?: string }) {
@@ -16,32 +17,38 @@ function ChartHeader({ title, change }: { title: string; change?: string }) {
 function Bars({ chart }: { chart: BarChart }) {
   const max = Math.max(...chart.bars.map((bar) => bar.value));
   return (
-    <dl className="space-y-3">
+    // 막대 칸(1fr)과 값 칸(가장 긴 값 폭)으로 나눠, 가장 긴 막대의 값이 카드 오른쪽 여백에 맞춰 끝나게 한다.
+    // 마지막(강조) 막대는 값과 배지를 막대 바로 옆에 붙인다. 감소를 보여주는 짧은 막대라 남는 자리에 들어간다.
+    <dl className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
       {chart.bars.map((bar, index) => {
         const last = index === chart.bars.length - 1;
+        const value = (
+          <span
+            className={`text-sm font-semibold whitespace-nowrap tabular-nums ${
+              last ? "text-[var(--navy)]" : "text-[var(--ink)]/70"
+            }`}
+          >
+            {bar.display}
+          </span>
+        );
         return (
-          <div key={bar.label}>
-            <dt className="mb-1 text-xs text-[var(--ink)]/60">{bar.label}</dt>
+          <Fragment key={bar.label}>
+            <dt className={`col-span-2 mb-1 text-xs text-[var(--ink)]/60 ${index > 0 ? "mt-3" : ""}`}>{bar.label}</dt>
             <dd className="flex items-center gap-2">
-              {/* 값이 들어갈 자리(4.5rem)를 뺀 폭을 기준으로 비율대로 그린다.
-                  배지는 감소를 보여주는 짧은 마지막 막대 옆에 붙으므로 따로 자리를 잡지 않는다 */}
               <span
                 aria-hidden="true"
                 className={`h-3 min-w-1 shrink-0 rounded-r-[4px] ${last ? "bg-[var(--navy)]" : "bg-[var(--ink)]/20"}`}
-                style={{ width: `calc((100% - 4.5rem) * ${bar.value / max})` }}
+                style={{ width: `${(bar.value / max) * 100}%` }}
               />
-              <span
-                className={`text-sm font-semibold tabular-nums ${last ? "text-[var(--navy)]" : "text-[var(--ink)]/70"}`}
-              >
-                {bar.display}
-              </span>
+              {last && value}
               {last && chart.change && (
                 <span className="rounded-full bg-[var(--navy)] px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white">
                   {chart.change}
                 </span>
               )}
             </dd>
-          </div>
+            {!last && <dd className="text-right">{value}</dd>}
+          </Fragment>
         );
       })}
     </dl>
