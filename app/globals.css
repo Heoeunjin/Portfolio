@@ -201,6 +201,16 @@ body {
     max-width: 100%;
     font-size: 1.45rem;
   }
+
+  /* 모바일에서 화면 높이를 채우면 소개 문구와 PORTFOLIO 사이가 크게 비어서, 내용 높이에 맞추고 간격만 둔다 */
+  .hero {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .hero-mark {
+    margin-top: 4.5rem;
+  }
 }
 
 .wordmark span {
