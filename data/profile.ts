@@ -22,8 +22,17 @@ export const profile = {
 export interface WorkPrinciple {
   title: string;
   description: string;
-  /** 근거. value가 있으면 수치로 크게 표시 */
-  proofs: { value?: string; label: string }[];
+  /** 근거. value가 있으면 큰 숫자 지표로, 없으면 목록으로 표시 */
+  proofs: {
+    value?: string;
+    /** 숫자 옆에 작게 붙는 단위 (예: "%", "회") */
+    unit?: string;
+    label: string;
+    /** 지표 아래 회색으로 적는 근거, 한 줄씩 */
+    details?: string[];
+    /** "자세히 보기" 링크 */
+    href?: string;
+  }[];
 }
 
 /** About 일하는 방식 */
@@ -41,8 +50,20 @@ export const workPrinciples: WorkPrinciple[] = [
     title: "측정하고 개선합니다",
     description: "Network 탭과 HAR로 문제를 먼저 확인하고, 개선 전후를 같은 기준으로 비교합니다.",
     proofs: [
-      { value: "98%", label: "기기별 이미지 1장 로드·업로드 WebP 압축으로 배너 용량 감소" },
-      { value: "14 → 1회", label: "참가신청 구간 이미지 API 중복 호출" },
+      {
+        value: "98",
+        unit: "%",
+        label: "배너 이미지 용량 감소",
+        details: ["기기별 이미지 1장 로드 · 업로드 WebP 압축", "19.9MB → 352KB"],
+        href: "/projects/kma-marathon-renewal#case-1",
+      },
+      {
+        value: "14 → 1",
+        unit: "회",
+        label: "대회 이미지 API 중복 호출",
+        details: ["참가신청 구간 · 공통 조회 훅으로 캐시 공유", "HAR 분석 기준"],
+        href: "/projects/kma-marathon-renewal#case-2",
+      },
     ],
   },
   {
