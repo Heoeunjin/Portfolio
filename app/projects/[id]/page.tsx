@@ -71,34 +71,37 @@ function RuledList({ items, columns = 2 }: { items: string[]; columns?: 1 | 2 })
 
 function FlowTiles({ steps }: { steps: FlowStep[] }) {
   return (
-    <ol className="flex flex-col gap-2 md:flex-row md:items-stretch md:gap-0">
+    <ol className="flex flex-col gap-1 md:flex-row md:items-stretch md:gap-0">
       {steps.map((step, index) => {
         const last = index === steps.length - 1;
         return (
-          <li key={step.label} className="flex flex-col md:flex-1 md:flex-row md:items-center">
+          <li key={step.label} className="flex flex-col gap-1 md:flex-1 md:flex-row md:items-center md:gap-0">
+            {/* 모바일에서는 STEP 번호를 왼쪽에 두고 한 줄로 눌러 담아 세로 길이를 줄인다 */}
             <div
-              className={`h-full flex-1 rounded-xl border p-4 ${
+              className={`flex h-full flex-1 items-baseline gap-3 rounded-xl border px-4 py-3 md:block md:p-4 ${
                 last
                   ? "border-[var(--navy)] bg-[var(--navy)] text-white"
                   : "border-[var(--ink)]/10 bg-white text-[var(--ink)]"
               }`}
             >
               <p
-                className={`font-[family-name:var(--font-display)] text-[11px] font-semibold tracking-[0.16em] ${
+                className={`w-[3.75rem] shrink-0 font-[family-name:var(--font-display)] text-[11px] md:w-auto font-semibold tracking-[0.16em] ${
                   last ? "text-[var(--orange)]" : "text-[var(--navy)]/55"
                 }`}
               >
                 STEP {String(index + 1).padStart(2, "0")}
               </p>
-              <p className="mt-1.5 text-sm font-bold">{step.label}</p>
-              {step.detail && (
-                <p className={`mt-1 text-xs leading-relaxed ${last ? "text-white/80" : "text-[var(--ink)]/60"}`}>
-                  {step.detail}
-                </p>
-              )}
+              <div className="min-w-0">
+                <p className="text-sm font-bold md:mt-1.5">{step.label}</p>
+                {step.detail && (
+                  <p className={`mt-0.5 text-xs leading-relaxed md:mt-1 ${last ? "text-white/80" : "text-[var(--ink)]/60"}`}>
+                    {step.detail}
+                  </p>
+                )}
+              </div>
             </div>
             {!last && (
-              <span aria-hidden="true" className="self-center px-1.5 text-[var(--orange)] md:px-2">
+              <span aria-hidden="true" className="self-center px-1.5 text-sm leading-none text-[var(--orange)] md:px-2 md:text-base">
                 <span className="hidden md:inline">→</span>
                 <span className="md:hidden">↓</span>
               </span>
@@ -204,7 +207,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <div className="page-wrap">
-      <Link href="/projects" className="mb-10 inline-block text-sm text-[var(--navy)]/70 hover:text-[var(--navy)]">
+      <Link
+        href="/projects"
+        className="-my-2 mb-8 inline-block py-2 text-sm text-[var(--navy)]/70 hover:text-[var(--navy)]"
+      >
         ← 프로젝트 목록
       </Link>
 
@@ -230,7 +236,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               />
             </div>
           )}
-          <h1 className="text-4xl leading-tight font-bold tracking-tight text-[var(--ink)] md:text-5xl">
+          <h1 className="text-[1.85rem] leading-tight font-bold tracking-tight text-[var(--ink)] md:text-5xl">
             {project.title}
           </h1>
         </div>
@@ -238,12 +244,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         <dl className="mt-10 grid border-y border-[var(--ink)]/15 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,2.4fr)]">
           {facts.map(([label, value], index) => (
+            // 모바일에서는 이름과 값을 한 줄에 나란히 두어 네 항목이 화면을 다 차지하지 않게 한다
             <div
               key={label}
-              className={`py-5 md:px-6 ${index === 0 ? "md:pl-0" : "border-t border-[var(--ink)]/15 md:border-t-0 md:border-l"}`}
+              className={`grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-3 py-3 md:block md:px-6 md:py-5 ${
+                index === 0 ? "md:pl-0" : "border-t border-[var(--ink)]/15 md:border-t-0 md:border-l"
+              }`}
             >
               <dt className="text-xs font-semibold text-[var(--navy)]">{label}</dt>
-              <dd className="mt-1.5 text-[15px] leading-relaxed text-[var(--ink)]/85">{value}</dd>
+              <dd className="text-[15px] leading-relaxed text-[var(--ink)]/85 md:mt-1.5">{value}</dd>
             </div>
           ))}
         </dl>
