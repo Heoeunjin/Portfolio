@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   capabilities,
   contactInfo,
@@ -34,48 +35,68 @@ function PrincipleRow({ item, index }: { item: WorkPrinciple; index: number }) {
       <span className="font-[family-name:var(--font-display)] text-4xl leading-none font-semibold text-[var(--navy)]">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <div>
+      <div className={notes.length > 0 ? "" : "md:col-span-2"}>
         <h3 className="text-xl font-bold text-[var(--ink)]">{item.title}</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink)]/75">{item.description}</p>
       </div>
-      <div className="space-y-3">
-        {stats.length > 0 && (
-          <div className="grid grid-cols-2 gap-3">
-            {stats.map((proof, statIndex) => {
-              const last = statIndex === stats.length - 1;
-              return (
-                <div
-                  key={proof.label}
-                  className={`rounded-xl border p-4 ${
-                    last ? "border-[var(--navy)] bg-[var(--navy)] text-white" : "border-[var(--ink)]/10 bg-white"
-                  }`}
+      {notes.length > 0 && (
+        <ul className="space-y-2.5">
+          {notes.map((proof) => (
+            <li key={proof.label} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink)]/80">
+              <span aria-hidden="true" className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--orange)]" />
+              <span>{proof.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {stats.length > 0 && (
+        // 수치 근거는 설명 아래 가로로 넓게 펼쳐 큰 숫자 지표로 보여준다
+        <ul className="grid gap-8 sm:grid-cols-2 sm:gap-0 md:col-span-2 md:col-start-2">
+          {stats.map((proof, statIndex) => (
+            <li
+              key={proof.label}
+              className={
+                statIndex > 0 ? "border-t border-[var(--ink)]/12 pt-8 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-10" : "sm:pr-10"
+              }
+            >
+              <p className="font-[family-name:var(--font-display)] leading-none font-semibold tracking-tight text-[var(--navy)]">
+                <span className="text-5xl md:text-6xl">
+                  {/* "14 → 1"처럼 전·후 값이면 화살표를 연하게 해 숫자가 먼저 읽히게 한다 */}
+                  {proof.value?.split("→").map((part, partIndex) => (
+                    <Fragment key={part}>
+                      {partIndex > 0 && (
+                        <span className="mx-1 align-middle text-3xl text-[var(--ink)]/30 md:text-4xl">
+                          →
+                        </span>
+                      )}
+                      {part.trim()}
+                    </Fragment>
+                  ))}
+                </span>
+                {proof.unit && <span className="ml-1 text-2xl text-[var(--ink)] md:text-3xl">{proof.unit}</span>}
+              </p>
+              <p className="mt-4 text-base font-bold text-[var(--ink)]">{proof.label}</p>
+              {proof.details && (
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]/55">
+                  {proof.details.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </p>
+              )}
+              {proof.href && (
+                <Link
+                  href={proof.href}
+                  className="mt-4 inline-block border-b border-[var(--ink)] pb-0.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--navy)] hover:text-[var(--navy)]"
                 >
-                  <p
-                    className={`font-[family-name:var(--font-display)] text-3xl leading-none font-semibold tracking-tight ${
-                      last ? "text-white" : "text-[var(--ink)]"
-                    }`}
-                  >
-                    {proof.value}
-                  </p>
-                  <p className={`mt-2 text-xs leading-relaxed ${last ? "text-white/80" : "text-[var(--ink)]/60"}`}>
-                    {proof.label}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        )}
-        {notes.length > 0 && (
-          <ul className="space-y-2.5">
-            {notes.map((proof) => (
-              <li key={proof.label} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink)]/80">
-                <span aria-hidden="true" className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--orange)]" />
-                <span>{proof.label}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+                  자세히 보기
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </li>
   );
 }
