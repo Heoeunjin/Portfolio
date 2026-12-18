@@ -157,7 +157,8 @@ function CaseBlock({ item, index }: { item: ProjectCase; index: number }) {
   ];
 
   return (
-    <article className="mb-16 last:mb-0">
+    // id는 About 등에서 "자세히 보기"로 특정 사례에 바로 오기 위한 앵커. 고정 헤더에 가리지 않게 여백을 둔다
+    <article id={`case-${index + 1}`} className="mb-16 scroll-mt-32 last:mb-0">
       <div className="mb-6 flex items-baseline gap-4">
         <span className="font-[family-name:var(--font-display)] text-4xl leading-none font-semibold text-[var(--navy)]">
           {String(index + 1).padStart(2, "0")}
