@@ -141,10 +141,10 @@ export function Header() {
                     href={item.href}
                     onClick={close}
                     aria-current={active ? "page" : undefined}
-                    className="flex items-center justify-between py-4"
+                    className="flex items-center justify-between py-3.5"
                   >
                     <span
-                      className={`flex items-center gap-2.5 font-[family-name:var(--font-display)] text-xl font-semibold ${
+                      className={`flex items-center gap-2.5 font-[family-name:var(--font-display)] text-[17px] font-medium ${
                         active ? "text-[var(--navy)]" : "text-[var(--ink)]"
                       }`}
                     >
