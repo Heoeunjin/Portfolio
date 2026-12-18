@@ -96,7 +96,7 @@ export function Header() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white/80 backdrop-blur md:hidden"
+            className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-[var(--navy)] md:hidden"
             aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
             aria-expanded={open}
             aria-controls="mobile-nav"
