@@ -326,7 +326,7 @@ export const projects: Project[] = [
         flow: [
           { label: "기기 판별", detail: "768px 기준" },
           { label: "이미지 1장 preload · 렌더", detail: "같은 URL로 캐시 재사용" },
-          { label: "업로드 리사이즈 · WebP", detail: "19.9MB → 352KB" },
+          { label: "업로드 리사이즈 · WebP", detail: "이미지 종류별 프리셋" },
         ],
         charts: [
           {
@@ -340,11 +340,11 @@ export const projects: Project[] = [
           },
           {
             type: "bars",
-            title: "AWS 비용 (전월 = 100)",
+            title: "AWS 비용 (전월 대비)",
             change: "약 46% 감소",
             bars: [
-              { label: "전월", value: 100, display: "100" },
-              { label: "12월 예상", value: 54, display: "54" },
+              { label: "전월", value: 100, display: "100%" },
+              { label: "12월 예상", value: 54, display: "54%" },
             ],
             note: "팀의 CDN 적용 포함, 2026.12.16 예상치 기준",
           },
@@ -370,8 +370,7 @@ export const projects: Project[] = [
         charts: [
           {
             type: "waffle",
-            title: "개선 전 GET 요청",
-            change: "45회",
+            title: "개선 전 GET 요청 45회",
             total: 45,
             highlighted: 14,
             highlightedLabel: "메인 이미지 API 14회",

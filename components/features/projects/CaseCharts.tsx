@@ -37,8 +37,11 @@ function Bars({ chart }: { chart: BarChart }) {
             <dd className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className={`h-3 min-w-1 shrink-0 rounded-r-[4px] ${last ? "bg-[var(--navy)]" : "bg-[var(--ink)]/20"}`}
-                style={{ width: `${(bar.value / max) * 100}%` }}
+                className={`h-3 shrink-0 ${
+                  // 아주 짧은 막대는 끝을 둥글리면 반원처럼 보여서 작은 사각형으로 그린다
+                  bar.value / max < 0.03 ? "w-1.5 rounded-[1px]" : "rounded-r-[4px]"
+                } ${last ? "bg-[var(--navy)]" : "bg-[var(--ink)]/20"}`}
+                style={bar.value / max < 0.03 ? undefined : { width: `${(bar.value / max) * 100}%` }}
               />
               {last && value}
               {last && chart.change && (
