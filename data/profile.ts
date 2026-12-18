@@ -366,7 +366,7 @@ export const projects: Project[] = [
         description: "문의·접수 대회·현금영수증 대기 현황과 방문자 추이를 한 화면에서 확인하는 관리자 첫 화면입니다.",
         src: "/projects/kma-marathon-renewal/admin-dashboard.webp",
         width: 2048,
-        height: 1143,
+        height: 1142,
       },
       {
         title: "협회 메인 화면",
