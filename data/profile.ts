@@ -200,7 +200,7 @@ export interface BarChart {
   type: "bars";
   title: string;
   bars: { label: string; value: number; display: string }[];
-  /** 그래프 오른쪽 위에 크게 보여줄 변화량 (예: "-98%") */
+  /** 강조 막대 옆 배지로 보여줄 변화량 (예: "약 98% 감소") */
   change?: string;
   note?: string;
 }
@@ -332,7 +332,7 @@ export const projects: Project[] = [
           {
             type: "bars",
             title: "배너 이미지 용량",
-            change: "-98%",
+            change: "약 98% 감소",
             bars: [
               { label: "원본 JPG", value: 19900, display: "19.9MB" },
               { label: "WebP 압축 후", value: 352, display: "352KB" },
@@ -341,7 +341,7 @@ export const projects: Project[] = [
           {
             type: "bars",
             title: "AWS 비용 (전월 = 100)",
-            change: "-46%",
+            change: "약 46% 감소",
             bars: [
               { label: "전월", value: 100, display: "100" },
               { label: "12월 예상", value: 54, display: "54" },
@@ -381,7 +381,7 @@ export const projects: Project[] = [
           {
             type: "bars",
             title: "메인 이미지 API 호출",
-            change: "14 → 1회",
+            change: "약 93% 감소",
             bars: [
               { label: "개선 전", value: 14, display: "14회" },
               { label: "개선 후", value: 1, display: "1회" },

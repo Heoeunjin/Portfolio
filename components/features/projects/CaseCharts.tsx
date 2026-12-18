@@ -20,15 +20,27 @@ function Bars({ chart }: { chart: BarChart }) {
       {chart.bars.map((bar, index) => {
         const last = index === chart.bars.length - 1;
         return (
-          <div key={bar.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
-            <dt className="text-xs text-[var(--ink)]/60">{bar.label}</dt>
-            <dd className="h-3" aria-hidden="true">
-              <div
-                className={`h-full min-w-1 rounded-r-[4px] ${last ? "bg-[var(--navy)]" : "bg-[var(--ink)]/20"}`}
-                style={{ width: `${(bar.value / max) * 100}%` }}
+          <div key={bar.label}>
+            <dt className="mb-1 text-xs text-[var(--ink)]/60">{bar.label}</dt>
+            <dd className="flex items-center gap-2">
+              {/* 값이 들어갈 자리(4.5rem)를 뺀 폭을 기준으로 비율대로 그린다.
+                  배지는 감소를 보여주는 짧은 마지막 막대 옆에 붙으므로 따로 자리를 잡지 않는다 */}
+              <span
+                aria-hidden="true"
+                className={`h-3 min-w-1 shrink-0 rounded-r-[4px] ${last ? "bg-[var(--navy)]" : "bg-[var(--ink)]/20"}`}
+                style={{ width: `calc((100% - 4.5rem) * ${bar.value / max})` }}
               />
+              <span
+                className={`text-sm font-semibold tabular-nums ${last ? "text-[var(--navy)]" : "text-[var(--ink)]/70"}`}
+              >
+                {bar.display}
+              </span>
+              {last && chart.change && (
+                <span className="rounded-full bg-[var(--navy)] px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white">
+                  {chart.change}
+                </span>
+              )}
             </dd>
-            <dd className="text-right text-sm font-semibold text-[var(--ink)] tabular-nums">{bar.display}</dd>
           </div>
         );
       })}
@@ -72,7 +84,7 @@ export function CaseCharts({ charts }: { charts: CaseChart[] }) {
     <div className="grid content-start gap-3">
       {charts.map((chart) => (
         <figure key={chart.title} className="rounded-xl border border-[var(--ink)]/10 bg-white p-5">
-          <ChartHeader title={chart.title} change={chart.change} />
+          <ChartHeader title={chart.title} change={chart.type === "waffle" ? chart.change : undefined} />
           {chart.type === "bars" ? <Bars chart={chart} /> : <Waffle chart={chart} />}
           {chart.note && <figcaption className="mt-3 text-xs text-[var(--ink)]/55">{chart.note}</figcaption>}
         </figure>
