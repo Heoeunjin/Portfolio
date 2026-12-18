@@ -1,17 +1,8 @@
 import { Fragment } from "react";
-import type { BarChart, CaseChart, WaffleChart } from "@/data/profile";
+import type { BarChart, CaseChart, SlopeChart } from "@/data/profile";
 
-function ChartHeader({ title, change }: { title: string; change?: string }) {
-  return (
-    <div className="mb-4 flex items-start justify-between gap-3">
-      <p className="text-xs font-semibold text-[var(--navy)]/70">{title}</p>
-      {change && (
-        <p className="shrink-0 font-[family-name:var(--font-display)] text-3xl leading-none font-semibold tracking-tight text-[var(--navy)]">
-          {change}
-        </p>
-      )}
-    </div>
-  );
+function ChartHeader({ title }: { title: string }) {
+  return <p className="mb-4 text-xs font-semibold text-[var(--navy)]/70">{title}</p>;
 }
 
 function Bars({ chart }: { chart: BarChart }) {
@@ -58,34 +49,100 @@ function Bars({ chart }: { chart: BarChart }) {
   );
 }
 
-function Waffle({ chart }: { chart: WaffleChart }) {
+// 점 그래프 좌표계 (viewBox 250×100). 그림 영역 비율을 고정해 화살표가 찌그러지지 않게 한다.
+const SLOPE = { width: 250, height: 100, x1: 50, x2: 200, top: 14, bottom: 90 };
+
+function Slope({ chart }: { chart: SlopeChart }) {
+  const { width, height, x1, x2, top, bottom } = SLOPE;
+  const max = Math.max(chart.before.value, chart.after.value);
+  const toY = (value: number) => bottom - (value / max) * (bottom - top);
+  const y1 = toY(chart.before.value);
+  const y2 = toY(chart.after.value);
+
+  // 점 가장자리에서 시작해 개선 후 점 바로 앞에서 화살촉이 끝나게 한다
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / length;
+  const uy = (y2 - y1) / length;
+  const tipX = x2 - ux * 8;
+  const tipY = y2 - uy * 8;
+  const head = 7;
+  const spread = 3.5;
+  const arrowHead = [
+    [tipX, tipY],
+    [tipX - ux * head - uy * spread, tipY - uy * head + ux * spread],
+    [tipX - ux * head + uy * spread, tipY - uy * head - ux * spread],
+  ]
+    .map((point) => point.join(","))
+    .join(" ");
+
+  const percentX = (x: number) => `${(x / width) * 100}%`;
+  const percentY = (y: number) => `${(y / height) * 100}%`;
+
   return (
-    <>
-      <div
-        role="img"
-        aria-label={`${chart.title} ${chart.total}회 중 ${chart.highlightedLabel}`}
-        className="grid grid-cols-15 gap-[3px]"
-      >
-        {Array.from({ length: chart.total }, (_, index) => (
-          <span
-            key={index}
-            className={`aspect-square rounded-[2px] ${
-              index < chart.highlighted ? "bg-[var(--orange)]" : "bg-[var(--ink)]/12"
-            }`}
+    <div
+      role="img"
+      aria-label={`${chart.title}: ${chart.before.label} ${chart.before.display}에서 ${chart.after.label} ${chart.after.display}${
+        chart.change ? `, ${chart.change}` : ""
+      }`}
+    >
+      <div className="relative aspect-[5/2]">
+        <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
+          {[0, 0.5, 1].map((ratio) => (
+            <line
+              key={ratio}
+              x1={0}
+              x2={width}
+              y1={toY(max * ratio)}
+              y2={toY(max * ratio)}
+              stroke="var(--ink)"
+              strokeOpacity={ratio === 0 ? 0.2 : 0.08}
+              strokeWidth={1}
+            />
+          ))}
+          <line
+            x1={x1 + ux * 7}
+            y1={y1 + uy * 7}
+            x2={tipX - ux * head * 0.6}
+            y2={tipY - uy * head * 0.6}
+            stroke="var(--navy)"
+            strokeWidth={1.75}
+            strokeDasharray="4 3"
           />
-        ))}
+          <polygon points={arrowHead} fill="var(--navy)" />
+          <circle cx={x1} cy={y1} r={4.5} fill="#b8bcc6" stroke="white" strokeWidth={2} />
+          <circle cx={x2} cy={y2} r={5} fill="var(--navy)" stroke="white" strokeWidth={2} />
+        </svg>
+        <span
+          className="absolute translate-x-[calc(-100%-14px)] -translate-y-1/2 bg-white px-0.5 text-sm font-semibold whitespace-nowrap text-[var(--ink)]/70 tabular-nums"
+          style={{ left: percentX(x1), top: percentY(y1) }}
+        >
+          {chart.before.display}
+        </span>
+        <span
+          className="absolute translate-x-3.5 -translate-y-1/2 bg-white px-0.5 text-sm font-semibold whitespace-nowrap text-[var(--navy)] tabular-nums"
+          style={{ left: percentX(x2), top: percentY(y2) }}
+        >
+          {chart.after.display}
+        </span>
+        {chart.change && (
+          // 내려가는 화살표의 오른쪽 위 빈 공간에 둔다
+          <span
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--navy)] px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white"
+            style={{ left: "62%", top: "24%" }}
+          >
+            {chart.change}
+          </span>
+        )}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--ink)]/70">
-        <li className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-[2px] bg-[var(--orange)]" />
-          {chart.highlightedLabel}
-        </li>
-        <li className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-[2px] bg-[var(--ink)]/12" />
-          {chart.restLabel}
-        </li>
-      </ul>
-    </>
+      <div className="relative mt-1 h-4 text-xs text-[var(--ink)]/60">
+        <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: percentX(x1) }}>
+          {chart.before.label}
+        </span>
+        <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: percentX(x2) }}>
+          {chart.after.label}
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -94,8 +151,8 @@ export function CaseCharts({ charts }: { charts: CaseChart[] }) {
     <div className="grid content-start gap-3">
       {charts.map((chart) => (
         <figure key={chart.title} className="rounded-xl border border-[var(--ink)]/10 bg-white p-5">
-          <ChartHeader title={chart.title} change={chart.type === "waffle" ? chart.change : undefined} />
-          {chart.type === "bars" ? <Bars chart={chart} /> : <Waffle chart={chart} />}
+          <ChartHeader title={chart.title} />
+          {chart.type === "bars" ? <Bars chart={chart} /> : <Slope chart={chart} />}
           {chart.note && <figcaption className="mt-3 text-xs text-[var(--ink)]/55">{chart.note}</figcaption>}
         </figure>
       ))}

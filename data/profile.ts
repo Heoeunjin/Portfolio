@@ -205,20 +205,18 @@ export interface BarChart {
   note?: string;
 }
 
-/** 전체 중 일부를 칸으로 보여주는 그래프 */
-export interface WaffleChart {
-  type: "waffle";
+/** 개선 전 → 개선 후 두 점을 화살표로 잇는 그래프 */
+export interface SlopeChart {
+  type: "slope";
   title: string;
-  total: number;
-  highlighted: number;
-  highlightedLabel: string;
-  restLabel: string;
-  /** 그래프 오른쪽 위에 크게 보여줄 값 (예: "45회") */
+  before: { label: string; value: number; display: string };
+  after: { label: string; value: number; display: string };
+  /** 화살표 옆 배지로 보여줄 변화량 (예: "약 93% 감소") */
   change?: string;
   note?: string;
 }
 
-export type CaseChart = BarChart | WaffleChart;
+export type CaseChart = BarChart | SlopeChart;
 
 export interface FlowStep {
   label: string;
@@ -369,22 +367,12 @@ export const projects: Project[] = [
         ],
         charts: [
           {
-            type: "waffle",
-            title: "개선 전 GET 요청 45회",
-            total: 45,
-            highlighted: 14,
-            highlightedLabel: "메인 이미지 API 14회",
-            restLabel: "그 외 31회",
-            note: "메인 → 개인 신청 폼, HAR 분석 기준",
-          },
-          {
-            type: "bars",
+            type: "slope",
             title: "메인 이미지 API 호출",
             change: "약 93% 감소",
-            bars: [
-              { label: "개선 전", value: 14, display: "14회" },
-              { label: "개선 후", value: 1, display: "1회" },
-            ],
+            before: { label: "개선 전", value: 14, display: "14회" },
+            after: { label: "개선 후", value: 1, display: "1회" },
+            note: "개선 전 GET 요청 45회 중 14회가 같은 API 호출 (메인 → 개인 신청 폼, HAR 분석 기준)",
           },
         ],
       },
