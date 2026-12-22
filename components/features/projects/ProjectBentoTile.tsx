@@ -22,15 +22,28 @@ export function ProjectBentoTile({ project, index, featured = false, className =
     >
       {project.thumbnail && (
         <div
-          className={`relative flex-1 overflow-hidden border-b border-[var(--navy)]/10 bg-[var(--paper)] ${featured ? "min-h-[21rem]" : "min-h-[13rem]"}`}
+          className={`relative flex-1 overflow-hidden border-b border-[var(--navy)]/10 ${portrait ? "bg-gradient-to-b from-[#eef2fa] to-[var(--paper)]" : "bg-[var(--paper)]"} ${featured ? "min-h-[21rem]" : "min-h-[13rem]"}`}
         >
-          <Image
-            src={project.thumbnail}
-            alt={`${project.title} 화면`}
-            fill
-            sizes={featured ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
-            className={`object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] ${portrait ? "object-[50%_8%]" : ""}`}
-          />
+          {portrait ? (
+            // 세로 폰 화면은 칸에 늘려 채우지 않고, 연한 배경 가운데에 폰 틀로 보여 준다
+            <div className="absolute top-1/2 left-1/2 aspect-[1/2] w-[68%] max-w-[15rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.9rem] border-[6px] border-[#1c2333] bg-white shadow-[0_24px_50px_rgba(23,53,110,0.22)] transition-transform duration-500 group-hover:-translate-y-[52%]">
+              <Image
+                src={project.thumbnail}
+                alt={`${project.title} 화면`}
+                fill
+                sizes="240px"
+                className="object-cover object-top"
+              />
+            </div>
+          ) : (
+            <Image
+              src={project.thumbnail}
+              alt={`${project.title} 화면`}
+              fill
+              sizes={featured ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          )}
         </div>
       )}
 
