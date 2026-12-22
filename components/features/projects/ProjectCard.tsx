@@ -18,21 +18,28 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index, compact = false }: ProjectCardProps) {
   const aspect = compact ? "aspect-[16/10]" : mobileAspect[project.thumbnailShape ?? "wide"];
+  // compact 모바일: 회색 액자 없이 이미지를 카드 위쪽에 꽉 채운다 (위 모서리는 카드 라운드를 따름)
+  const frame = compact
+    ? "md:border-r md:border-[var(--navy)]/10 md:bg-[var(--paper)]"
+    : "border-b border-[var(--navy)]/10 bg-[var(--paper)] md:border-r md:border-b-0";
+  const imageFit = compact
+    ? "object-cover object-top md:object-contain md:drop-shadow-[0_10px_24px_rgba(23,53,110,0.18)]"
+    : "object-contain drop-shadow-[0_10px_24px_rgba(23,53,110,0.18)]";
 
   return (
     <Link href={`/projects/${project.id}`} className="project-card group overflow-hidden !p-0">
       <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {project.thumbnail && (
           <div
-            className={`relative ${aspect} border-b border-[var(--navy)]/10 bg-[var(--paper)] md:aspect-auto md:min-h-full md:border-r md:border-b-0`}
+            className={`relative ${aspect} ${frame} md:aspect-auto md:min-h-full`}
           >
-            <div className="absolute inset-3 md:inset-7">
+            <div className={`absolute ${compact ? "inset-0" : "inset-3"} md:inset-7`}>
               <Image
                 src={project.thumbnail}
                 alt={`${project.title} 화면`}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className={`${compact ? "object-cover object-top md:object-contain" : "object-contain"} drop-shadow-[0_10px_24px_rgba(23,53,110,0.18)] transition-transform duration-500 group-hover:scale-[1.02]`}
+                className={`${imageFit} transition-transform duration-500 group-hover:scale-[1.02]`}
               />
             </div>
           </div>
