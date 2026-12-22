@@ -316,7 +316,7 @@ export const projects: Project[] = [
       "GitHub",
     ],
     overview:
-      "협회 메인 사이트, 대회별 미니사이트, 개인·단체 참가신청과 관리자 시스템을 리뉴얼했습니다. 대회 등록 정보에 따라 대회별 페이지를 구성하고, 사용자 신청과 운영자 업무를 연결하는 화면을 개발했습니다.",
+      "협회 메인 사이트, 대회별 사이트, 개인·단체 참가신청과 관리자 시스템을 리뉴얼했습니다. 대회 등록 정보에 따라 대회별 페이지를 구성하고, 사용자 신청과 운영자 업무를 연결하는 화면을 개발했습니다.",
     contributions: [
       "Figma 기반 메인·대회·관리자 UI/UX 설계",
       "사용자·관리자 서비스 개발, 관리자 퍼블리싱 및 API 연동·상태관리 담당",
@@ -448,7 +448,7 @@ export const projects: Project[] = [
       },
       {
         title: "대회별 사이트",
-        description: "관리자에 등록한 대회 정보로 구성되는 대회별 미니사이트 예시입니다.",
+        description: "관리자에 등록한 대회 정보로 구성되는 대회별 사이트 예시입니다.",
         src: "/projects/kma-marathon-renewal/event-site.webp",
         width: 2000,
         height: 1117,
