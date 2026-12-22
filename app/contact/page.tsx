@@ -40,7 +40,7 @@ export default function ContactPage() {
       </div>
 
       <p className="mt-12 max-w-xl text-2xl leading-snug font-medium text-[var(--ink)]">
-        새로운 문제를 같이 정리하고, 실제로 쓰이는 서비스를 만드는 일에 관심이 많습니다.
+        운영 중인 서비스에서 생기는 문제를 직접 찾아 고치는 일을 좋아합니다.
       </p>
     </div>
   );

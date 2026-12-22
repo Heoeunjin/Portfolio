@@ -19,7 +19,7 @@ export default function Home() {
             프론트엔드 개발자 허은진입니다.
           </p>
           <Link href="/projects/kma-marathon-renewal" className="hero-proof">
-            <span className="hero-proof-kicker">실운영</span>
+            <span className="hero-proof-kicker">운영 중</span>
             <span className="hero-proof-name">전국마라톤협회 서비스 리뉴얼</span>
           </Link>
           <p className="hero-byline">
