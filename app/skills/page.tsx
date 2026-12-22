@@ -8,7 +8,7 @@ export default function SkillsPage() {
       <PageHeader
         label="기술과 도구"
         title="Skills"
-        subtitle="실무 프로젝트에서 사용한 기술입니다. 실제 적용 범위는 각 프로젝트 상세에서 설명합니다."
+        subtitle="실무에서 사용한 기술입니다. 어디에 어떻게 썼는지는 각 프로젝트 상세에 적었습니다."
       />
 
       <div className="grid gap-4 md:grid-cols-2">

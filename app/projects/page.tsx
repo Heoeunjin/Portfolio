@@ -9,7 +9,7 @@ export default function ProjectsPage() {
       <PageHeader
         label="프로젝트"
         title="Projects"
-        subtitle="실제 운영 서비스와 실무 프로젝트에서 담당한 화면과 기술 사례입니다."
+        subtitle="운영 중인 서비스에서 맡은 화면과 문제 해결 사례입니다."
       />
 
       <div className="space-y-5">
