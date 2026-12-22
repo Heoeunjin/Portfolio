@@ -218,15 +218,27 @@ body {
   animation: rise 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
 }
 
-/* 홈 하단 THANK YOU: PORTFOLIO와 같은 효과. 페이지 맨 아래에 닿으면(.is-in) 한 번만 재생 */
+/* 홈 하단 THANK YOU: 처음엔 보이지 않다가 페이지 맨 아래에 닿으면(.is-in) 글자가 왼쪽에서 하나씩 나타남.
+   세로로 움직이지 않아 아래 푸터 구분선과 겹치지 않는다. 속도는 PORTFOLIO와 같다 */
 .thanks-mark span {
   display: inline-block;
   opacity: 0;
-  transform: translateY(36px);
+  transform: translateX(-36px);
 }
 
 .thanks-mark.is-in span {
-  animation: rise 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+  animation: slide-in 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .scroll-cue {

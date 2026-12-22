@@ -6,7 +6,7 @@ const TEXT = "THANK YOU";
 /** 맨 아래로 판단하는 여유(px). 모바일 주소창 높이 변화 등으로 딱 맞지 않는 경우 대비 */
 const BOTTOM_TOLERANCE = 24;
 
-/** 홈 하단 THANK YOU. 페이지 맨 아래에 닿으면 PORTFOLIO처럼 글자가 하나씩 올라오고, 한 번만 재생한다 */
+/** 홈 하단 THANK YOU. 페이지 맨 아래에 닿으면 글자가 왼쪽에서 하나씩 나타나고, 한 번만 재생한다 */
 export function ThankYouMark() {
   const [shown, setShown] = useState(false);
 
