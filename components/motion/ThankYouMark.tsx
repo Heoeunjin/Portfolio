@@ -19,7 +19,7 @@ export function ThankYouMark() {
           observer.disconnect();
         }
       },
-      { threshold: 0.4 },
+      { threshold: 0.6 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -32,7 +32,7 @@ export function ThankYouMark() {
       className={`thanks-mark ${shown ? "is-in" : ""} overflow-hidden px-5 text-center font-[family-name:var(--font-display)] text-[12vw] font-semibold leading-none tracking-[-0.06em] text-[var(--navy)] md:px-8`}
     >
       {TEXT.split("").map((letter, index) => (
-        <span key={index} aria-hidden="true" style={{ animationDelay: `${index * 0.05}s` }}>
+        <span key={index} aria-hidden="true" style={{ animationDelay: `${index * 0.07}s` }}>
           {letter === " " ? " " : letter}
         </span>
       ))}

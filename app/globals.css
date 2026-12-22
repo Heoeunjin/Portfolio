@@ -218,15 +218,23 @@ body {
   animation: rise 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
 }
 
-/* 홈 하단 THANK YOU: 화면에 들어오면(.is-in) 한 번만 재생 */
+/* 홈 하단 THANK YOU: 줄 아래에 숨어 있다가 화면에 들어오면(.is-in) 한 번만 솟아오름 */
 .thanks-mark span {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(36px);
+  transform: translateY(105%);
 }
 
 .thanks-mark.is-in span {
-  animation: rise 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+  animation: rise-from-line 1s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+}
+
+@keyframes rise-from-line {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
 }
 
 .scroll-cue {
