@@ -6,7 +6,7 @@ const TEXT = "THANK YOU";
 /** 맨 아래로 판단하는 여유(px). 모바일 주소창 높이 변화 등으로 딱 맞지 않는 경우 대비 */
 const BOTTOM_TOLERANCE = 24;
 
-/** 홈 하단 THANK YOU. 페이지 맨 아래에 닿으면 글자가 하나씩 솟아오르고, 한 번만 재생한다 */
+/** 홈 하단 THANK YOU. 페이지 맨 아래에 닿으면 PORTFOLIO처럼 글자가 하나씩 올라오고, 한 번만 재생한다 */
 export function ThankYouMark() {
   const [shown, setShown] = useState(false);
 
@@ -33,7 +33,7 @@ export function ThankYouMark() {
   return (
     <p
       aria-label="Thank you"
-      className={`thanks-mark ${shown ? "is-in" : ""} overflow-hidden px-5 text-center font-[family-name:var(--font-display)] text-[12vw] font-semibold leading-none tracking-[-0.06em] text-[var(--navy)] md:px-8`}
+      className={`thanks-mark ${shown ? "is-in" : ""} overflow-x-clip px-5 text-center font-[family-name:var(--font-display)] text-[12vw] font-semibold leading-none tracking-[-0.06em] text-[var(--navy)] md:px-8`}
     >
       {TEXT.split("").map((letter, index) => (
         <span key={index} aria-hidden="true" style={{ animationDelay: `${0.15 + index * 0.05}s` }}>
