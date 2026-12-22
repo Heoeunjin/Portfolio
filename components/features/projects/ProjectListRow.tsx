@@ -17,7 +17,7 @@ export function ProjectListRow({ project, index, detailed = false }: ProjectList
   return (
     <Link
       href={`/projects/${project.id}`}
-      className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-4 border-b border-[var(--navy)]/12 py-5 md:grid-cols-[3rem_9rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-7 md:py-6"
+      className={`group grid ${detailed ? "grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-3" : "grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-4"} border-b border-[var(--navy)]/12 py-5 md:grid-cols-[3rem_9rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-7 md:py-6`}
     >
       <span className="hidden font-[family-name:var(--font-display)] text-2xl leading-none font-semibold text-[var(--navy)] md:block">
         {number}
@@ -49,10 +49,15 @@ export function ProjectListRow({ project, index, detailed = false }: ProjectList
           <span className="hidden md:inline"> · </span>
           <span className="block md:inline">{project.period}</span>
         </p>
-        {detailed && (
-          <p className="mt-2 text-[13px] leading-snug text-[var(--ink)]/75 md:hidden">{summary}</p>
-        )}
       </div>
+
+      {/* /projects 모바일: 핵심 한 줄은 썸네일 아래까지 가로 전체를 쓴다 */}
+      {detailed && (
+        <p className="col-span-2 flex items-start gap-2 text-[13px] leading-snug text-[var(--ink)]/80 md:hidden">
+          <span aria-hidden="true" className="mt-[0.4rem] h-1 w-1 shrink-0 rounded-full bg-[var(--orange)]" />
+          {summary}
+        </p>
+      )}
 
       <p className="hidden text-sm leading-relaxed text-[var(--ink)]/75 md:block">{summary}</p>
 

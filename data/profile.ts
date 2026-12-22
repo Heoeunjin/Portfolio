@@ -296,6 +296,7 @@ export const projects: Project[] = [
     iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
     thumbnail: "/projects/kma-marathon-renewal/home.webp",
     thumbnailShape: "standard",
+    listSummary: "메인·대회·관리자 UI/UX 설계와 이미지 로딩 개선",
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 운영 중인 서비스의 UI/UX와 프론트엔드를 리뉴얼했습니다.",
     highlights: [
