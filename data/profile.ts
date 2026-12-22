@@ -158,7 +158,7 @@ export const workExperiences: WorkExperience[] = [
     role: "Frontend Developer",
     period: "2025.09 ~ 현재",
     items: [
-      "전국마라톤협회 서비스 리뉴얼, MARVEL RUN 2026, MARVEL RUN VIRTUAL 등 운영 중인 웹서비스의 사용자 화면 및 관리자 기능 개발",
+      "전국마라톤협회 서비스 리뉴얼, MARVEL RUN 2026, MARVEL RUN VIRTUAL 2026 등 운영 중인 웹서비스의 사용자 화면 및 관리자 기능 개발",
       "Figma UI/UX 설계, 프론트엔드 구조 설계, API 연동과 상태 관리",
       "참가신청과 OTP 인증, Toss Payments 결제, 신청조회·수정, 관리자 전액·부분환불, AI 판독 결과 연동",
       "기기별 이미지 1장 로드·업로드 WebP 압축으로 배너 용량 약 98% 감소, 참가신청 구간 중복 API 호출 14회 → 1회",
@@ -466,7 +466,7 @@ export const projects: Project[] = [
   },
   {
     id: "marvel-run",
-    title: "MARVEL RUN 2026 공식 웹사이트",
+    title: "MARVEL RUN 2026",
     period: "2026.09 ~ 2026.10",
     category: "실무 · 오프라인 러닝 행사 신규 구축",
     team: "프론트엔드 2명",
@@ -602,7 +602,7 @@ export const projects: Project[] = [
   },
   {
     id: "marvel-run-virtual",
-    title: "MARVEL RUN VIRTUAL",
+    title: "MARVEL RUN VIRTUAL 2026",
     period: "2026.11 ~ 현재",
     category: "실무 · 러닝 기록·SNS 인증 서비스",
     team: "프론트엔드 2명",
@@ -617,7 +617,7 @@ export const projects: Project[] = [
       "티켓 결제와 단품 → 패키지 업그레이드",
     ],
     cardStack: ["Next.js", "React", "TypeScript", "TanStack Query", "Zustand", "REST API"],
-    listSummary: "길게는 약 21분 걸리는 AI 판독 상태를 백오프 폴링으로 표시",
+    listSummary: "AI 판독부터 관리자 검수까지 완주 인증 흐름 구현",
     stack: [
       "Next.js 15",
       "React 19",

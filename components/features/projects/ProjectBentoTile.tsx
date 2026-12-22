@@ -51,7 +51,7 @@ export function ProjectBentoTile({ project, index, featured = false, className =
         </div>
       )}
 
-      <div className={`${!portrait && !featured ? "flex-1" : ""} ${featured ? "p-7" : portrait ? "px-6 pt-9 pb-8" : "p-6"}`}>
+      <div className={`flex flex-col ${!portrait && !featured ? "flex-1" : ""} ${featured ? "p-7" : "p-6"}`}>
         <h2
           className={`flex items-baseline gap-3 leading-snug font-bold tracking-tight text-[var(--ink)] ${featured ? "text-[1.75rem]" : "text-xl"}`}
         >
@@ -76,7 +76,8 @@ export function ProjectBentoTile({ project, index, featured = false, className =
             </li>
           ))}
         </ul>
-        <div className={`${portrait ? "mt-6" : "mt-4"} flex flex-wrap gap-1.5`}>
+        {/* 태그는 칸 맨 아래에 붙여, 아래 줄 칸들(02·03·04)의 태그 높이를 맞춘다 */}
+        <div className={`mt-auto flex flex-wrap gap-1.5 ${portrait ? "pt-6" : "pt-4"}`}>
           {project.cardStack.slice(0, featured ? 6 : 3).map((tech) => (
             <span
               key={tech}
