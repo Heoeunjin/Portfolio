@@ -17,7 +17,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index, compact = false }: ProjectCardProps) {
-  const aspect = compact ? "aspect-[16/10]" : mobileAspect[project.thumbnailShape ?? "wide"];
+  const aspect = compact ? "aspect-[2/1]" : mobileAspect[project.thumbnailShape ?? "wide"];
   // compact 모바일: 회색 액자 없이 이미지를 카드 위쪽에 꽉 채운다 (위 모서리는 카드 라운드를 따름)
   const frame = compact
     ? "md:border-r md:border-[var(--navy)]/10 md:bg-[var(--paper)]"
