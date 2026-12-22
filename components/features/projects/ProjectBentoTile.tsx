@@ -67,10 +67,15 @@ export function ProjectBentoTile({ project, index, featured = false, className =
         {(featured || portrait) && (
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
         )}
-        <p className="mt-3 flex items-start gap-2 text-sm leading-snug text-[var(--ink)]/85">
-          <span aria-hidden="true" className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-[var(--orange)]" />
-          {project.listSummary ?? project.highlights[0]}
-        </p>
+        {/* 세로 칸(KSNET)은 설명 영역에 여유가 있어 핵심 3줄을 모두 보여 준다 */}
+        <ul className="mt-3 space-y-1.5 text-sm leading-snug text-[var(--ink)]/85">
+          {(portrait ? project.highlights : [project.listSummary ?? project.highlights[0]]).map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <span aria-hidden="true" className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-[var(--orange)]" />
+              {item}
+            </li>
+          ))}
+        </ul>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.cardStack.slice(0, featured ? 6 : 3).map((tech) => (
             <span
