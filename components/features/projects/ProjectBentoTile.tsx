@@ -1,0 +1,70 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Project } from "@/data/profile";
+
+interface ProjectBentoTileProps {
+  project: Project;
+  index: number;
+  /** 가장 큰 칸(대표 프로젝트). 요약 문장까지 보여 준다 */
+  featured?: boolean;
+  className?: string;
+}
+
+/** /projects 데스크톱 벤토 그리드의 한 칸: 이미지가 남는 높이를 채우고, 글은 아래에 고정 */
+export function ProjectBentoTile({ project, index, featured = false, className = "" }: ProjectBentoTileProps) {
+  const kind = project.category.split(" · ")[0];
+  const portrait = project.thumbnailShape === "portrait";
+
+  return (
+    <Link
+      href={`/projects/${project.id}`}
+      className={`project-card group !flex flex-col overflow-hidden !p-0 ${className}`}
+    >
+      {project.thumbnail && (
+        <div
+          className={`relative flex-1 overflow-hidden border-b border-[var(--navy)]/10 bg-[var(--paper)] ${featured ? "min-h-[21rem]" : "min-h-[13rem]"}`}
+        >
+          <Image
+            src={project.thumbnail}
+            alt={`${project.title} 화면`}
+            fill
+            sizes={featured ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
+            className={`object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] ${portrait ? "object-[50%_8%]" : ""}`}
+          />
+        </div>
+      )}
+
+      <div className={featured ? "p-7" : "p-6"}>
+        <h2
+          className={`flex items-baseline gap-3 leading-snug font-bold tracking-tight text-[var(--ink)] ${featured ? "text-[1.75rem]" : "text-xl"}`}
+        >
+          <span className="font-[family-name:var(--font-display)] text-base font-semibold text-[var(--orange)]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="min-w-0">{project.title}</span>
+        </h2>
+        <p className="mt-2 text-xs text-[var(--navy)]/70">
+          {kind} · {project.period}
+          {project.contribution && ` · 기여도 ${project.contribution}`}
+        </p>
+        {featured && (
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
+        )}
+        <p className="mt-3 flex items-start gap-2 text-sm leading-snug text-[var(--ink)]/85">
+          <span aria-hidden="true" className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-[var(--orange)]" />
+          {project.listSummary ?? project.highlights[0]}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.cardStack.slice(0, featured ? 6 : 4).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-[var(--navy)]/10 bg-[var(--paper)] px-2.5 py-1 text-[11px] text-[var(--navy)]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </Link>
+  );
+}
