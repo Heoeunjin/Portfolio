@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/common/PageHeader";
 import { projects } from "@/data/profile";
 import { ProjectCard } from "@/components/features/projects/ProjectCard";
-import { ProjectListRow } from "@/components/features/projects/ProjectListRow";
+import { ProjectStackItem } from "@/components/features/projects/ProjectStackItem";
 import { Reveal } from "@/components/motion/Reveal";
 
 export default function ProjectsPage() {
@@ -13,11 +13,11 @@ export default function ProjectsPage() {
         subtitle="운영 중인 서비스에서 맡은 화면과 문제 해결 사례입니다."
       />
 
-      {/* 모바일: 한눈에 훑어보는 목록형 */}
+      {/* 모바일: 제목·큰 이미지·성과 한 줄로 훑어보는 목록 */}
       <Reveal className="md:hidden">
         <div className="border-t border-[var(--navy)]/12">
           {projects.map((project, index) => (
-            <ProjectListRow key={project.id} project={project} index={index} detailed />
+            <ProjectStackItem key={project.id} project={project} index={index} />
           ))}
         </div>
       </Reveal>

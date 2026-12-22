@@ -296,7 +296,7 @@ export const projects: Project[] = [
     iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
     thumbnail: "/projects/kma-marathon-renewal/home.webp",
     thumbnailShape: "standard",
-    listSummary: "메인·대회·관리자 UI/UX 설계와 이미지 로딩 개선",
+    listSummary: "대회 이미지 API 중복 호출 14회 → 1회",
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 운영 중인 서비스의 UI/UX와 프론트엔드를 리뉴얼했습니다.",
     highlights: [
@@ -476,7 +476,7 @@ export const projects: Project[] = [
       "관리자 세션 만료 처리의 레이스 컨디션 해결",
     ],
     cardStack: ["Next.js", "React", "TypeScript", "Toss Payments", "TanStack Query", "Zustand"],
-    listSummary: "Toss Payments 비회원 결제와 중복 환불 방지",
+    listSummary: "관리자 전액·부분환불의 중복 환불 방지",
     stack: [
       "Next.js 15",
       "React 19",
@@ -613,7 +613,7 @@ export const projects: Project[] = [
       "티켓 결제와 단품 → 패키지 상향",
     ],
     cardStack: ["Next.js", "React", "TypeScript", "TanStack Query", "Zustand", "REST API"],
-    listSummary: "AI 판독 연동과 Canvas 디지털 완주증 생성",
+    listSummary: "길게는 약 21분 걸리는 AI 판독 상태를 백오프 폴링으로 표시",
     stack: [
       "Next.js 15",
       "React 19",
@@ -762,7 +762,7 @@ export const projects: Project[] = [
       "API 명세와 실제 서버 검증 규격 불일치를 직접 협의해 해결",
     ],
     cardStack: ["Vanilla JavaScript", "HTML5", "CSS3", "fetch API", "sessionStorage"],
-    listSummary: "프레임워크 없이 만든 단계형 금융 본인 인증 UI",
+    listSummary: "SMS부터 신분증 인증까지 단계형 금융 인증 화면 구현",
     stack: ["Vanilla JavaScript", "HTML5", "CSS3", "fetch API", "sessionStorage", "Vercel (테스트)", "GitHub"],
     overview:
       "선불지갑 서비스의 고객확인제도(KYC/CDD)를 단계별 HTML 페이지로 나눈 MPA 구조로 구현했습니다. SMS 인증부터 추가정보 입력, 1원 계좌 인증, 신분증 인증까지 UI와 단계 전환을 구현하고, KSNET 측 개발팀과 API 명세를 직접 협의했습니다. React 같은 프레임워크 없이 HTML·CSS·JavaScript로 구현했습니다.",
