@@ -4,6 +4,7 @@ import { Section } from "@/components/common/Section";
 import { ProjectCard } from "@/components/features/projects/ProjectCard";
 import { ProjectListRow } from "@/components/features/projects/ProjectListRow";
 import { Reveal } from "@/components/motion/Reveal";
+import { ThankYouMark } from "@/components/motion/ThankYouMark";
 
 const marquee = ["React", "Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "Toss Payments", "Figma"];
 
@@ -52,7 +53,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="page-wrap is-follow space-y-16">
+      <div className="page-wrap is-follow space-y-16 !pb-6">
         <div className="marquee rounded-full border border-white/70 bg-white/60 py-3">
           <div className="marquee-track">
             {[...marquee, ...marquee].map((item, index) => (
@@ -107,12 +108,7 @@ export default function Home() {
 
       </div>
 
-      <p
-        aria-hidden="true"
-        className="overflow-hidden px-5 pt-8 text-center font-[family-name:var(--font-display)] text-[12vw] font-semibold leading-none tracking-[-0.06em] text-[var(--navy)] md:px-8"
-      >
-        THANK YOU
-      </p>
+      <ThankYouMark />
     </div>
   );
 }

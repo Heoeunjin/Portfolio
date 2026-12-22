@@ -218,6 +218,17 @@ body {
   animation: rise 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
 }
 
+/* 홈 하단 THANK YOU: 화면에 들어오면(.is-in) 한 번만 재생 */
+.thanks-mark span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.thanks-mark.is-in span {
+  animation: rise 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+}
+
 .scroll-cue {
   animation: bob 1.8s ease-in-out infinite;
 }
@@ -355,6 +366,7 @@ button:focus-visible {
   .hero-proof,
   .hero-byline,
   .wordmark span,
+  .thanks-mark span,
   .scroll-cue,
   .marquee-track,
   .reveal {
