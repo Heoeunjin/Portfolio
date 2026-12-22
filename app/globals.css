@@ -271,6 +271,13 @@ body {
   box-shadow: 0 28px 60px rgba(23, 53, 110, 0.12);
 }
 
+/* 모바일에서는 카드 모서리를 덜 둥글게 (기본 규칙보다 뒤에 둬야 적용됨) */
+@media (max-width: 768px) {
+  .project-card {
+    border-radius: 1rem;
+  }
+}
+
 .project-card .card-bar {
   transform-origin: top;
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);

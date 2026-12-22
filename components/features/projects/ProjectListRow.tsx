@@ -12,7 +12,7 @@ export function ProjectListRow({ project, index }: ProjectListRowProps) {
   return (
     <Link
       href={`/projects/${project.id}`}
-      className="group grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-[var(--navy)]/12 py-5 md:grid-cols-[3rem_9rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-7 md:py-6"
+      className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-4 border-b border-[var(--navy)]/12 py-5 md:grid-cols-[3rem_9rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-7 md:py-6"
     >
       <span className="hidden font-[family-name:var(--font-display)] text-2xl leading-none font-semibold text-[var(--navy)] md:block">
         {String(index + 1).padStart(2, "0")}
@@ -45,7 +45,7 @@ export function ProjectListRow({ project, index }: ProjectListRowProps) {
 
       <span
         aria-hidden="true"
-        className="text-lg text-[var(--navy)] transition-transform group-hover:translate-x-1"
+        className="hidden text-lg text-[var(--navy)] transition-transform group-hover:translate-x-1 md:block"
       >
         →
       </span>
