@@ -41,7 +41,7 @@ export function ProjectListRow({ project, index }: ProjectListRowProps) {
         </p>
       </div>
 
-      <p className="hidden text-sm leading-relaxed text-[var(--ink)]/75 md:block">{project.highlights[0]}</p>
+      <p className="hidden text-sm leading-relaxed text-[var(--ink)]/75 md:block">{project.listSummary ?? project.highlights[0]}</p>
 
       <span
         aria-hidden="true"

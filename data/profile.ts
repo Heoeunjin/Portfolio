@@ -270,6 +270,8 @@ export interface Project {
   highlights: string[];
   /** 카드에 노출할 핵심 기술 4~6개 */
   cardStack: string[];
+  /** 홈 한 줄 목록에 쓰는 짧은 설명. 없으면 첫 번째 하이라이트를 쓴다 */
+  listSummary?: string;
   /** 상세 페이지 기술 전체 */
   stack: string[];
   overview: string;
@@ -609,6 +611,7 @@ export const projects: Project[] = [
       "티켓 결제와 단품 → 패키지 상향",
     ],
     cardStack: ["Next.js", "React", "TypeScript", "TanStack Query", "Zustand", "REST API"],
+    listSummary: "AI 판독·관리자 검수, Canvas 완주증, 티켓 결제",
     stack: [
       "Next.js 15",
       "React 19",
