@@ -88,7 +88,7 @@ export default function Home() {
 
         <Section id="projects" title="Projects">
           <Reveal>
-            <ProjectCard project={featured} index={0} />
+            <ProjectCard project={featured} index={0} compact />
           </Reveal>
 
           <Reveal delay={80}>

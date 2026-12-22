@@ -12,15 +12,19 @@ const mobileAspect = {
 interface ProjectCardProps {
   project: Project;
   index?: number;
+  /** 홈 대표 카드용. 모바일에서 요약·기술 태그를 숨기고 이미지를 16:10 상단 기준으로 줄인다 */
+  compact?: boolean;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project, index, compact = false }: ProjectCardProps) {
+  const aspect = compact ? "aspect-[16/10]" : mobileAspect[project.thumbnailShape ?? "wide"];
+
   return (
     <Link href={`/projects/${project.id}`} className="project-card group overflow-hidden !p-0">
       <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {project.thumbnail && (
           <div
-            className={`relative ${mobileAspect[project.thumbnailShape ?? "wide"]} border-b border-[var(--navy)]/10 bg-[var(--paper)] md:aspect-auto md:min-h-full md:border-r md:border-b-0`}
+            className={`relative ${aspect} border-b border-[var(--navy)]/10 bg-[var(--paper)] md:aspect-auto md:min-h-full md:border-r md:border-b-0`}
           >
             <div className="absolute inset-3 md:inset-7">
               <Image
@@ -28,7 +32,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 alt={`${project.title} 화면`}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-contain drop-shadow-[0_10px_24px_rgba(23,53,110,0.18)] transition-transform duration-500 group-hover:scale-[1.02]"
+                className={`${compact ? "object-cover object-top md:object-contain" : "object-contain"} drop-shadow-[0_10px_24px_rgba(23,53,110,0.18)] transition-transform duration-500 group-hover:scale-[1.02]`}
               />
             </div>
           </div>
@@ -51,7 +55,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <h2 className="mb-3 text-2xl leading-snug font-bold tracking-tight text-[var(--ink)] md:text-[1.75rem]">
             {project.title}
           </h2>
-          <p className="mb-5 text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
+          <p className={`mb-5 text-sm leading-relaxed text-[var(--ink)]/70 ${compact ? "hidden md:block" : ""}`}>
+            {project.summary}
+          </p>
 
           <ul className="mb-5 space-y-1.5 text-sm text-[var(--ink)]/85">
             {project.highlights.map((item) => (
@@ -62,7 +68,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             ))}
           </ul>
 
-          <div className="mb-6 flex flex-wrap gap-1.5">
+          <div className={`mb-6 flex-wrap gap-1.5 ${compact ? "hidden md:flex" : "flex"}`}>
             {project.cardStack.map((tech) => (
               <span
                 key={tech}
