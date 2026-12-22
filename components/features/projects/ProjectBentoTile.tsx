@@ -51,7 +51,7 @@ export function ProjectBentoTile({ project, index, featured = false, className =
         </div>
       )}
 
-      <div className={`${!portrait && !featured ? "flex-1" : ""} ${featured ? "p-7" : "p-6"}`}>
+      <div className={`${!portrait && !featured ? "flex-1" : ""} ${featured ? "p-7" : portrait ? "px-6 pt-9 pb-8" : "p-6"}`}>
         <h2
           className={`flex items-baseline gap-3 leading-snug font-bold tracking-tight text-[var(--ink)] ${featured ? "text-[1.75rem]" : "text-xl"}`}
         >
@@ -65,10 +65,10 @@ export function ProjectBentoTile({ project, index, featured = false, className =
           {project.contribution && ` · 기여도 ${project.contribution}`}
         </p>
         {(featured || portrait) && (
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
+          <p className={`${portrait ? "mt-5" : "mt-3"} max-w-2xl text-sm leading-relaxed text-[var(--ink)]/70`}>{project.summary}</p>
         )}
         {/* 세로 칸(KSNET)은 설명 영역에 여유가 있어 핵심 3줄을 모두 보여 준다 */}
-        <ul className="mt-3 space-y-1.5 text-sm leading-snug text-[var(--ink)]/85">
+        <ul className={`${portrait ? "mt-5 space-y-2.5" : "mt-3 space-y-1.5"} text-sm leading-snug text-[var(--ink)]/85`}>
           {(portrait ? project.highlights : [project.listSummary ?? project.highlights[0]]).map((item) => (
             <li key={item} className="flex items-start gap-2">
               <span aria-hidden="true" className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-[var(--orange)]" />
@@ -76,7 +76,7 @@ export function ProjectBentoTile({ project, index, featured = false, className =
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className={`${portrait ? "mt-6" : "mt-4"} flex flex-wrap gap-1.5`}>
           {project.cardStack.slice(0, featured ? 6 : 3).map((tech) => (
             <span
               key={tech}
