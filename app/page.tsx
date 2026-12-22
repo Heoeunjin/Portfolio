@@ -106,6 +106,13 @@ export default function Home() {
         </Section>
 
       </div>
+
+      <p
+        aria-hidden="true"
+        className="overflow-hidden px-5 pt-8 text-center font-[family-name:var(--font-display)] text-[12vw] font-semibold leading-none tracking-[-0.06em] text-[var(--navy)] md:px-8"
+      >
+        THANK YOU
+      </p>
     </div>
   );
 }
