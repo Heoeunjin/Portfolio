@@ -225,7 +225,7 @@ body {
 }
 
 .thanks-mark.is-in span {
-  animation: rise-from-line 1s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+  animation: rise-from-line 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) both;
 }
 
 @keyframes rise-from-line {
