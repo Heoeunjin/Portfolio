@@ -2,27 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/profile";
 
-// 모바일에서는 이미지 비율에 맞춰 영역 높이를 정해 작게 보이지 않게 함
-const mobileAspect = {
-  wide: "aspect-[16/10]",
-  standard: "aspect-[4/3]",
-  portrait: "aspect-[4/5]",
-} as const;
-
 interface ProjectCardProps {
   project: Project;
   index?: number;
-  /** 홈 대표 카드용. 모바일에서 요약·기술 태그를 숨기고 이미지를 16:10 상단 기준으로 줄인다 */
+  /** 홈 대표 카드용. 모바일에서 기술 태그도 숨기고 이미지를 2:1로 더 낮춘다 */
   compact?: boolean;
 }
 
 export function ProjectCard({ project, index, compact = false }: ProjectCardProps) {
-  const aspect = compact ? "aspect-[2/1]" : mobileAspect[project.thumbnailShape ?? "wide"];
-  // compact 모바일: 회색 액자 없이 이미지를 카드 위쪽에 꽉 채운다 (위 모서리는 카드 라운드를 따름)
-  const frame = compact
+  const aspect = compact ? "aspect-[2/1]" : "aspect-[16/10]";
+  // 모바일: 가로형 이미지는 회색 액자 없이 카드 위쪽에 꽉 채운다 (위 모서리는 카드 라운드를 따름).
+  // 세로형(폰 화면)은 잘리면 어색하므로 액자 안에 전체가 보이게 둔다.
+  const fullBleed = compact || project.thumbnailShape !== "portrait";
+  const frame = fullBleed
     ? "md:border-r md:border-[var(--navy)]/10 md:bg-[var(--paper)]"
     : "border-b border-[var(--navy)]/10 bg-[var(--paper)] md:border-r md:border-b-0";
-  const imageFit = compact
+  const imageFit = fullBleed
     ? "object-cover object-top md:object-contain md:drop-shadow-[0_10px_24px_rgba(23,53,110,0.18)]"
     : "object-contain drop-shadow-[0_10px_24px_rgba(23,53,110,0.18)]";
 
@@ -33,7 +28,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           <div
             className={`relative ${aspect} ${frame} md:aspect-auto md:min-h-full`}
           >
-            <div className={`absolute ${compact ? "inset-0" : "inset-3"} md:inset-7`}>
+            <div className={`absolute ${fullBleed ? "inset-0" : "inset-3"} md:inset-7`}>
               <Image
                 src={project.thumbnail}
                 alt={`${project.title} 화면`}
@@ -45,24 +40,29 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           </div>
         )}
 
-        <div className="flex min-w-0 flex-col p-6 md:p-8">
-          <div className="mb-4 flex items-center gap-3">
+        <div className="flex min-w-0 flex-col p-5 md:p-8">
+          <div className="mb-3 flex items-center gap-3 md:mb-4">
             {index !== undefined && (
               <span className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[var(--navy)]">
                 {String(index + 1).padStart(2, "0")}
               </span>
             )}
             <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-[var(--orange)]" />
-            <span className="text-xs text-[var(--navy)]/70">
-              {project.category} · {project.period}
-              {project.contribution && ` · 기여도 ${project.contribution}`}
+            {/* 모바일은 분류 / 기간·기여도 두 줄, 데스크톱은 한 줄 */}
+            <span className="text-xs leading-relaxed text-[var(--navy)]/70">
+              <span className="block md:inline">{project.category}</span>
+              <span className="hidden md:inline"> · </span>
+              <span className="block md:inline">
+                {project.period}
+                {project.contribution && ` · 기여도 ${project.contribution}`}
+              </span>
             </span>
           </div>
 
-          <h2 className="mb-3 text-2xl leading-snug font-bold tracking-tight text-[var(--ink)] md:text-[1.75rem]">
+          <h2 className="mb-4 text-[1.375rem] leading-snug md:mb-3 font-bold tracking-tight text-[var(--ink)] md:text-[1.75rem]">
             {project.title}
           </h2>
-          <p className={`mb-5 text-sm leading-relaxed text-[var(--ink)]/70 ${compact ? "hidden md:block" : ""}`}>
+          <p className="mb-5 hidden text-sm leading-relaxed text-[var(--ink)]/70 md:block">
             {project.summary}
           </p>
 
