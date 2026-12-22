@@ -611,7 +611,7 @@ export const projects: Project[] = [
       "티켓 결제와 단품 → 패키지 상향",
     ],
     cardStack: ["Next.js", "React", "TypeScript", "TanStack Query", "Zustand", "REST API"],
-    listSummary: "AI 판독·관리자 검수, Canvas 완주증, 티켓 결제",
+    listSummary: "AI 판독 연동과 Canvas 디지털 완주증 생성",
     stack: [
       "Next.js 15",
       "React 19",
