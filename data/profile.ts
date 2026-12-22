@@ -264,6 +264,8 @@ export interface Project {
   thumbnail?: string;
   /** 썸네일 원본 비율. 모바일 카드 이미지 영역 높이를 맞출 때 사용 (기본: wide) */
   thumbnailShape?: "wide" | "standard" | "portrait";
+  /** 썸네일을 잘라 보여줄 때 기준 위치 (CSS object-position). 위쪽 앱 설치 배너 등을 피할 때 사용 */
+  thumbnailFocus?: string;
   /** 카드 한 줄 소개 */
   summary: string;
   /** 카드 핵심 기여 2~3줄 */
@@ -296,6 +298,7 @@ export const projects: Project[] = [
     iconSrc: "/projects/kma-marathon-renewal/icon.jpeg",
     thumbnail: "/projects/kma-marathon-renewal/home.webp",
     thumbnailShape: "standard",
+    thumbnailFocus: "50% 15%",
     listSummary: "대회 이미지 API 중복 호출 14회 → 1회",
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 운영 중인 서비스의 UI/UX와 프론트엔드를 리뉴얼했습니다.",
