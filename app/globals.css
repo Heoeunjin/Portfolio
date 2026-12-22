@@ -274,7 +274,7 @@ body {
 /* 모바일에서는 카드 모서리를 덜 둥글게 (기본 규칙보다 뒤에 둬야 적용됨) */
 @media (max-width: 768px) {
   .project-card {
-    border-radius: 1rem;
+    border-radius: 10px;
   }
 }
 
