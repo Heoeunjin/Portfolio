@@ -150,7 +150,7 @@ export function CaseCharts({ charts }: { charts: CaseChart[] }) {
   return (
     <div className="grid content-start gap-3">
       {charts.map((chart) => (
-        <figure key={chart.title} className="rounded-xl border border-[var(--ink)]/10 bg-white p-5">
+        <figure key={chart.title} className="rounded-[10px] border border-[var(--ink)]/10 bg-white p-5 md:rounded-xl">
           <ChartHeader title={chart.title} />
           {chart.type === "bars" ? <Bars chart={chart} /> : <Slope chart={chart} />}
           {chart.note && <figcaption className="mt-3 text-xs text-[var(--ink)]/55">{chart.note}</figcaption>}

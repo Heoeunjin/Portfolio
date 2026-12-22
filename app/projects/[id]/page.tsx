@@ -78,7 +78,7 @@ function FlowTiles({ steps }: { steps: FlowStep[] }) {
           <li key={step.label} className="flex flex-col gap-1 md:flex-1 md:flex-row md:items-center md:gap-0">
             {/* 모바일에서는 STEP 번호를 왼쪽에 두고 한 줄로 눌러 담아 세로 길이를 줄인다 */}
             <div
-              className={`flex h-full flex-1 items-baseline gap-3 rounded-xl border px-4 py-3 md:block md:p-4 ${
+              className={`flex h-full flex-1 items-baseline gap-3 rounded-[10px] border md:rounded-xl px-4 py-3 md:block md:p-4 ${
                 last
                   ? "border-[var(--navy)] bg-[var(--navy)] text-white"
                   : "border-[var(--ink)]/10 bg-white text-[var(--ink)]"
@@ -121,7 +121,7 @@ function StatTiles({ stats }: { stats: CaseStat[] }) {
         return (
           <div
             key={stat.label}
-            className={`rounded-xl border p-5 ${
+            className={`rounded-[10px] border p-5 md:rounded-xl ${
               last ? "border-[var(--navy)] bg-[var(--navy)] text-white" : "border-[var(--ink)]/10 bg-white"
             }`}
           >
@@ -216,16 +216,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       {/* 헤더: 상단 구분선 → 제목·요약 → 핵심 정보 한 줄 */}
       <header className="mb-20">
-        <div className="flex items-end justify-between gap-4 border-b-2 border-[var(--navy)] pb-3">
-          <p className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-[var(--navy)]">
+        {/* 모바일은 번호 / 분류 두 줄, 데스크톱은 양끝 한 줄 */}
+        <div className="flex flex-col gap-1.5 border-b-2 border-[var(--navy)] pb-3 md:flex-row md:items-end md:justify-between md:gap-4">
+          <p className="font-[family-name:var(--font-display)] text-sm font-semibold whitespace-nowrap tracking-[0.18em] text-[var(--navy)]">
             PROJECT {String(projectIndex + 1).padStart(2, "0")}
           </p>
-          <p className="text-right text-sm text-[var(--ink)]/55">{project.category}</p>
+          <p className="text-xs text-[var(--ink)]/55 md:text-right md:text-sm">{project.category}</p>
         </div>
 
-        <div className="mt-10 flex items-start gap-5">
+        {/* 모바일은 아이콘을 제목 위에 두어 제목이 가로 전체를 쓰게 한다 */}
+        <div className="mt-8 flex flex-col items-start gap-4 md:mt-10 md:flex-row md:gap-5">
           {project.iconSrc && (
-            <div className="relative mt-1 h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-white md:h-16 md:w-16">
+            <div className="relative h-12 w-12 shrink-0 md:mt-1 overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-white md:h-16 md:w-16">
               <Image
                 src={project.iconSrc}
                 alt={`${project.title} 아이콘`}
@@ -236,7 +238,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               />
             </div>
           )}
-          <h1 className="text-[1.85rem] leading-tight font-bold tracking-tight text-[var(--ink)] md:text-5xl">
+          <h1 className="text-[1.625rem] leading-tight font-bold tracking-tight text-[var(--ink)] md:text-5xl">
             {project.title}
           </h1>
         </div>

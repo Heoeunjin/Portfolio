@@ -141,7 +141,7 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-10 grid items-start gap-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
-          <div className="relative mx-auto aspect-[3/4] w-40 overflow-hidden rounded-2xl border border-white shadow-xl md:w-full">
+          <div className="relative mx-auto aspect-[3/4] w-40 overflow-hidden rounded-[10px] border border-white shadow-xl md:w-full md:rounded-2xl">
             <Image
               src="/profile-portrait.jpg"
               alt={`${profile.name} 프로필 사진`}
