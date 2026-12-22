@@ -33,7 +33,7 @@ export function ThankYouMark() {
   return (
     <p
       aria-label="Thank you"
-      className={`thanks-mark ${shown ? "is-in" : ""} overflow-x-clip px-5 text-center font-[family-name:var(--font-display)] text-[17.5vw] md:text-[12vw] font-semibold leading-none tracking-[-0.06em] text-[var(--navy)] md:px-8`}
+      className={`thanks-mark ${shown ? "is-in" : ""} overflow-x-clip px-5 text-center whitespace-nowrap font-[family-name:var(--font-display)] text-[calc((100vw-2.5rem)*0.19)] md:text-[12vw] font-semibold leading-none tracking-[-0.06em] text-[var(--navy)] md:px-8`}
     >
       {TEXT.split("").map((letter, index) => (
         <span key={index} aria-hidden="true" style={{ animationDelay: `${0.15 + index * 0.05}s` }}>
