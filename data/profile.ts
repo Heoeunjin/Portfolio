@@ -201,6 +201,8 @@ export interface ProjectLinks {
   github: string;
   /** 서비스·배포 사이트 주소 */
   site: string;
+  /** 사이트 버튼 문구 (기본: "사이트 바로가기") */
+  siteLabel?: string;
 }
 
 export interface ProjectCase {
@@ -856,6 +858,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/Heoeunjin/KSNET-CDD-Frontend-Deploy",
       site: "https://ksnet-cdd-frontend.vercel.app/",
+      siteLabel: "테스트 사이트 바로가기",
     },
   },
 ];

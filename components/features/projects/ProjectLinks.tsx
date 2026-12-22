@@ -15,7 +15,7 @@ function GitHubIcon() {
 /** 주소가 입력된 링크만 버튼으로 표시하고, 둘 다 비어 있으면 영역을 렌더링하지 않는다. */
 export function ProjectLinks({ links }: ProjectLinksProps) {
   const items = [
-    { key: "site", url: links.site, label: "사이트 바로가기", primary: true },
+    { key: "site", url: links.site, label: links.siteLabel ?? "사이트 바로가기", primary: true },
     { key: "github", url: links.github, label: "GitHub", primary: false },
   ].filter((item) => item.url.trim() !== "");
 

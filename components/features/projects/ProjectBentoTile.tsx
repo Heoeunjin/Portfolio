@@ -10,7 +10,10 @@ interface ProjectBentoTileProps {
   className?: string;
 }
 
-/** /projects 데스크톱 벤토 그리드의 한 칸: 이미지가 남는 높이를 채우고, 글은 아래에 고정 */
+/**
+ * /projects 데스크톱 벤토 그리드의 한 칸: 이미지가 남는 높이를 채우고, 글은 아래에 고정.
+ * 세로 화면(portrait) 칸은 두 줄에 걸치며 subgrid로 이미지는 윗줄, 글은 아랫줄 높이에 맞춘다.
+ */
 export function ProjectBentoTile({ project, index, featured = false, className = "" }: ProjectBentoTileProps) {
   const kind = project.category.split(" · ")[0];
   const portrait = project.thumbnailShape === "portrait";
@@ -18,15 +21,15 @@ export function ProjectBentoTile({ project, index, featured = false, className =
   return (
     <Link
       href={`/projects/${project.id}`}
-      className={`project-card group !flex flex-col overflow-hidden !p-0 ${className}`}
+      className={`project-card group flex-col overflow-hidden !p-0 ${portrait ? "!grid grid-rows-subgrid" : "!flex"} ${className}`}
     >
       {project.thumbnail && (
         <div
-          className={`relative overflow-hidden border-b border-[var(--navy)]/10 ${portrait ? "flex-1 min-h-[13rem] bg-gradient-to-b from-[#eef2fa] to-[var(--paper)]" : "bg-[var(--paper)]"} ${featured ? "flex-1 min-h-[21rem]" : ""} ${!portrait && !featured ? "aspect-[16/10] shrink-0" : ""}`}
+          className={`relative overflow-hidden border-b border-[var(--navy)]/10 ${portrait ? "min-h-[13rem] bg-gradient-to-b from-[#eef2fa] to-[var(--paper)]" : "bg-[var(--paper)]"} ${featured ? "flex-1 min-h-[21rem]" : ""} ${!portrait && !featured ? "aspect-[16/10] shrink-0" : ""}`}
         >
           {portrait ? (
             // 세로 폰 화면은 칸에 늘려 채우지 않고, 연한 배경 가운데에 폰 틀로 보여 준다
-            <div className="absolute top-1/2 left-1/2 aspect-[1/2] w-[80%] max-w-[18rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.9rem] border-[6px] border-[#1c2333] bg-white shadow-[0_24px_50px_rgba(23,53,110,0.22)] transition-transform duration-500 group-hover:-translate-y-[52%]">
+            <div className="absolute top-1/2 left-1/2 aspect-[1/2] w-[78%] max-w-[16rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.9rem] border-[6px] border-[#1c2333] bg-white shadow-[0_24px_50px_rgba(23,53,110,0.22)] transition-transform duration-500 group-hover:-translate-y-[52%]">
               <Image
                 src={project.thumbnail}
                 alt={`${project.title} 화면`}
@@ -61,7 +64,7 @@ export function ProjectBentoTile({ project, index, featured = false, className =
           {kind} · {project.period}
           {project.contribution && ` · 기여도 ${project.contribution}`}
         </p>
-        {featured && (
+        {(featured || portrait) && (
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
         )}
         <p className="mt-3 flex items-start gap-2 text-sm leading-snug text-[var(--ink)]/85">
