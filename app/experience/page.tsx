@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 export default function ExperiencePage() {
   return (
     <div className="page-wrap">
-      <PageHeader label="경력" title="Experience" subtitle="운영 중인 서비스를 만들고 유지보수한 경력입니다." />
+      <PageHeader label="경력" title="Experience" subtitle="실서비스를 개발하고 유지보수한 경력입니다." />
 
       <div className="space-y-4">
         {workExperiences.map((work) => (

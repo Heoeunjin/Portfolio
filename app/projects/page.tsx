@@ -10,7 +10,7 @@ export default function ProjectsPage() {
       <PageHeader
         label="프로젝트"
         title="Projects"
-        subtitle="운영 중인 서비스에서 맡은 화면과 문제 해결 사례입니다."
+        subtitle="실무에서 맡은 화면과 문제 해결 사례입니다."
       />
 
       {/* 모바일: 제목·큰 이미지·성과 한 줄로 훑어보는 목록 */}
