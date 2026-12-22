@@ -297,9 +297,9 @@ export const projects: Project[] = [
     summary:
       "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 운영 중인 서비스의 UI/UX와 프론트엔드를 리뉴얼했습니다.",
     highlights: [
-      "Figma 기반 메인·대회·관리자 UI/UX 설계",
+      "Figma로 메인·대회·관리자 UI/UX 설계",
       "기기별 이미지 1장 로드와 업로드 WebP 압축으로 배너 용량 약 98% 감소",
-      "참가신청 구간 이미지 API 중복 호출 14회 → 1회",
+      "참가신청 구간 대회 이미지 API 중복 호출 14회 → 1회",
     ],
     cardStack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "Figma"],
     stack: [

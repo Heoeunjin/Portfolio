@@ -2,12 +2,14 @@ import Link from "next/link";
 import { capabilities, contactInfo, profile, projects } from "@/data/profile";
 import { Section } from "@/components/common/Section";
 import { ProjectCard } from "@/components/features/projects/ProjectCard";
+import { ProjectListRow } from "@/components/features/projects/ProjectListRow";
 import { Reveal } from "@/components/motion/Reveal";
 
 const marquee = ["React", "Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "Toss Payments", "Figma"];
 
 export default function Home() {
   const letters = "PORTFOLIO".split("");
+  const [featured, ...others] = projects;
 
   return (
     <div>
@@ -84,13 +86,23 @@ export default function Home() {
         </Reveal>
 
         <Section id="projects" title="Projects">
-          <div className="space-y-5">
-            {projects.map((project, index) => (
-              <Reveal key={project.id} delay={index * 70}>
-                <ProjectCard project={project} index={index} />
-              </Reveal>
-            ))}
-          </div>
+          <Reveal>
+            <ProjectCard project={featured} index={0} />
+          </Reveal>
+
+          <Reveal delay={80}>
+            <div className="mt-8 border-t border-[var(--navy)]/12">
+              {others.map((project, index) => (
+                <ProjectListRow key={project.id} project={project} index={index + 1} />
+              ))}
+            </div>
+            <Link
+              href="/projects"
+              className="mt-6 inline-block text-sm font-semibold text-[var(--navy)] transition-transform hover:translate-x-1"
+            >
+              전체 프로젝트 보기 →
+            </Link>
+          </Reveal>
         </Section>
 
       </div>
