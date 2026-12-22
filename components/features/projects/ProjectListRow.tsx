@@ -5,17 +5,22 @@ import type { Project } from "@/data/profile";
 interface ProjectListRowProps {
   project: Project;
   index: number;
+  /** /projects 모바일용. 번호와 핵심 한 줄을 모바일에서도 보여 준다 */
+  detailed?: boolean;
 }
 
-/** 홈에서 대표 프로젝트 아래에 보여 주는 한 줄 목록 */
-export function ProjectListRow({ project, index }: ProjectListRowProps) {
+/** 홈에서 대표 프로젝트 아래에 보여 주는 한 줄 목록 (/projects 모바일 목록으로도 사용) */
+export function ProjectListRow({ project, index, detailed = false }: ProjectListRowProps) {
+  const number = String(index + 1).padStart(2, "0");
+  const summary = project.listSummary ?? project.highlights[0];
+
   return (
     <Link
       href={`/projects/${project.id}`}
       className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-4 border-b border-[var(--navy)]/12 py-5 md:grid-cols-[3rem_9rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-7 md:py-6"
     >
       <span className="hidden font-[family-name:var(--font-display)] text-2xl leading-none font-semibold text-[var(--navy)] md:block">
-        {String(index + 1).padStart(2, "0")}
+        {number}
       </span>
 
       <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] border border-[var(--navy)]/10 md:rounded-lg bg-[var(--paper)]">
@@ -31,6 +36,11 @@ export function ProjectListRow({ project, index }: ProjectListRowProps) {
       </div>
 
       <div className="min-w-0">
+        {detailed && (
+          <span className="mb-1 block font-[family-name:var(--font-display)] text-sm leading-none font-semibold text-[var(--orange)] md:hidden">
+            {number}
+          </span>
+        )}
         <h3 className="text-base leading-snug font-bold tracking-tight text-[var(--ink)] md:text-xl">
           {project.title}
         </h3>
@@ -39,9 +49,12 @@ export function ProjectListRow({ project, index }: ProjectListRowProps) {
           <span className="hidden md:inline"> · </span>
           <span className="block md:inline">{project.period}</span>
         </p>
+        {detailed && (
+          <p className="mt-2 text-[13px] leading-snug text-[var(--ink)]/75 md:hidden">{summary}</p>
+        )}
       </div>
 
-      <p className="hidden text-sm leading-relaxed text-[var(--ink)]/75 md:block">{project.listSummary ?? project.highlights[0]}</p>
+      <p className="hidden text-sm leading-relaxed text-[var(--ink)]/75 md:block">{summary}</p>
 
       <span
         aria-hidden="true"
