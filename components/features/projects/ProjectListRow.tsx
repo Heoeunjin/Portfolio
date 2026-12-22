@@ -18,7 +18,7 @@ export function ProjectListRow({ project, index }: ProjectListRowProps) {
         {String(index + 1).padStart(2, "0")}
       </span>
 
-      <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--navy)]/10 bg-[var(--paper)]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] border border-[var(--navy)]/10 md:rounded-lg bg-[var(--paper)]">
         {project.thumbnail && (
           <Image
             src={project.thumbnail}

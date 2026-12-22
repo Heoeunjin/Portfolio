@@ -78,7 +78,7 @@ function FlowTiles({ steps }: { steps: FlowStep[] }) {
           <li key={step.label} className="flex flex-col gap-1 md:flex-1 md:flex-row md:items-center md:gap-0">
             {/* 모바일에서는 STEP 번호를 왼쪽에 두고 한 줄로 눌러 담아 세로 길이를 줄인다 */}
             <div
-              className={`flex h-full flex-1 items-baseline gap-3 rounded-xl border px-4 py-3 md:block md:p-4 ${
+              className={`flex h-full flex-1 items-baseline gap-3 rounded-[10px] border md:rounded-xl px-4 py-3 md:block md:p-4 ${
                 last
                   ? "border-[var(--navy)] bg-[var(--navy)] text-white"
                   : "border-[var(--ink)]/10 bg-white text-[var(--ink)]"
@@ -121,7 +121,7 @@ function StatTiles({ stats }: { stats: CaseStat[] }) {
         return (
           <div
             key={stat.label}
-            className={`rounded-xl border p-5 ${
+            className={`rounded-[10px] border p-5 md:rounded-xl ${
               last ? "border-[var(--navy)] bg-[var(--navy)] text-white" : "border-[var(--ink)]/10 bg-white"
             }`}
           >

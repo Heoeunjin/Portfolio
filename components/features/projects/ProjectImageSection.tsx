@@ -26,7 +26,7 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
               alt={image.title}
               width={image.width ?? 680}
               height={image.height ?? 1360}
-              className="block h-auto w-full rounded-xl shadow-[0_12px_30px_-14px_rgba(23,53,110,0.35)]"
+              className="block h-auto w-full rounded-[10px] md:rounded-xl shadow-[0_12px_30px_-14px_rgba(23,53,110,0.35)]"
               sizes="(max-width: 640px) 50vw, 20vw"
             />
             <ImageCaption image={image} />
@@ -45,7 +45,7 @@ export function ProjectImageSection({ images }: ProjectImageSectionProps) {
         const featured = index === 0 || lastAlone;
         return (
           <figure key={image.src} className={`space-y-4 ${featured ? "md:col-span-2" : ""}`}>
-            <div className="overflow-hidden rounded-2xl border border-[var(--navy)]/10 bg-white shadow-[0_18px_40px_-18px_rgba(23,53,110,0.35)]">
+            <div className="overflow-hidden rounded-[10px] border border-[var(--navy)]/10 bg-white md:rounded-2xl shadow-[0_18px_40px_-18px_rgba(23,53,110,0.35)]">
               <Image
                 src={image.src}
                 alt={image.title}
