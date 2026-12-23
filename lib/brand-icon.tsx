@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { loadOgFonts, ogColors } from "@/lib/og";
 
 /**
- * 파비콘·홈 화면 아이콘 공통: 네이비 배경 + 주황 H (공유 이미지와 같은 색·글꼴).
+ * 파비콘·홈 화면 아이콘 공통: 네이비 배경 + 흰색 H (공유 이미지와 같은 색·글꼴).
  * app/favicon.ico도 이 디자인(32px)으로 만든 파일이다. 디자인을 바꾸면 favicon.ico도 다시 만든다.
  */
 export async function renderBrandIcon({
@@ -30,7 +30,7 @@ export async function renderBrandIcon({
           fontWeight: 600,
           fontSize: size * 0.72,
           lineHeight: 1,
-          color: ogColors.orange,
+          color: ogColors.white,
           /* Outfit 대문자는 글자 상자 안에서 살짝 위에 있어 시각적으로 가운데 맞춤 */
           paddingTop: size * 0.04,
         }}
