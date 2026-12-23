@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
-import { loadOgFonts, ogBackground, ogColors, ogGlowStyle, ogSize } from "@/lib/og";
+import { loadOgFonts, ogBackground, ogColors, ogSize } from "@/lib/og";
 
 export const alt = `${profile.name} · ${profile.title} 포트폴리오`;
 export const size = ogSize;
@@ -25,12 +25,11 @@ export default async function Image() {
           justifyContent: "space-between",
           padding: "72px 72px 44px",
           fontFamily: "Noto Sans KR",
-          color: ogColors.ink,
+          color: ogColors.white,
         }}
       >
-        <div style={ogGlowStyle} />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", alignItems: "center", fontSize: 26, fontWeight: 500, color: ogColors.navy }}>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 26, fontWeight: 500, color: ogColors.muted }}>
             <div style={{ width: 14, height: 14, borderRadius: 999, background: ogColors.orange, marginRight: 14 }} />
             {byline}
           </div>
@@ -53,12 +52,15 @@ export default async function Image() {
         <div
           style={{
             display: "flex",
+            justifyContent: "center",
+            /* 좌우 여백을 무시하고 이미지 폭 전체에서 가운데 정렬 */
+            margin: "0 -72px",
             fontFamily: "Outfit",
-            fontSize: 200,
+            fontSize: 216,
             fontWeight: 600,
             lineHeight: 0.82,
             letterSpacing: "-0.07em",
-            color: ogColors.navy,
+            color: ogColors.orange,
           }}
         >
           PORTFOLIO

@@ -5,12 +5,13 @@
 
 export const ogSize = { width: 1200, height: 630 };
 
+/** 네이비 배경 + 흰 글자 + 주황 포인트 */
 export const ogColors = {
   navy: "#17356e",
-  ink: "#16181d",
   orange: "#ff5c1c",
-  blush: "#f6c9d6",
-  paper: "#f7f4f1",
+  white: "#ffffff",
+  muted: "rgba(255, 255, 255, 0.72)",
+  faint: "rgba(255, 255, 255, 0.3)",
 };
 
 async function loadGoogleFont(family: string, weight: number, text: string) {
@@ -38,19 +39,7 @@ export async function loadOgFonts(text: string) {
   ];
 }
 
-/** 미리보기 이미지 공통 배경색 (사이트 배경과 같은 종이색) */
+/** 미리보기 이미지 공통 배경 (사이트 대표색 네이비) */
 export const ogBackground = {
-  position: "relative" as const,
-  backgroundColor: ogColors.paper,
-};
-
-/** 왼쪽 위 분홍빛 번짐. 이미지 생성기가 그라디언트 위치 지정을 무시해서 따로 놓은 원으로 표현한다 */
-export const ogGlowStyle = {
-  position: "absolute" as const,
-  top: -420,
-  left: -420,
-  width: 1000,
-  height: 1000,
-  borderRadius: 9999,
-  backgroundImage: "radial-gradient(circle, rgba(246, 201, 214, 0.55) 0%, rgba(246, 201, 214, 0) 70%)",
+  backgroundColor: ogColors.navy,
 };

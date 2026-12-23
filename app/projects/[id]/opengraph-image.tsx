@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile, projects } from "@/data/profile";
-import { loadOgFonts, ogBackground, ogColors, ogGlowStyle, ogSize } from "@/lib/og";
+import { loadOgFonts, ogBackground, ogColors, ogSize } from "@/lib/og";
 
 export const alt = `${profile.name} 포트폴리오 프로젝트`;
 export const size = ogSize;
@@ -36,28 +36,27 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           justifyContent: "space-between",
           padding: "68px 72px 60px",
           fontFamily: "Noto Sans KR",
-          color: ogColors.ink,
+          color: ogColors.white,
         }}
       >
-        <div style={ogGlowStyle} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", fontSize: 24 }}>
             <span style={{ fontFamily: "Outfit", fontWeight: 600, letterSpacing: "0.16em", color: ogColors.orange }}>
               {number}
             </span>
-            <span style={{ marginLeft: 20, fontWeight: 500, color: ogColors.navy }}>{project.category}</span>
+            <span style={{ marginLeft: 20, fontWeight: 500, color: ogColors.muted }}>{project.category}</span>
           </div>
           <div
             style={{
               display: "flex",
               marginTop: 30,
               paddingBottom: 30,
-              borderBottom: `3px solid ${ogColors.navy}`,
+              borderBottom: `3px solid ${ogColors.faint}`,
               fontSize: 64,
               fontWeight: 700,
               lineHeight: 1.25,
               letterSpacing: "-0.02em",
-              color: ogColors.navy,
+              color: ogColors.white,
             }}
           >
             {project.title}
@@ -67,7 +66,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 24, fontWeight: 500, color: "rgba(22, 24, 29, 0.6)" }}>{project.period}</span>
+            <span style={{ fontSize: 24, fontWeight: 500, color: ogColors.muted }}>{project.period}</span>
             <div style={{ display: "flex", marginTop: 16 }}>
               {tags.map((tag) => (
                 <span
@@ -76,12 +75,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                     marginRight: 10,
                     padding: "8px 18px",
                     borderRadius: 999,
-                    border: `1.5px solid rgba(23, 53, 110, 0.25)`,
-                    background: "rgba(255, 255, 255, 0.7)",
+                    border: `1.5px solid ${ogColors.faint}`,
                     fontFamily: "Outfit",
                     fontSize: 22,
                     fontWeight: 600,
-                    color: ogColors.navy,
+                    color: ogColors.white,
                   }}
                 >
                   {tag}
@@ -89,7 +87,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               ))}
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", fontSize: 24, fontWeight: 500, color: ogColors.navy }}>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 24, fontWeight: 500, color: ogColors.muted }}>
             <div style={{ width: 12, height: 12, borderRadius: 999, background: ogColors.orange, marginRight: 12 }} />
             {byline}
           </div>
