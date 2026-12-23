@@ -12,6 +12,7 @@ import {
 } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
 import { CopyLink } from "@/components/common/CopyLink";
+import { pageMetadata } from "@/lib/site";
 
 /** 영문 라벨 + 남색 굵은 구분선. 프로젝트 상세 페이지와 같은 형식 */
 function AboutSection({ label, title, children }: { label: string; title: string; children: ReactNode }) {
@@ -100,6 +101,12 @@ function PrincipleRow({ item, index }: { item: WorkPrinciple; index: number }) {
     </li>
   );
 }
+
+export const metadata = pageMetadata({
+  title: "About",
+  description: profile.aboutLead,
+  path: "/about",
+});
 
 export default function AboutPage() {
   const currentWork = workExperiences[0];

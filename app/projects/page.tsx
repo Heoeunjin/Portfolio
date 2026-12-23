@@ -3,6 +3,7 @@ import { projects } from "@/data/profile";
 import { ProjectBentoTile } from "@/components/features/projects/ProjectBentoTile";
 import { ProjectStackItem } from "@/components/features/projects/ProjectStackItem";
 import { Reveal } from "@/components/motion/Reveal";
+import { pageMetadata } from "@/lib/site";
 
 // 프로젝트 순서(KMA, MARVEL RUN 2026, VIRTUAL, KSNET)에 맞춘 칸 배치
 const bentoPlacement = [
@@ -11,6 +12,12 @@ const bentoPlacement = [
   "col-start-2 row-start-2",
   "col-start-3 row-start-1 row-span-2",
 ];
+
+export const metadata = pageMetadata({
+  title: "Projects",
+  description: "실무에서 맡은 화면과 문제 해결 사례입니다.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

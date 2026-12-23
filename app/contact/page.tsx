@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { contactInfo } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
 import { CopyLink } from "@/components/common/CopyLink";
+import { pageMetadata } from "@/lib/site";
 
 const links = [
   { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}`, copy: true },
@@ -11,6 +12,12 @@ const links = [
 
 const cardClass =
   "panel group flex items-center justify-between gap-4 transition-transform duration-300 hover:-translate-y-1";
+
+export const metadata = pageMetadata({
+  title: "Contact",
+  description: "프로젝트나 구현 내용이 궁금하시면 편하게 연락 주세요.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

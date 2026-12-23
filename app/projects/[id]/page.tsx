@@ -7,6 +7,7 @@ import type { CaseStat, FlowStep, ProjectCase } from "@/data/profile";
 import { CaseCharts } from "@/components/features/projects/CaseCharts";
 import { ProjectImageSection } from "@/components/features/projects/ProjectImageSection";
 import { ProjectLinks } from "@/components/features/projects/ProjectLinks";
+import { pageMetadata } from "@/lib/site";
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
@@ -19,7 +20,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps) {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
-  return project ? { title: `${project.title} · 허은진` } : {};
+  if (!project) return {};
+  const path = `/projects/${project.id}`;
+  return pageMetadata({
+    title: project.title,
+    description: project.summary,
+    path,
+    image: { url: `${path}/opengraph-image`, alt: `${project.title} 프로젝트 미리보기` },
+  });
 }
 
 /** 영문 소제목 + 남색 구분선. 박스 없이 선으로 영역을 나눈다 */
