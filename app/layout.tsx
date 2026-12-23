@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_KR, Outfit } from "next/font/google";
+import { profile } from "@/data/profile";
+import { pageMetadata, siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 import { MainLayout } from "@/components/layout/MainLayout";
 
@@ -15,9 +17,9 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: "허은진 · Frontend Developer",
-  description:
-    "서비스 설계부터 개발, 운영까지 경험한 프론트엔드 개발자 허은진의 포트폴리오",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteTitle, template: `%s · ${profile.name}` },
+  ...pageMetadata({ description: siteDescription, path: "/" }),
 };
 
 export default function RootLayout({

@@ -2,6 +2,13 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { Section } from "@/components/common/Section";
 import { education, workExperiences } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Experience",
+  description: "실서비스를 개발하고 유지보수한 경력입니다.",
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   return (

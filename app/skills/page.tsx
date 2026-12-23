@@ -1,6 +1,13 @@
 import { PageHeader } from "@/components/common/PageHeader";
 import { skillGroups } from "@/data/profile";
 import { Reveal } from "@/components/motion/Reveal";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Skills",
+  description: "실무에서 사용한 기술입니다.",
+  path: "/skills",
+});
 
 export default function SkillsPage() {
   return (
