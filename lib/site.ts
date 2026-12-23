@@ -18,6 +18,8 @@ export const siteUrl = resolveSiteUrl();
 export const siteName = `${profile.name} 포트폴리오`;
 export const siteTitle = `${profile.name} · ${profile.title}`;
 export const siteDescription = profile.headline;
+/** 홈 공유 미리보기 부제목. 대표 이미지에 소개 문장이 이미 있어 겹치지 않게 기술 스택만 짧게 쓴다 */
+export const siteShareDescription = "React · Next.js · TypeScript";
 
 const defaultOgImage = {
   url: "/opengraph-image",
@@ -34,11 +36,15 @@ const defaultOgImage = {
 export function pageMetadata({
   title,
   description,
+  shareDescription = description,
   path,
   image,
 }: {
   title?: string;
+  /** 검색엔진용 설명 */
   description: string;
+  /** 공유 미리보기(Open Graph·Twitter) 부제목. 없으면 description과 같다 */
+  shareDescription?: string;
   path: string;
   /** 페이지 전용 미리보기 이미지 주소. 없으면 사이트 대표 이미지 */
   image?: { url: string; alt: string };
@@ -54,14 +60,14 @@ export function pageMetadata({
       locale: "ko_KR",
       siteName,
       title: fullTitle,
-      description,
+      description: shareDescription,
       url: path,
       images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description,
+      description: shareDescription,
       images: [ogImage],
     },
   };
