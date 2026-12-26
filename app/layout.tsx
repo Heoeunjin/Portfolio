@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_KR, Outfit } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profile } from "@/data/profile";
 import { pageMetadata, siteDescription, siteShareDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -31,6 +33,9 @@ export default function RootLayout({
     <html lang="ko">
       <body className={`${outfit.variable} ${notoSansKr.variable} antialiased`}>
         <MainLayout>{children}</MainLayout>
+        {/* Vercel 배포에서만 수집되고, 로컬 개발 중에는 데이터를 보내지 않는다 */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
