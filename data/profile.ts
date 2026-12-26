@@ -270,6 +270,8 @@ export interface Project {
   thumbnailFocus?: string;
   /** 카드 한 줄 소개 */
   summary: string;
+  /** 홈 대표 카드에 쓰는 짧은 소개. 없으면 summary를 쓴다 */
+  cardSummary?: string;
   /** 카드 핵심 기여 2~3줄 */
   highlights: string[];
   /** 카드에 노출할 핵심 기술 4~6개 */
@@ -302,8 +304,9 @@ export const projects: Project[] = [
     thumbnailShape: "standard",
     thumbnailFocus: "50% 15%",
     listSummary: "대회 이미지 API 중복 호출 14회 → 1회",
+    cardSummary: "회원 14만 명 규모의 마라톤 참가신청 서비스 리뉴얼",
     summary:
-      "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 운영 중인 서비스의 UI/UX와 프론트엔드를 리뉴얼했습니다.",
+      "개인 회원 140,438명, 단체 회원 11,287개 규모의 전국마라톤협회 서비스입니다. 프론트엔드 개발과 UI/UX 설계를 맡아 참가신청 흐름과 관리자 화면을 개선했습니다. (2026년 12월 기준)",
     highlights: [
       "Figma로 메인·대회·관리자 UI/UX 설계",
       "기기별 이미지 1장 로드와 업로드 WebP 압축으로 배너 용량 약 98% 감소",
@@ -474,7 +477,7 @@ export const projects: Project[] = [
     role: "프론트엔드 개발. 참가신청·결제·신청조회 UI 및 관리자 인증 연동, 모바일 UX·접수 오픈 시각 제어",
     thumbnail: "/projects/marvel-run/home.webp",
     summary:
-      "MARVEL RUN 2026 공식 웹사이트의 개인·단체 참가신청, 비회원 결제, 신청조회 및 운영 일정 제어를 구현했습니다.",
+      "약 3,600명이 신청한 마블 오프라인 러닝 이벤트의 참가신청·결제·환불 시스템을 구축했습니다.",
     highlights: [
       "Toss Payments V2 비회원 결제 흐름 설계와 주문 상태 유지",
       "관리자 전액·부분환불의 중복 환불 방지 (같은 요청 ID 재조회)",
@@ -597,7 +600,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "",
-      site: "https://marathontest2026.duckdns.org",
+      site: "https://marvelrunkorea2026.com",
     },
   },
   {
@@ -744,7 +747,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "",
-      site: "https://marathontest2026.duckdns.org/virtual-run",
+      site: "https://marvelrunkorea2026.com/virtual-run",
     },
   },
   {
