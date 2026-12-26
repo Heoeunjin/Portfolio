@@ -268,7 +268,7 @@ export interface Project {
   thumbnailShape?: "wide" | "standard" | "portrait";
   /** 썸네일을 잘라 보여줄 때 기준 위치 (CSS object-position). 위쪽 앱 설치 배너 등을 피할 때 사용 */
   thumbnailFocus?: string;
-  /** 카드 한 줄 소개 */
+  /** 카드 한 줄 소개. **…**로 감싼 부분은 화면에서 살짝 강조된다 */
   summary: string;
   /** 홈 대표 카드에 쓰는 짧은 소개. 없으면 summary를 쓴다 */
   cardSummary?: string;
@@ -306,7 +306,7 @@ export const projects: Project[] = [
     listSummary: "대회 이미지 API 중복 호출 14회 → 1회",
     cardSummary: "회원 14만 명 규모의 마라톤 참가신청 서비스 리뉴얼",
     summary:
-      "개인 회원 140,438명, 단체 회원 11,287개 규모의 전국마라톤협회 서비스입니다. 프론트엔드 개발과 UI/UX 설계를 맡아 참가신청 흐름과 관리자 화면을 개선했습니다. (2026년 12월 기준)",
+      "**개인 회원 140,438명, 단체 회원 11,287개** 규모의 전국마라톤협회 서비스입니다. 프론트엔드 개발과 UI/UX 설계를 맡아 참가신청 흐름과 관리자 화면을 개선했습니다. (2026년 12월 기준)",
     highlights: [
       "Figma로 메인·대회·관리자 UI/UX 설계",
       "기기별 이미지 1장 로드와 업로드 WebP 압축으로 배너 용량 약 98% 감소",
@@ -477,7 +477,7 @@ export const projects: Project[] = [
     role: "프론트엔드 개발. 참가신청·결제·신청조회 UI 및 관리자 인증 연동, 모바일 UX·접수 오픈 시각 제어",
     thumbnail: "/projects/marvel-run/home.webp",
     summary:
-      "약 3,600명이 신청한 마블 오프라인 러닝 이벤트의 참가신청·결제·환불 시스템을 구축했습니다.",
+      "**약 3,600명**이 신청한 마블 오프라인 러닝 이벤트의 참가신청·결제·환불 시스템을 구축했습니다.",
     highlights: [
       "Toss Payments V2 비회원 결제 흐름 설계와 주문 상태 유지",
       "관리자 전액·부분환불의 중복 환불 방지 (같은 요청 ID 재조회)",

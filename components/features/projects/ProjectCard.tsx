@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/profile";
+import { EmphasisText } from "@/components/common/EmphasisText";
 
 interface ProjectCardProps {
   project: Project;
@@ -66,7 +67,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           <p
             className={`mb-5 text-sm leading-relaxed text-[var(--ink)]/70 ${project.cardSummary ? "" : "hidden md:block"}`}
           >
-            {project.cardSummary ?? project.summary}
+            <EmphasisText text={project.cardSummary ?? project.summary} />
           </p>
 
           <ul className="mb-5 space-y-1.5 text-sm text-[var(--ink)]/85">
