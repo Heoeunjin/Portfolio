@@ -166,6 +166,13 @@ export default function AboutPage() {
               {profile.aboutLead}
             </h1>
             <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-[var(--ink)]/70">{profile.intro}</p>
+            <a
+              href={contactInfo.resumeHref}
+              download={contactInfo.resumeFileName}
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--navy)] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(23,53,110,0.6)] transition hover:-translate-y-0.5"
+            >
+              이력서 다운로드 <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
 

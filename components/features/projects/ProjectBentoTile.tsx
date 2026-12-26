@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/profile";
+import { EmphasisText } from "@/components/common/EmphasisText";
 
 interface ProjectBentoTileProps {
   project: Project;
@@ -65,7 +66,9 @@ export function ProjectBentoTile({ project, index, featured = false, className =
           {project.contribution && ` · 기여도 ${project.contribution}`}
         </p>
         {(featured || portrait) && (
-          <p className={`${portrait ? "mt-5" : "mt-3"} max-w-2xl text-sm leading-relaxed text-[var(--ink)]/70`}>{project.summary}</p>
+          <p className={`${portrait ? "mt-5" : "mt-3"} max-w-2xl text-sm leading-relaxed text-[var(--ink)]/70`}>
+            <EmphasisText text={project.summary} />
+          </p>
         )}
         {/* 세로 칸(KSNET)은 설명 영역에 여유가 있어 핵심 3줄을 모두 보여 준다 */}
         <ul className={`${portrait ? "mt-5 space-y-2.5" : "mt-3 space-y-1.5"} text-sm leading-snug text-[var(--ink)]/85`}>

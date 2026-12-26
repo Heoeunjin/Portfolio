@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/profile";
+import { EmphasisText } from "@/components/common/EmphasisText";
 
 interface ProjectCardProps {
   project: Project;
@@ -62,8 +63,11 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           <h2 className="mb-4 text-[1.375rem] leading-snug md:mb-3 font-bold tracking-tight text-[var(--ink)] md:text-[1.75rem]">
             {project.title}
           </h2>
-          <p className="mb-5 hidden text-sm leading-relaxed text-[var(--ink)]/70 md:block">
-            {project.summary}
+          {/* 짧은 소개(cardSummary)는 모바일에서도 보이고, 긴 summary는 데스크톱에서만 보인다 */}
+          <p
+            className={`mb-5 text-sm leading-relaxed text-[var(--ink)]/70 ${project.cardSummary ? "" : "hidden md:block"}`}
+          >
+            <EmphasisText text={project.cardSummary ?? project.summary} />
           </p>
 
           <ul className="mb-5 space-y-1.5 text-sm text-[var(--ink)]/85">

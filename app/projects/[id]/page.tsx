@@ -7,7 +7,9 @@ import type { CaseStat, FlowStep, ProjectCase } from "@/data/profile";
 import { CaseCharts } from "@/components/features/projects/CaseCharts";
 import { ProjectImageSection } from "@/components/features/projects/ProjectImageSection";
 import { ProjectLinks } from "@/components/features/projects/ProjectLinks";
+import { EmphasisText } from "@/components/common/EmphasisText";
 import { pageMetadata } from "@/lib/site";
+import { stripEmphasis } from "@/lib/text";
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   const path = `/projects/${project.id}`;
   return pageMetadata({
     title: project.title,
-    description: project.summary,
+    description: stripEmphasis(project.summary),
     path,
     image: { url: `${path}/opengraph-image`, alt: `${project.title} 프로젝트 미리보기` },
   });
@@ -250,7 +252,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.title}
           </h1>
         </div>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--ink)]/70">{project.summary}</p>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[var(--ink)]/70">
+          <EmphasisText text={project.summary} />
+        </p>
 
         <dl className="mt-10 grid border-y border-[var(--ink)]/15 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,2.4fr)]">
           {facts.map(([label, value], index) => (

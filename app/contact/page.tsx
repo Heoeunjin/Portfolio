@@ -44,6 +44,12 @@ export default function ContactPage() {
             )}
           </Reveal>
         ))}
+        <Reveal delay={links.length * 80}>
+          <a href={contactInfo.resumeHref} download={contactInfo.resumeFileName} className={cardClass}>
+            <span className="text-xs tracking-[0.16em] text-[var(--navy)] uppercase">Resume</span>
+            <span className="text-lg font-medium text-[var(--navy)] group-hover:underline">이력서 다운로드 ↓</span>
+          </a>
+        </Reveal>
       </div>
 
       <p className="mt-12 max-w-xl text-2xl leading-snug font-medium text-[var(--ink)]">

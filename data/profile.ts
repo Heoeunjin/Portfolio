@@ -83,6 +83,9 @@ export const contactInfo = {
   phone: "010-3364-9061",
   phoneHref: "tel:+821033649061",
   github: "https://github.com/Heoeunjin",
+  /** 이력서 PDF. 주소는 영문, 내려받을 때 파일 이름은 한글로 저장된다 */
+  resumeHref: "/resume.pdf",
+  resumeFileName: "허은진_프론트엔드_이력서.pdf",
 };
 
 export interface Capability {
@@ -112,35 +115,46 @@ export const capabilities: Capability[] = [
 
 export interface SkillGroup {
   title: string;
+  /** 주력 기술: 진하고 크게 표시 */
+  primary: string[];
+  /** 보조 기술: 흐리게 표시 */
   items: string[];
+  /** 어디에 어떻게 썼는지 한 줄 (사이트에 이미 있는 사실만) */
+  usage?: string;
   note?: string;
 }
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "JavaScript (Vanilla JS)"],
+    primary: ["React", "Next.js", "TypeScript"],
+    items: ["JavaScript (Vanilla JS)"],
+    usage: "전마협·마블런·버추얼런은 Next.js와 TypeScript로, KSNET KYC는 프레임워크 없이 Vanilla JS로 구현",
   },
   {
     title: "State / API",
-    items: ["TanStack React Query", "Zustand", "Context API", "fetch", "Axios"],
+    primary: ["TanStack React Query", "Zustand"],
+    items: ["Context API", "fetch", "Axios"],
+    usage: "공통 쿼리 훅과 쿼리 키로 통합해 대회 이미지 API 호출 14회 → 1회",
   },
   {
-    title: "Markup & Styling",
-    items: ["HTML5", "CSS3", "Tailwind CSS"],
-  },
-  {
-    title: "Collaboration & Design",
-    items: ["Git", "GitHub", "Figma", "Jira", "Notion"],
-  },
-  {
-    title: "Integration / Browser",
-    items: ["REST API", "Toss Payments", "OTP", "VisualViewport", "sessionStorage"],
+    title: "Integration",
+    primary: ["Toss Payments", "REST API"],
+    items: ["OTP", "VisualViewport", "sessionStorage"],
+    usage: "Toss Payments V2 비회원 결제·재결제와 관리자 전액·부분환불 구현",
     note: "학부 프로젝트 경험: WebSocket/STOMP, SSE, FCM, OAuth 2.0",
   },
   {
-    title: "Development / Deployment",
-    items: ["pnpm", "Vercel"],
+    title: "Styling",
+    primary: ["Tailwind CSS"],
+    items: ["HTML5", "CSS3"],
+    usage: "Tailwind CSS로 PC·모바일 화면 구현, KSNET KYC는 HTML·CSS로 구현",
+  },
+  {
+    title: "Tools",
+    primary: ["Figma", "Git", "GitHub", "Vercel"],
+    items: ["Jira", "Notion"],
+    usage: "Figma로 전마협 메인·대회·관리자 화면 설계, 이 포트폴리오와 KSNET KYC 테스트 사이트는 Vercel로 배포",
     note: "팀 배포 환경 활용: Docker, Nginx, GitHub Actions",
   },
 ];
@@ -268,8 +282,10 @@ export interface Project {
   thumbnailShape?: "wide" | "standard" | "portrait";
   /** 썸네일을 잘라 보여줄 때 기준 위치 (CSS object-position). 위쪽 앱 설치 배너 등을 피할 때 사용 */
   thumbnailFocus?: string;
-  /** 카드 한 줄 소개 */
+  /** 카드 한 줄 소개. **…**로 감싼 부분은 화면에서 살짝 강조된다 */
   summary: string;
+  /** 홈 대표 카드에 쓰는 짧은 소개. 없으면 summary를 쓴다 */
+  cardSummary?: string;
   /** 카드 핵심 기여 2~3줄 */
   highlights: string[];
   /** 카드에 노출할 핵심 기술 4~6개 */
@@ -302,8 +318,9 @@ export const projects: Project[] = [
     thumbnailShape: "standard",
     thumbnailFocus: "50% 15%",
     listSummary: "대회 이미지 API 중복 호출 14회 → 1회",
+    cardSummary: "회원 14만 명 규모의 마라톤 참가신청 서비스 리뉴얼",
     summary:
-      "마라톤 대회 안내부터 개인·단체 참가신청, 대회별 사이트 구성, 관리자 운영까지 지원하는 운영 중인 서비스의 UI/UX와 프론트엔드를 리뉴얼했습니다.",
+      "**개인 회원 140,438명, 단체 회원 11,287개** 규모의 전국마라톤협회 서비스입니다. 프론트엔드 개발과 UI/UX 설계를 맡아 참가신청 흐름과 관리자 화면을 개선했습니다. (2026년 12월 기준)",
     highlights: [
       "Figma로 메인·대회·관리자 UI/UX 설계",
       "기기별 이미지 1장 로드와 업로드 WebP 압축으로 배너 용량 약 98% 감소",
@@ -426,15 +443,10 @@ export const projects: Project[] = [
       },
     ],
     extras: [
-      "엑셀 다운로드·에디터 이미지 업로드 같은 파일 요청도 요청 전에 토큰 만료를 확인해 미리 갱신하도록 공통 처리",
-      "약관 수정 시 기존 약관 id가 빠져 신청자 동의 내역이 끊기던 문제를 요청·저장·변환 단계에서 id를 유지하고 백엔드와 id 기준 upsert로 맞춰 해결",
-      "현금영수증 발급을 다운로드 시점의 묶음(배치) 단위 완료·되돌리기 방식으로 개편해 외부 양식 변경 영향 제거. 환불 엑셀 업로드는 매칭 확인 → 적용 2단계로 구성",
-      "관리자 대회 선택 드롭다운 4곳을 서버 검색(debounce)·무한 스크롤 공통 훅으로 통일하고 레거시 조회 API 제거",
-      "대회 이미지 로컬 캐시에 15분 TTL 적용, 종목 저장 후 관련 쿼리 무효화. 서버 응답 문제는 확인 후 백엔드 이슈로 분리",
-      "단체 수정 시 전송에서 제외된 신청 소유자를 고려해 서버 검증 오류 인덱스를 화면 참가자 번호로 매핑",
-      "종목 이름을 바꾸면 삭제로 처리되던 문제를 기존 종목 ID를 우선 참조해 수정으로 전송하도록 개선",
-      "사용자·관리자 별도 인증 스토어와 탭 간 로그아웃 분리, 새로고침 시 인증 상태 초기화 문제 대응",
-      "리치텍스트 렌더링 전 HTML 정제(DOMPurify), 공통 에러 토스트와 중복 메시지 억제",
+      "약관 수정 시 끊기던 신청자 동의 내역을 약관 id 유지와 id 기준 저장으로 해결",
+      "현금영수증 발급을 묶음 단위 완료·되돌리기로 개편하고, 환불 엑셀 업로드를 매칭 확인 → 적용 2단계로 구성",
+      "관리자 대회 선택 드롭다운 4곳을 서버 검색·무한 스크롤 공통 훅으로 통일",
+      "엑셀 다운로드·이미지 업로드 요청도 토큰 만료를 미리 확인해 갱신하도록 공통 처리",
     ],
     images: [
       {
@@ -474,7 +486,7 @@ export const projects: Project[] = [
     role: "프론트엔드 개발. 참가신청·결제·신청조회 UI 및 관리자 인증 연동, 모바일 UX·접수 오픈 시각 제어",
     thumbnail: "/projects/marvel-run/home.webp",
     summary:
-      "MARVEL RUN 2026 공식 웹사이트의 개인·단체 참가신청, 비회원 결제, 신청조회 및 운영 일정 제어를 구현했습니다.",
+      "**약 3,600명**이 신청한 마블 오프라인 러닝 이벤트의 참가신청·결제·환불 시스템을 구축했습니다.",
     highlights: [
       "Toss Payments V2 비회원 결제 흐름 설계와 주문 상태 유지",
       "관리자 전액·부분환불의 중복 환불 방지 (같은 요청 ID 재조회)",
@@ -571,13 +583,10 @@ export const projects: Project[] = [
       },
     ],
     extras: [
-      "보호자·단체장 동의 정책: 만 14세 미만은 보호자 정보 필수, 성인은 하나라도 입력하면 나머지와 동의까지 필수, 단체는 만 14세 미만 참가자가 있을 때 단체장 동의로 대체. 개인·단체·관리자 화면에 같은 기준 적용",
-      "대회별 팝업 공지: 하드코딩 팝업을 관리자 CRUD로 전환하고 PC·모바일 필터, 오늘 하루 안 보기, 닫으면 다음 팝업이 뜨는 큐 구현. 한 컴포넌트를 두 사이트 테마로 재사용해 배포 없이 팝업 변경",
-      "사이트 공개와 참가신청 시작 시각 분리: 공개 모드와 접수 모드(종료 / 즉시 / 지정 시각)를 나누고 타이머로 지정 시각에 접수 UI 자동 전환",
-      "iOS Safari 가상 키보드 대응: VisualViewport 높이·offset으로 입력 영역 위치를 보정하고, 결제 모달을 위젯·약관 영역과 하단 결제 버튼 영역으로 분리",
-      "서버가 알려주는 신청 상태·정책에 따라 수정·환불·재결제 버튼을 분기. 외부결제 주문은 온라인 처리 제한",
-      "브라우저 자동재생 정책에 맞춰 배경음악은 사용자 동작 이후 재생하고, 관리자 영역과 모달 상태에 따라 플레이어 제어",
-      "테스트 서버에서 배포 전 동작을 검증하고 운영 문서 작성을 담당",
+      "만 14세 미만 보호자 동의와 단체장 동의 기준을 개인·단체·관리자 화면에 똑같이 적용",
+      "사이트 공개와 접수 시작 시각을 분리하고, 지정 시각에 접수 화면 자동 전환",
+      "iOS Safari 가상 키보드 대응: VisualViewport로 입력 영역 위치 보정, 결제 모달 영역 분리",
+      "서버의 신청 상태·정책에 따라 수정·환불·재결제 버튼 분기, 외부결제 주문은 온라인 처리 제한",
     ],
     images: [
       {
@@ -597,7 +606,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "",
-      site: "https://marathontest2026.duckdns.org",
+      site: "https://marvelrunkorea2026.com",
     },
   },
   {
@@ -706,11 +715,10 @@ export const projects: Project[] = [
       },
     ],
     extras: [
-      "회차별 인증 기간 자동 제어: KST 기준으로 진행 중·기간 전·종료와 다음 회차를 계산하고, 다음 시작·종료 시각에 맞춰 다시 조회해 새로고침 없이 버튼·안내 문구 전환. 기간 밖에서는 안내 모달 표시",
-      "외부 판매처 티켓 구매자 일괄 등록: 엑셀 미리보기 → 상품·종목·사이즈 매핑 → 등록 2단계, 등록·건너뜀 건수와 행별 오류 표시. 생년월일이 없는 계정 전용 로그인과 로그인 유형 선택 화면",
-      "반려 사유 표시와 재제출 모드 전환, 완주 인증 승인 전 완주 SNS 제출 제한과 선행 조건 안내",
-      "다중 주문 선택과 구매자·참가자 데이터 분리, 인증 종류를 URL 쿼리와 동기화해 뒤로가기 복원",
-      "보유 티켓을 차수별로 묶어 인증 가능 기간과 상태를 보여주는 아코디언 UI",
+      "회차별 인증 기간을 KST 기준으로 계산해 새로고침 없이 버튼·안내 문구 자동 전환",
+      "외부 판매처 티켓 구매자 엑셀 일괄 등록: 미리보기 → 매핑 → 등록, 행별 오류 표시",
+      "반려 사유 표시와 재제출 전환, 완주 인증 승인 전 SNS 인증 제출 제한",
+      "인증 종류를 URL 쿼리와 동기화해 뒤로가기 시 화면 복원",
     ],
     images: [
       {
@@ -744,7 +752,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "",
-      site: "https://marathontest2026.duckdns.org/virtual-run",
+      site: "https://marvelrunkorea2026.com/virtual-run",
     },
   },
   {
@@ -823,10 +831,10 @@ export const projects: Project[] = [
       },
     ],
     extras: [
-      "계좌 인증 결과 코드와 오류 유형에 따른 모달·인라인 메시지 분기, 계좌 인증 타이머",
-      "주민등록번호 실제 값과 마스킹 표시 값 분리 (beforeinput 활용)",
-      "모바일 주소 팝업이 스스로 닫히지 못할 때 부모 창에 닫기를 위임하고, 복귀 시 상태 동기화. safe-area·100dvh 적용",
-      "실소유자 조건에 따른 진행 차단 안내, 신분증 종류별 입력 필드와 제출 분기",
+      "계좌 인증 결과 코드별 모달·인라인 메시지 분기와 인증 타이머",
+      "주민등록번호 실제 값과 마스킹 표시 값 분리 (beforeinput)",
+      "모바일 주소 팝업 닫기를 부모 창에 위임하고 복귀 시 상태 동기화",
+      "실소유자 조건별 진행 차단, 신분증 종류별 입력·제출 분기",
     ],
     images: [
       {
