@@ -18,28 +18,45 @@ export default function SkillsPage() {
         subtitle="실무에서 사용한 기술입니다."
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {skillGroups.map((group, index) => (
-          <Reveal key={group.title} delay={index * 80}>
-            <article className="panel h-full">
-              <h2 className="mb-4 text-sm font-semibold tracking-[0.16em] text-[var(--navy)] uppercase">
+      {/* About 정보표·추가 작업 목록과 같은 줄 표 형태: 왼쪽 분류, 오른쪽 기술 */}
+      <Reveal>
+        <dl className="border-t-2 border-[var(--navy)]">
+          {skillGroups.map((group) => (
+            <div
+              key={group.title}
+              className="grid gap-2 border-b border-[var(--ink)]/15 py-6 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-8 md:py-7"
+            >
+              <dt className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.14em] text-[var(--navy)] uppercase md:pt-1">
                 {group.title}
-              </h2>
-              <ul className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-[var(--navy)]/10 bg-white px-3 py-1 text-sm text-[var(--ink)]"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              {group.note && <p className="mt-4 text-xs leading-relaxed text-[var(--ink)]/60">{group.note}</p>}
-            </article>
-          </Reveal>
-        ))}
-      </div>
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap items-center gap-y-1 text-xl leading-relaxed font-medium text-[var(--ink)] md:text-2xl">
+                  {group.primary.map((item, index) => (
+                    <li key={item} className="flex items-center">
+                      {index > 0 && (
+                        <span aria-hidden="true" className="mx-3 h-1 w-1 rounded-full bg-[var(--orange)]" />
+                      )}
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {group.items.length > 0 && (
+                  <p className="mt-1 text-[15px] leading-relaxed text-[var(--ink)]/50">{group.items.join(" · ")}</p>
+                )}
+                {group.usage && (
+                  <p className="mt-4 flex items-start gap-2 text-[15px] leading-relaxed text-[var(--ink)]/80">
+                    <span aria-hidden="true" className="font-semibold text-[var(--orange)]">
+                      →
+                    </span>
+                    {group.usage}
+                  </p>
+                )}
+                {group.note && <p className="mt-1.5 pl-6 text-sm leading-relaxed text-[var(--ink)]/45">{group.note}</p>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </div>
   );
 }

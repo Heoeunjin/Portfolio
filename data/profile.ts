@@ -115,35 +115,46 @@ export const capabilities: Capability[] = [
 
 export interface SkillGroup {
   title: string;
+  /** 주력 기술: 진하고 크게 표시 */
+  primary: string[];
+  /** 보조 기술: 흐리게 표시 */
   items: string[];
+  /** 어디에 어떻게 썼는지 한 줄 (사이트에 이미 있는 사실만) */
+  usage?: string;
   note?: string;
 }
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "JavaScript (Vanilla JS)"],
+    primary: ["React", "Next.js", "TypeScript"],
+    items: ["JavaScript (Vanilla JS)"],
+    usage: "전마협·마블런·버추얼런은 Next.js와 TypeScript로, KSNET KYC는 프레임워크 없이 Vanilla JS로 구현",
   },
   {
     title: "State / API",
-    items: ["TanStack React Query", "Zustand", "Context API", "fetch", "Axios"],
+    primary: ["TanStack React Query", "Zustand"],
+    items: ["Context API", "fetch", "Axios"],
+    usage: "공통 쿼리 훅과 쿼리 키로 통합해 대회 이미지 API 호출 14회 → 1회",
   },
   {
-    title: "Markup & Styling",
-    items: ["HTML5", "CSS3", "Tailwind CSS"],
-  },
-  {
-    title: "Collaboration & Design",
-    items: ["Git", "GitHub", "Figma", "Jira", "Notion"],
-  },
-  {
-    title: "Integration / Browser",
-    items: ["REST API", "Toss Payments", "OTP", "VisualViewport", "sessionStorage"],
+    title: "Integration",
+    primary: ["Toss Payments", "REST API"],
+    items: ["OTP", "VisualViewport", "sessionStorage"],
+    usage: "Toss Payments V2 비회원 결제·재결제와 관리자 전액·부분환불 구현",
     note: "학부 프로젝트 경험: WebSocket/STOMP, SSE, FCM, OAuth 2.0",
   },
   {
-    title: "Development / Deployment",
-    items: ["pnpm", "Vercel"],
+    title: "Styling",
+    primary: ["Tailwind CSS"],
+    items: ["HTML5", "CSS3"],
+    usage: "Tailwind CSS로 PC·모바일 화면 구현, KSNET KYC는 HTML·CSS로 구현",
+  },
+  {
+    title: "Tools",
+    primary: ["Figma", "Git", "GitHub", "Vercel"],
+    items: ["Jira", "Notion"],
+    usage: "Figma로 전마협 메인·대회·관리자 화면 설계, 이 포트폴리오와 KSNET KYC 테스트 사이트는 Vercel로 배포",
     note: "팀 배포 환경 활용: Docker, Nginx, GitHub Actions",
   },
 ];
