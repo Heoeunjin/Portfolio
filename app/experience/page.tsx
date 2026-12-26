@@ -24,7 +24,7 @@ export default function ExperiencePage() {
                   {work.company}
                   <span className="ml-2 text-sm font-medium text-[var(--navy)]/70">{work.role}</span>
                 </h2>
-                <p className="text-sm text-[var(--navy)]/60">{work.period}</p>
+                <p className="text-sm text-[var(--navy)]/70">{work.period}</p>
               </div>
               <ul className="space-y-2 text-sm leading-relaxed text-[var(--ink)]/80">
                 {work.items.map((item) => (

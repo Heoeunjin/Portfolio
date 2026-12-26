@@ -20,7 +20,7 @@ function AboutSection({ label, title, children }: { label: string; title: string
     <section className="mt-20">
       <h2 className="border-b-2 border-[var(--navy)] pb-3 font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-[var(--navy)] uppercase">
         {label}
-        <span className="ml-3 font-sans text-xs font-medium tracking-normal text-[var(--navy)]/60">{title}</span>
+        <span className="ml-3 font-sans text-xs font-medium tracking-normal text-[var(--navy)]/70">{title}</span>
       </h2>
       <div className="mt-2">{children}</div>
     </section>
@@ -78,7 +78,7 @@ function PrincipleRow({ item, index }: { item: WorkPrinciple; index: number }) {
               </p>
               <p className="mt-4 text-base font-bold text-[var(--ink)]">{proof.label}</p>
               {proof.details && (
-                <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]/55">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]/65">
                   {proof.details.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -92,6 +92,8 @@ function PrincipleRow({ item, index }: { item: WorkPrinciple; index: number }) {
                   className="mt-4 inline-block border-b border-[var(--ink)] pb-0.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--navy)] hover:text-[var(--navy)]"
                 >
                   자세히 보기
+                  {/* "자세히 보기"만으로는 어디로 가는지 알 수 없어, 화면 낭독기에는 대상 이름을 함께 읽힌다 */}
+                  <span className="sr-only"> · {item.title}</span>
                 </Link>
               )}
             </li>
@@ -144,7 +146,7 @@ export default function AboutPage() {
           <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-[var(--navy)] uppercase">
             About
           </span>
-          <span className="text-xs font-medium text-[var(--navy)]/60">자기소개</span>
+          <span className="text-xs font-medium text-[var(--navy)]/70">자기소개</span>
         </div>
 
         <div className="mt-10 grid items-start gap-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
@@ -168,10 +170,11 @@ export default function AboutPage() {
             <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-[var(--ink)]/70">{profile.intro}</p>
             <a
               href={contactInfo.resumeHref}
-              download={contactInfo.resumeFileName}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--navy)] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(23,53,110,0.6)] transition hover:-translate-y-0.5"
             >
-              이력서 다운로드 <span aria-hidden="true">↓</span>
+              이력서 보기 <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

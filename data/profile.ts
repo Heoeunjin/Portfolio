@@ -83,9 +83,8 @@ export const contactInfo = {
   phone: "010-3364-9061",
   phoneHref: "tel:+821033649061",
   github: "https://github.com/Heoeunjin",
-  /** 이력서 PDF. 주소는 영문, 내려받을 때 파일 이름은 한글로 저장된다 */
-  resumeHref: "/resume.pdf",
-  resumeFileName: "허은진_프론트엔드_이력서.pdf",
+  /** 이력서 (노션 공개 페이지, 새 탭으로 연다) */
+  resumeHref: "https://app.notion.com/p/4421443ea0738025909ff8a09f6a92cd",
 };
 
 export interface Capability {
