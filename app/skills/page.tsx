@@ -41,7 +41,7 @@ export default function SkillsPage() {
                   ))}
                 </ul>
                 {group.items.length > 0 && (
-                  <p className="mt-1 text-[15px] leading-relaxed text-[var(--ink)]/50">{group.items.join(" · ")}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-[var(--ink)]/65">{group.items.join(" · ")}</p>
                 )}
                 {group.usage && (
                   <p className="mt-4 flex items-start gap-2 text-[15px] leading-relaxed text-[var(--ink)]/80">
@@ -51,7 +51,7 @@ export default function SkillsPage() {
                     {group.usage}
                   </p>
                 )}
-                {group.note && <p className="mt-1.5 pl-6 text-sm leading-relaxed text-[var(--ink)]/45">{group.note}</p>}
+                {group.note && <p className="mt-1.5 pl-6 text-sm leading-relaxed text-[var(--ink)]/60">{group.note}</p>}
               </dd>
             </div>
           ))}

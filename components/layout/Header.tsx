@@ -73,7 +73,7 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-          <Link href="/" aria-label="홈으로" className="text-[var(--navy)]" onClick={close}>
+          <Link href="/" aria-label="HEO 홈으로" className="text-[var(--navy)]" onClick={close}>
             <Logo />
           </Link>
 
@@ -151,7 +151,7 @@ export function Header() {
                       {item.label}
                       {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--orange)]" />}
                     </span>
-                    <span className="text-xs text-[var(--ink)]/45">{item.ko}</span>
+                    <span className="text-xs text-[var(--ink)]/65">{item.ko}</span>
                   </Link>
                 </li>
               );

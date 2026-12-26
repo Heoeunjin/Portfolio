@@ -153,7 +153,7 @@ export function CaseCharts({ charts }: { charts: CaseChart[] }) {
         <figure key={chart.title} className="rounded-[10px] border border-[var(--ink)]/10 bg-white p-5 md:rounded-xl">
           <ChartHeader title={chart.title} />
           {chart.type === "bars" ? <Bars chart={chart} /> : <Slope chart={chart} />}
-          {chart.note && <figcaption className="mt-3 text-xs text-[var(--ink)]/55">{chart.note}</figcaption>}
+          {chart.note && <figcaption className="mt-3 text-xs text-[var(--ink)]/65">{chart.note}</figcaption>}
         </figure>
       ))}
     </div>

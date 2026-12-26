@@ -38,7 +38,7 @@ function DetailSection({ label, title, children }: { label: string; title?: stri
     <section className="mb-20">
       <h2 className="border-b-2 border-[var(--navy)] pb-3 font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-[var(--navy)] uppercase">
         {label}
-        {title && <span className="ml-3 font-sans text-xs font-medium tracking-normal text-[var(--navy)]/60">{title}</span>}
+        {title && <span className="ml-3 font-sans text-xs font-medium tracking-normal text-[var(--navy)]/70">{title}</span>}
       </h2>
       <div className="mt-6">{children}</div>
     </section>
@@ -96,7 +96,7 @@ function FlowTiles({ steps }: { steps: FlowStep[] }) {
             >
               <p
                 className={`w-[3.75rem] shrink-0 font-[family-name:var(--font-display)] text-[11px] md:w-auto font-semibold tracking-[0.16em] ${
-                  last ? "text-[var(--orange)]" : "text-[var(--navy)]/55"
+                  last ? "text-[#ff8555]" : "text-[var(--navy)]/70"
                 }`}
               >
                 STEP {String(index + 1).padStart(2, "0")}
@@ -144,7 +144,7 @@ function StatTiles({ stats }: { stats: CaseStat[] }) {
               {stat.value}
             </p>
             {stat.note && (
-              <p className={`mt-2 text-xs ${last ? "text-[var(--orange)]" : "text-[var(--ink)]/55"}`}>{stat.note}</p>
+              <p className={`mt-2 text-xs ${last ? "text-[var(--orange)]" : "text-[var(--ink)]/65"}`}>{stat.note}</p>
             )}
           </div>
         );
@@ -231,7 +231,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <p className="font-[family-name:var(--font-display)] text-sm font-semibold whitespace-nowrap tracking-[0.18em] text-[var(--navy)]">
             PROJECT {String(projectIndex + 1).padStart(2, "0")}
           </p>
-          <p className="text-xs text-[var(--ink)]/55 md:text-right md:text-sm">{project.category}</p>
+          <p className="text-xs text-[var(--ink)]/65 md:text-right md:text-sm">{project.category}</p>
         </div>
 
         {/* 모바일은 아이콘을 제목 위에 두어 제목이 가로 전체를 쓰게 한다 */}
@@ -306,7 +306,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-[var(--navy)] uppercase">
               <span>
                 More
-                <span className="ml-3 font-sans text-xs font-medium tracking-normal text-[var(--navy)]/60">
+                <span className="ml-3 font-sans text-xs font-medium tracking-normal text-[var(--navy)]/70">
                   추가 작업 {project.extras.length}건
                 </span>
               </span>
