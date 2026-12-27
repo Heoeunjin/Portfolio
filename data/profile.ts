@@ -184,13 +184,16 @@ export const workExperiences: WorkExperience[] = [
 export interface Education {
   school: string;
   major: string;
-  items: string[];
+  items: { label: string; period: string }[];
 }
 
 export const education: Education = {
   school: "동양미래대학교",
   major: "컴퓨터소프트웨어공학과",
-  items: ["전문학사 졸업 2025.02", "학사학위 취득 2026.02"],
+  items: [
+    { label: "전문학사 졸업", period: "2022.03 ~ 2025.02" },
+    { label: "전공심화과정 · 학사 학위 취득", period: "2025.03 ~ 2026.02" },
+  ],
 };
 
 /** 기획서에 없는 기존 콘텐츠. 화면에 표시하지 않고 보관만 한다. */
