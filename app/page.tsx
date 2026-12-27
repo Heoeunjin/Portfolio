@@ -97,12 +97,15 @@ export default function Home() {
                 <ProjectListRow key={project.id} project={project} index={index + 1} />
               ))}
             </div>
-            <Link
-              href="/projects"
-              className="mt-6 inline-block text-sm font-semibold text-[var(--navy)] transition-transform hover:translate-x-1"
-            >
-              전체 프로젝트 보기 →
-            </Link>
+            {/* 목록 줄의 화살표와 세로선을 맞추려고 오른쪽 끝에 둔다 */}
+            <div className="mt-6 flex justify-end">
+              <Link
+                href="/projects"
+                className="text-sm font-semibold text-[var(--navy)] transition-transform hover:translate-x-1"
+              >
+                전체 프로젝트 보기 →
+              </Link>
+            </div>
           </Reveal>
         </Section>
 
