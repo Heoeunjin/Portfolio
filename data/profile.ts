@@ -307,7 +307,7 @@ export const projects: Project[] = [
   {
     id: "kma-marathon-renewal",
     title: "전국마라톤협회 (KMA) 서비스 리뉴얼",
-    period: "2025.07 ~ 현재",
+    period: "2025.09 ~ 현재",
     category: "실무 · 운영 서비스 리뉴얼",
     team: "프론트엔드 2명, 백엔드 2명",
     contribution: "60%",
