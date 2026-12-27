@@ -45,9 +45,13 @@ export default function ExperiencePage() {
             <p className="text-base font-semibold text-[var(--ink)]">
               {education.school} <span className="font-normal">{education.major}</span>
             </p>
-            <ul className="mt-2 space-y-1 text-sm text-[var(--ink)]/70">
+            {/* 카드가 넓어 기간을 오른쪽 끝에 두면 항목과 멀어진다. 기간을 앞 칸에 두고 항목을 바로 옆에 붙인다 */}
+            <ul className="mt-3 space-y-2 text-sm">
               {education.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] items-baseline gap-3 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
+                  <span className="text-[var(--navy)]/70 tabular-nums">{item.period}</span>
+                  <span className="text-[var(--ink)]/80">{item.label}</span>
+                </li>
               ))}
             </ul>
           </div>
