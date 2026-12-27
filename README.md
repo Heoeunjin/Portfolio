@@ -19,7 +19,7 @@
 | `/experience` | 경력 |
 | `/contact` | 연락처, 이력서 링크 |
 
-## 수록 프로젝트
+## 프로젝트
 
 | 프로젝트 | 기간 | 내용 |
 | --- | --- | --- |
@@ -30,21 +30,23 @@
 
 ## 주요 기능
 
-- **프로젝트 상세**: 역할·기여도, 화면, 주요 기여, 구조, 문제 해결 사례(문제 · 구현 · 결과)를 한 페이지에 정리하고, 사례마다 단계 흐름과 수치 그래프를 붙였습니다.
-- **링크 공유 미리보기**: 사이트와 프로젝트마다 공유 이미지를 빌드 때 만들어, 메신저·SNS에 링크를 붙이면 프로젝트별 카드가 보입니다. `sitemap.xml`, `robots.txt`도 함께 생성합니다.
-- **방문 통계**: Vercel Web Analytics와 Speed Insights로 방문 흐름과 실사용자 기준 성능을 확인합니다.
-- **접근성**: 키보드 포커스 표시, 움직임 줄이기 설정 존중, 글씨 대비 기준(4.5:1), 모바일 메뉴의 Esc 닫기와 포커스 복귀를 적용하고 Lighthouse로 점검했습니다.
+- 프로젝트 상세 페이지에 역할과 기여도, 화면, 문제 해결 사례(문제 · 구현 · 결과)를 모았습니다. 사례에는 단계 흐름과 수치 그래프를 붙였습니다.
+- 사이트와 프로젝트마다 공유 이미지를 빌드할 때 만듭니다. 메신저에 링크를 보내면 프로젝트별 카드가 뜹니다.
+- Vercel Web Analytics와 Speed Insights로 방문 흐름과 실제 로딩 속도를 봅니다.
+- 키보드 포커스, 움직임 줄이기 설정, 글씨 대비를 챙기고 Lighthouse로 점검했습니다.
 
 ## 기술 스택
 
-- **Framework**: Next.js 16 (App Router, 정적 생성), React 19
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS v4
-- **Font**: Outfit, Noto Sans KR (`next/font`)
-- **Image**: `next/image`, WebP, `next/og`(공유 이미지 생성)
-- **Analytics**: Vercel Web Analytics, Speed Insights
-- **Deploy**: Vercel
-- **Package manager**: pnpm
+| 구분 | 사용 기술 |
+| --- | --- |
+| Framework | Next.js 16 (App Router, 정적 생성), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Font | Outfit, Noto Sans KR (`next/font`) |
+| Image | `next/image`, WebP, `next/og` |
+| Analytics | Vercel Web Analytics, Speed Insights |
+| Deploy | Vercel |
+| Package manager | pnpm |
 
 ## 폴더 구조
 
@@ -74,15 +76,9 @@ pnpm lint
 
 모든 텍스트와 프로젝트 정보는 `data/profile.ts` 한 곳에서 관리합니다.
 
-- **프로젝트 추가**: `projects` 배열에 항목을 추가하면 목록 카드와 상세 페이지가 함께 만들어집니다.
-- **문제 해결 사례**: `cases`에 문제 · 구현 · 결과를 적고, 필요하면 `flow`(단계)와 `stats`(수치 카드)를 붙입니다.
-- **화면 이미지**: `public/projects/<프로젝트 id>/`에 WebP로 넣고 `images`에 `width`, `height`와 함께 등록합니다.
-- **링크 버튼**: `links.github`, `links.site`에 주소를 넣으면 버튼이 보이고, 비워 두면 숨겨집니다.
-- **문구 강조**: 프로젝트 소개에서 `**…**`로 감싼 부분은 화면에서 살짝 진하게 보이고, 공유 미리보기 설명에서는 기호가 빠집니다.
-- **이력서 링크**: `contactInfo.resumeHref`를 바꾸면 About·Contact 버튼이 함께 바뀝니다.
-
-### 작성 기준
-
-- 측정하거나 확인한 수치만 적습니다.
-- 회사 내부 API 경로, 함수명, 이슈 번호는 적지 않고 개념 위주로 씁니다.
-- 실무 화면은 공개해도 되는 테스트 데이터나 개인정보를 가린 이미지만 사용합니다.
+- `projects` 배열에 항목을 추가하면 목록 카드와 상세 페이지가 함께 생깁니다.
+- 문제 해결 사례는 `cases`에 문제 · 구현 · 결과를 적고, 필요하면 `flow`(단계)와 `stats`(수치 카드)를 붙입니다.
+- 화면 이미지는 `public/projects/<프로젝트 id>/`에 WebP로 넣고 `images`에 크기와 함께 등록합니다.
+- `links.github`, `links.site`를 비워 두면 해당 버튼이 숨겨집니다.
+- 소개 문구에서 `**…**`로 감싼 부분은 화면에서 조금 진하게 보입니다.
+- 이력서 주소는 `contactInfo.resumeHref`에서 바꿉니다.
