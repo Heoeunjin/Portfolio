@@ -171,7 +171,7 @@ export const workExperiences: WorkExperience[] = [
     role: "Frontend Developer",
     period: "2025.09 ~ 현재",
     items: [
-      "전국마라톤협회 서비스 리뉴얼, MARVEL RUN 2026, MARVEL RUN VIRTUAL 2026 등 운영 중인 웹서비스의 사용자 화면 및 관리자 기능 개발",
+      "전국마라톤협회 서비스 리뉴얼, MARVEL RUN 2026, MARVEL RUN VIRTUAL 2026 등 실사용자가 이용하는 웹서비스의 사용자 화면 및 관리자 기능 개발",
       "Figma UI/UX 설계, 프론트엔드 구조 설계, API 연동과 상태 관리",
       "참가신청과 OTP 인증, Toss Payments 결제, 신청조회·수정, 관리자 전액·부분환불, AI 판독 결과 연동",
       "기기별 이미지 1장 로드·업로드 WebP 압축으로 배너 용량 약 98% 감소, 참가신청 구간 중복 API 호출 14회 → 1회",
@@ -368,7 +368,7 @@ export const projects: Project[] = [
           "SVG·GIF는 원본 유지, 투명도 보존, 압축 후 더 커지면 원본 사용. 기존 에디터 압축의 투명 PNG 검은 배경·GIF 정지 등 버그 4가지도 함께 수정",
         ],
         result:
-          "PC와 모바일 Network 탭에서 기기별 이미지 요청이 1장만 나가는 것을 확인했고, 19.9MB 배너가 352KB WebP로 약 98% 줄었습니다. 팀의 CDN 적용과 함께 12월 예상 AWS 비용이 전월 대비 약 46% 감소했습니다.",
+          "PC와 모바일 Network 탭에서 기기별 이미지 요청이 1장만 나가는 것을 확인했고, 19.9MB 배너가 352KB WebP로 약 98% 줄었습니다. 팀의 CDN 적용과 함께 12월 예상 AWS 비용이 전월 대비 약 55% 감소했습니다.",
         flow: [
           { label: "기기 판별", detail: "768px 기준" },
           { label: "이미지 1장 preload · 렌더", detail: "같은 URL로 캐시 재사용" },
@@ -387,10 +387,10 @@ export const projects: Project[] = [
           {
             type: "bars",
             title: "AWS 비용 (전월 대비)",
-            change: "약 46% 감소",
+            change: "약 55% 감소",
             bars: [
               { label: "전월", value: 100, display: "100%" },
-              { label: "12월 예상", value: 54, display: "54%" },
+              { label: "12월 예상", value: 45, display: "45%" },
             ],
             note: "팀의 CDN 적용 포함, 2026.12.16 예상치 기준",
           },
