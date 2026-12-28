@@ -4,7 +4,6 @@ import { Section } from "@/components/common/Section";
 import { ProjectCard } from "@/components/features/projects/ProjectCard";
 import { ProjectListRow } from "@/components/features/projects/ProjectListRow";
 import { Reveal } from "@/components/motion/Reveal";
-import { ThankYouMark } from "@/components/motion/ThankYouMark";
 
 const marquee = ["React", "Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "Toss Payments", "Figma"];
 
@@ -110,8 +109,6 @@ export default function Home() {
         </Section>
 
       </div>
-
-      <ThankYouMark />
     </div>
   );
 }
